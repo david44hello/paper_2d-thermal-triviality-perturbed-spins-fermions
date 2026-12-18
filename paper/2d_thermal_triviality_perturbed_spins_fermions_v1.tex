@@ -1,0 +1,922 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Weak Noncommuting Perturbations Keep 2D Commuting Spins and Free Fermions Thermally Trivial at Every Positive Temperature}, pdfauthor={Dave Goel}}
+\setlength{\emergencystretch}{2em}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{I}
+\newcommand{\Sep}{\mathrm{SEP}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\opnorm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\trnorm}[1]{\left\lVert #1 \right\rVert_{1}}
+\newcommand{\hsnorm}[1]{\left\lVert #1 \right\rVert_{2}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\newtheorem*{thmBone}{Theorem B1}
+\newtheorem*{thmBtwo}{Theorem B2}
+\newtheorem*{thmD}{Theorem D}
+
+\title[Weakly perturbed commuting spins and free fermions]{Weak Noncommuting Perturbations Keep 2D Commuting Spins and Free Fermions Thermally Trivial at Every Positive Temperature}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 81V74, 81P45}
+\keywords{thermal triviality, Gibbs states, commuting Hamiltonians, quadratic fermions, Majorana fermions, polymer expansion, local quantum circuits}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Hastings proved that every two-dimensional finite-range commuting quantum spin Hamiltonian has a thermally trivial Gibbs state at every nonzero temperature $T > 0$---meaning it is close in trace norm to a classical mixture of states prepared by polylogarithmic-range local quantum circuits from product states---and raised the open question of what happens for arbitrary noncommuting two-dimensional Hamiltonians. We establish unconditional all-temperature two-dimensional thermal triviality in two broad noncommuting model classes. (i) Arbitrary finite-range commuting spin Hamiltonians plus weak arbitrary noncommuting local perturbations have $(\polylog(n/\eps), \eps)$-trivial Gibbs states at every $T > 0$ whenever the perturbation strength is below an explicit temperature-dependent threshold, with total circuit range $O(\log(n/\eps))$ at fixed temperature (Theorem~B1). No spatial-mixing assumption on the reference is needed, so this covers weak noncommuting perturbations of critical and ordered two-dimensional Ising models at $T \le T_c$ as well as perturbed two-dimensional toric codes on open squares. (ii) For arbitrary finite-range two-dimensional quadratic Majorana fermion Hamiltonians---including complex-hopping chiral Chern insulators and Bogoliubov--de~Gennes superconductors---plus sufficiently weak arbitrary finite-range parity-even interactions, contact marginals on separated boundary strips satisfy a two-sided Loewner factorization with no condition-number loss, and the Gibbs state is fermionically $(\polylog(n/\eps), \eps)$-trivial via explicit parity-even circuits (Theorem~B2). For (ii) we develop a graded fermionic version of the global two-dimensional reduction theorem of a companion paper. The proved perturbation thresholds depend on the temperature and tend to zero as $T \to 0$.
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
+2026-12-18, 08:00 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25371886}{doi:10.5281/zenodo.25371886} (latest version at \href{https://doi.org/10.5281/zenodo.25371885}{doi:10.5281/zenodo.25371885}); GitHub (tag v1): \url{https://github.com/david44hello/paper_2d-thermal-triviality-perturbed-spins-fermions}}
+\setcounter{footnote}{1}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section*{Introduction}
+
+This paper continues~\cite{GoI} and keeps its numbering: it consists of Sections~5--6 and Appendix~C, and a reference such as~\cite[Section~3]{GoI} is to the corresponding place in that paper. Notation, definitions and the widening corner geometry are those of~\cite[Section~2]{GoI}. The third paper of the series,~\cite{GoIII} (Sections~8--9 and Appendix~B), proves joint multi-test separability on long lines and catalogues the barriers to the general case.
+
+A central question in quantum many-body physics is whether intrinsic topological order can survive at nonzero temperature in two spatial dimensions. In~\cite{Hastings2011}, Hastings formulated a circuit-based definition of thermal triviality---a Gibbs state $\rho_\beta = e^{-\beta H}/Z$ is $(\ell,\eps)$-trivial if it is $\eps$-close in trace norm to a classical mixture of states prepared from product states by local quantum circuits of interaction range at most $\ell$---and proved that every two-dimensional finite-range \emph{commuting} spin Hamiltonian is $(\polylog(n/\eps),\eps)$-trivial at every $T = \beta^{-1} > 0$, while also giving a conditional argument that the four-dimensional toric code remains nontrivial below a critical temperature, based on the expected existence of suitably localized logical operators. Hastings explicitly raised the question of what happens for arbitrary noncommuting two-dimensional Hamiltonians~\cite{Hastings2011}, and this question has remained open for over a decade, even as recent breakthroughs established all-temperature global Markov properties~\cite{Kim2026,NishikawaKuwahara2026}, all-temperature one-dimensional rapid mixing~\cite{LKim2026,RouzeStilckFranca2026}, high-temperature unentangledness and uniform Markovianity~\cite{BakshiLiuMoitraTang2024,KimYangLee2026}, and perturbative mixing around uniform strong-spatial-mixing or quadratic fermionic references~\cite{RouzeStilckFranca2026,TongZhan2025,SmidMBB2025NatComm,SmidMBB2025Rapid,BakshiMoitraTan2026}.
+
+Throughout the paper, $\beta > 0$ is fixed and absorbed into $H$ whenever convenient; \emph{finite-range} means uniformly bounded interaction range and uniformly bounded interaction strength on a finite lattice of bounded local dimension $d$; and $(\polylog,\eps)$-triviality refers to Hastings's Definition~3 in its unbounded classical-Hamiltonian (incoherent-sum) form~\cite{Hastings2011} (detailed in \cite[Section~2]{GoI}).
+
+We do \emph{not} resolve Hastings's question in full generality. In~\cite{GoI} it is reduced, by the global two-dimensional reduction theorem~\cite[Theorem~1.1]{GoI}, to a corner input on tile rectangles. Here we establish unconditional all-temperature two-dimensional thermal triviality in two broad noncommuting model classes.
+
+\begin{thmBone}[Perturbed Commuting 2D Spin Hamiltonians; \Cref{sec:commuting}]
+Let $H = H_0 + V$ on a two-dimensional open square of $n$ sites with bounded local dimension, where $H_0 = \sum_Y h_Y$ is commuting with $\sup_x \sum_{Y \ni x} \opnorm{h_Y} \le J$, $V = \sum_Y v_Y$ is arbitrary (in general noncommuting) with $\sup_x \sum_{Y \ni x} \opnorm{v_Y} \le \lambda$, and every support $Y$ of $H_0$ and $V$ has $\ell^\infty$-diameter at most $R \ge 1$. For every $\beta > 0$, if
+\[
+  \lambda \le \lambda_0(\beta) := \frac{1}{\beta}\, e^{-\beta J(2R+1)^2} \log\!\left(1 + \frac{a}{2}\right),
+  \qquad a := \frac{10^{-12}}{(12R+1)^2},
+\]
+then $e^{-\beta H}/Z$ is $(\polylog,\eps)$-trivial with total circuit range $O(L) = O(\log(n/\eps))$ at fixed $\beta$, where the grid scale is $L = \lceil 4\cdot 10^4 R\, p^{-1}\log(8n/\eps)\rceil$ with $p = e^{-2\beta J(13R)^2}$. Moreover, the same construction satisfies the operator-order corner input \cite[Theorem~1.1(a)]{GoI} with $\delta = 0$.
+\end{thmBone}
+
+\noindent\textbf{Scope of Theorem~B1.}
+Because the proof requires \emph{no} spatial mixing of $H_0$, Theorem~B1 covers critical 2D Ising at $T = T_c$ and ordered 2D Ising below $T_c$ (where uniform strong spatial mixing fails), as well as perturbed 2D toric codes on open squares at every $T > 0$, complementing perturbative mixing results that assume a quantum finite-block / strong spatial mixing condition on the reference~\cite{RouzeStilckFranca2026}. On the other hand, our proved sufficient threshold $\lambda_0(\beta)$ deteriorates to $0$ as $\beta \to \infty$, the construction yields circuit existence rather than a fast-mixing sampler, and the 2D corner-clearing step does not generalize to $D \ge 3$ (where codimension-two junctions are no longer isolated points).
+
+\begin{thmBtwo}[Perturbed 2D Quadratic Majorana Fermions; \Cref{sec:fermions}]
+Consider a two-dimensional open square of $n$ fermionic sites with an even number $m_0$ of Majorana modes per site, and $H = H_0 + V$, where $H_0 = \frac{i}{4}\gamma^T A_0 \gamma$ is \emph{any} finite-range quadratic Majorana Hamiltonian (including complex hoppings, chiral Chern bands $C \neq 0$, and Bogoliubov--de~Gennes pairing) of range $r$ and one-particle norm $\opnorm{A_0} \le J$, and $V = \sum_x V_x$ is any finite-range parity-even interaction with $\supp(V_x) \subseteq B_r(x)$ and $\opnorm{V_x} \le \lambda$. For every $\beta > 0$ and fixed contact-geometry bounds $(C_K, C_{\mathrm{asp}})$, there exists a microscopic threshold $\lambda_0(\beta, J, r, m_0) > 0$ such that whenever $\lambda \le \lambda_0$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item contact marginals on side-anchored separated boundary strips (obeying~\cite[(2.6)]{GoI} with fixed $(C_K, C_{\mathrm{asp}})$) satisfy the two-sided Loewner factorization $(1 - C_0 e^{-cg}) \bigotimes_i \sigma_i \le \rho_K \le (1 + C_0 e^{-cg}) \bigotimes_i \sigma_i$ with constants independent of $H_{\mathrm{side}}$ and $g$; and
+  \item $e^{-\beta H}/Z$ is fermionically $(\polylog(n/\eps), \eps)$-trivial in the sense of \cite[Definition~2.2]{GoI} (via the graded reduction engine of \Cref{app:fermionic-engine}).
+\end{enumerate}
+\end{thmBtwo}
+
+\noindent\textbf{Scope of Theorem~B2.}
+Theorem~1.1 of~\cite{RouzeStilckFranca2026} establishes logarithmic mixing for spin-$\frac{1}{2}$ Fermi--Hubbard models with \emph{real} spin-independent nearest-neighbor hoppings ($t_{ij}, \mu_i, U_i \in \R$), bounded effective-potential spread ($\omega_{\max} \le \omega_*$), and weak on-site $U$; \cite{TongZhan2025} establish spectral gaps ($O(N)$ mixing) for general local quadratic Majorana references with weak even perturbations; and Theorem~IV.9 of~\cite{SmidMBB2025Rapid} (v3, December 2026) proves logarithmic mixing for general quasi-local quadratic Majorana references (including complex hopping and BdG pairing) with weak even exponentially decaying interactions. Theorem~B2's distinct contributions are therefore the structural \emph{two-sided Loewner contact factorization (with no condition-number loss)} and the explicit \emph{$\polylog(n/\eps)$-range parity-even fermionic circuit construction} (\Cref{app:fermionic-engine}), rather than being the first all-temperature preparation result for this Hamiltonian class (and its output is circuit existence rather than a mixing sampler). We do \emph{not} claim a spin-system reduction (2D Jordan--Wigner is nonlocal, and the Kitaev honeycomb spin model carries a $\Z_2$ gauge field), nor $\beta$-uniformity (our proved sufficient threshold $\lambda_0(\beta)$ deteriorates to $0$ as $\tanh(\beta J/2) \to 1$).
+
+\paragraph{Organization of the paper.}
+\Cref{sec:commuting} proves Theorem~B1. \Cref{sec:fermions} proves Theorem~B2, and \Cref{app:fermionic-engine} provides the graded fermionic transfer of the reduction engine of~\cite[Section~3]{GoI} (two-sided Loewner Case~(a)) used in its proof.
+
+
+\setcounter{section}{4}
+
+\section{Weak Perturbations of Commuting Hamiltonians}\label{sec:commuting}
+
+\begin{theorem}[B1]\label{thm:B1}
+Let $H=H_0+V$ on an open square, with $H_0=\sum_Y h_Y$
+commuting and $V=\sum_Y v_Y$ arbitrary Hermitian local terms.
+Let $J,\lambda$ bound their respective sums of term norms per site.
+Take a common integer bound $R\ge1$ on their support diameters in
+the maximum metric. Put
+\[
+ M=(2R+1)^2,\qquad D=(12R+1)^2,\qquad a=10^{-12}/D,\qquad
+ \lambda_0=\beta^{-1} e^{-\beta JM}\log(1+a/2).
+\]
+For every fixed $\beta>0$ and $\lambda\le\lambda_0$, the Gibbs state
+is $(O_{\beta,J,R}(\log(n/\eps)),\eps)$-trivial. On rectangles
+and their notched cores with the same Hamiltonian bounds, for the
+side-anchored contacts of \cite[Lemma~2.6]{GoI} with disjoint
+side intervals on each side, \cite[(3.1)]{GoI} holds on the
+contacts themselves with $\delta=0$ and
+$q\le C(R,C_K,C_{\rm asp})e^{-c_R g}$ for sufficiently large $g$.
+Here $C_K$ bounds thickness divided by $g$ and $C_{\rm asp}$ bounds
+the ratio of the longer side to the shorter one. The constants in
+this contact assertion are for fixed geometric bounds.
+\end{theorem}
+
+\subsection{A Positive Expansion with Order Bounds}
+
+Omit scalar terms, which cancel upon normalization.
+Assign each perturbation term to one of its sites $x$ and add those
+assigned to $x$ into $V_x$. Thus $\norm{V_x}\le\lambda$.
+On a subset $U$ of sites put
+\[
+ Z_U=e^{\beta H_0/2} e^{-\beta(H_0+\sum_{x\in U}V_x)}e^{\beta H_0/2}.
+\]
+Its time-ordered series has insertions $-e^{sH_0}V_x e^{-sH_0}$
+on $[-\beta/2,\beta/2]$, by differentiating the propagator
+$e^{sH_0}e^{-(s-s_0)(H_0+\sum_{x\in U}V_x)}e^{-s_0 H_0}$.
+Only commuting terms meeting the initial $R$-ball enter the
+conjugation. Their total norm is at most $JM$, so each insertion
+is supported in a $2R$-ball and has norm at most
+$\lambda e^{\beta JM}$.
+
+Use the graph joining sites at maximum distance at most $6R$.
+Its closed neighborhoods have size at most $D$. The coefficient
+$K_P$ of the set of distinct inserted sites $P$ is Hermitian by
+inclusion--exclusion from the $Z_U$. Summing positive multiplicities
+with the ordered simplex volumes gives
+\[
+ \norm{K_P}\le [\exp(\beta\lambda e^{\beta JM})-1]^{|P|}
+                \le(a/2)^{|P|}.
+\]
+The time-ordered evolution on disconnected sets factors over their
+components by disjointness of supports, hence so do the coefficients.
+Thus $Z_U$ is the sum over families of nonempty connected subsets
+of $U$ with no overlaps or adjacencies of the products of $K_P$.
+The empty product is identity.
+
+Put $B_P=I+a^{-|P|}K_P$, so $I/2\le B_P\le3I/2$. Denote by $z_U$
+the scalar family sum with activities $-a^{|P|}$. Expanding
+$K_P=a^{|P|}(B_P-I)$ and collecting all selected $B_P$ gives
+\begin{equation}\label{eq:B1-mixture}
+ Z_U=\sum_{\mathcal F} z_{U\setminus N[\mathcal F]}
+                      \prod_{P\in\mathcal F}a^{|P|}B_P ,
+\end{equation}
+where $N[\mathcal F]$ is the union of the closed neighborhoods of
+the selected members. The residual family precisely occupies the
+indicated allowed set.
+
+For either $Z$ or $z$, denoted by $Y$, induction gives
+$\norm{Y_U Y_{U\setminus x}^{-1}-I}\le\theta=4a$ for $x\in U$.
+Indeed the exact difference uses the member $P$ containing $x$
+and the factor $Y_{U\setminus N[P]}$. After right division the latter
+costs at most $(1-\theta)^{-D|P|}\le e^{|P|}$ by successive deletions
+on smaller sets. This argument keeps the order of noncommuting factors.
+The count $(4D)^{s-1}$ of possible size-$s$ members through $x$
+bounds the difference by $ea/(1-4Dea)<\theta$, starting with the
+empty set. This proves $z_U>0$. For $Z$ the ratio is similar to the
+Hermitian congruence by $Z_{U\setminus x}^{-1/2}$, whence
+\[
+ (1-\theta)Z_{U\setminus x}\le Z_U\le(1+\theta)Z_{U\setminus x}.
+\]
+More generally the same deletion argument works for any Hermitian
+factorizing family with these norm bounds. Invertibility of ratios
+and their similarity to Hermitian congruences inductively imply
+positivity even without an initial exponential representation.
+
+The sum in \eqref{eq:B1-mixture} over families containing a fixed
+compatible $\mathcal F_0$ equals
+\[
+ \left(\prod_{P\in\mathcal F_0}a^{|P|}B_P\right)
+          Z_{U\setminus N[\mathcal F_0]}
+\]
+by the same identity on the remaining allowed set. For
+$W=U\setminus N[\mathcal F_0]$, the time-ordered exponential $Z_W$
+uses only insertions in the $2R$-balls about sites of $W$.
+These balls are disjoint from the support of each $B_P$ with
+$P\in\mathcal F_0$, so the displayed factors commute. For
+$s=\sum_{P\in\mathcal F_0}|P|$ it is therefore bounded above by
+\begin{equation}\label{eq:B1-tail}
+ (3a/2)^s Z_{U\setminus N[\mathcal F_0]}\le \nu^s Z_U,\qquad
+ \nu=3ea/2 .
+\end{equation}
+Incompatible requests have zero weight. These inequalities survive
+congruence by $e^{-\beta H_0/2}$ and every subsequent positive test.
+
+\subsection{Commuting Factors and Contact Marginals}
+
+Take $U$ to be the whole lattice. For each selected $P$ let $L_P$
+be its union of $2R$-balls. Assign every background term touching
+$L_P$ to $P$, with sum $H_P$. No term can be assigned twice.
+After the congruence each word, apart from its scalar, is
+\[
+ \prod_{P\in\mathcal F} C_P
+   \prod_{Y\ {\rm unassigned}} e^{-\beta h_Y},\qquad
+ C_P=e^{-\beta H_P/2} B_P e^{-\beta H_P/2}.
+\]
+The $C_P$ have disjoint supports in the $3R$-balls of their members,
+of diameter at most $6R|P|$. The unassigned terms commute with $H_P$
+and avoid $L_P$, so every factor commutes with every other.
+
+For the contact assertion use the same expansion on a rectangle or
+on the notched core $\mathcal D$ from \cite[Section~3]{GoI}. In passing
+to $H_{\mathcal D}$ retain only terms fully contained in the core.
+This preserves commutation of the reference terms, and can only
+decrease the two strength bounds. Distances are ambient lattice
+distances. Surround each $K_i$ by its strict Voronoi
+cell, leaving ties unused. Use maximum distance, reducing the separation
+by at most a factor two. A word is bad if a factor touching a contact
+leaves that cell. For large $g$ only $C_P$ can do this. With $s=|P|$
+some site of $P$ then lies within $15Rs$ of two contacts, and
+$s\ge g/(24R)$. Indeed a contact point of its support is within
+$12Rs$ of the other contact by the triangle inequality.
+By \cite[Lemma~2.6]{GoI}, the possible roots within maximum
+distance $15Rs$ of two contacts number
+$O_{R,C_K,C_{\rm asp}}(s^2)$ independently of the side length,
+since their second Manhattan distance is at most
+$30Rs$. Thus \eqref{eq:B1-tail} bounds the summed bad operators by
+\[
+ C(R,C_K,C_{\rm asp})\sum_{s\ge g/(24R)}s^2(4D)^{s-1}\nu^s\, e^{-\beta H}
+       \le C'(R,C_K,C_{\rm asp}) e^{-c_R g}e^{-\beta H}.
+\]
+
+On a remaining word the product $A_i$ of the factors touching $K_i$
+acts on $K_i$ and the rest $N_i$ of its cell. The residual operator
+acts off every $K_i$. Expanding $A_i$ in matrix units on $K_i$ shows
+that its coefficients on $N_i$ commute with the residual operator.
+The unital star algebra they generate decomposes $N_i$ as a direct sum
+of tensor products (the commuting-algebra structure lemma~\cite{BravyiVyalyi2005}), with a full matrix algebra on the first factor
+and identity on the second. The commutant acts on the second factor.
+Fixing these direct-sum labels gives a positive decomposition with
+product contact marginals. Including all scalar weights, we obtain
+\[
+ e^{-\beta H_{\mathcal D}}=\sum_u\omega_u,\quad
+ \Tr_{\mathcal D\setminus K}\omega_u=\bigotimes_i\sigma_{iu}
+ \quad (u\ {\rm good}),\qquad
+ \sum_{u\ {\rm bad}}\omega_u\le C'(R,C_K,C_{\rm asp}) e^{-c_R g}e^{-\beta H_{\mathcal D}} .
+\]
+Partial trace in the last inequality gives \cite[(3.1)]{GoI}.
+
+\subsection{A Logarithmic Grid Avoiding the Enlarged Factors}
+
+We prove the sharper range directly by a version of the hole argument
+of \cite{Hastings2011}. Put
+\[
+ p=e^{-2\beta J(13R)^2},\qquad
+ L=\left\lceil4\cdot10^4 R\,p^{-1}\log(8n/\eps)\right\rceil .
+\]
+Use one gate for sides below $3L$. Otherwise divide each coordinate
+into lengths between $L$ and $2L$. At each interior grid vertex
+take $k=\lfloor L/(4500R)\rfloor$ candidate points on a horizontal
+segment centered there, within $L/45$ of the vertex at spacing $200R$.
+A member $P$ spoils a candidate if some site of $P$ lies within
+$100R|P|$ of the candidate. A size-$s$ member spoils at most $2s$
+candidates of one window, since they are within $206Rs$ of one another.
+Let $Z$ sum the sizes of selected members spoiling that window.
+Under the trace probabilities, expanding the product of
+$1+(e^{|P|}-1)1_{\{P\ {\rm selected}\}}$ and using \eqref{eq:B1-tail}
+gives
+\[
+ \E e^Z\le
+ \exp\left(k(201R)^2\sum_{s\ge1}s^2(4D)^{s-1}(e\nu)^s\right)
+ \le e^{k/8}.
+\]
+The count specifies one candidate, one nearby site and a rooted
+connected set. The last estimate uses
+$\sum s^2 x^{s-1}=(1+x)/(1-x)^3$ and the displayed $a$.
+Discard words with any window more than half spoiled. Such a window
+has $Z\ge k/4$, so Markov's inequality and a union bound cost at
+most $n e^{-k/8}$. Also discard words for which a member has
+diameter upper bound $6R|P|\ge L/10$,
+at probability at most $n\sum_{s\ge L/(60R)}(4D)^{s-1}\nu^s$.
+
+For each unspoiled candidate $x$ sum the unassigned terms meeting
+its closed $6R$-ball into $H_x$. These lists are disjoint and
+$\norm{H_x}\le J_0=J(13R)^2$. Split
+\[
+ e^{-\beta H_x}=e^{-\beta J_0} I+
+                 (e^{-\beta H_x}-e^{-\beta J_0}I).
+\]
+Both terms are positive and commute with all remaining factors.
+The identity summand dominates $p$ times the original, so conditional
+on every previous choice with positive probability the chance of a
+deletion is at least $p$. The other summand is one factor of diameter
+at most $14R$. The chance of a window with no deletion is at most
+$n e^{-pk/2}$ after a union bound. With $y=\log(8n/\eps)$ the
+choice of $L$ gives both $k/8\ge y$ and $pk/2\ge y$ even after
+rounding. Since $4D\nu=6e\cdot10^{-12}$, the large-member sum
+before multiplication by $n$ is also at most $e^{-y}$. Hence the
+discarded probability is at most $3\eps/8$, costing at most
+$3\eps/4$ in unhalved trace norm after renormalization.
+
+Choose one deleted point per vertex. Move the vertex there using
+displacement $(x_v-v)\max(0,1-4\dist_\infty(z,v)/L)$ about each
+vertex $v$ and zero elsewhere. These horizontal displacements have
+disjoint supports and global Lipschitz constant at most $4/45$
+by restriction to segments. The resulting homeomorphism and its
+inverse are $2$-Lipschitz. Assign lattice sites by the deformed
+cells, using half-open coordinate intervals before deformation and
+including the outer boundary in the last interval of each axis.
+Any support of diameter $d'<L/10$
+meeting three cells would have inverse image straddling both an
+interior horizontal and vertical line. Its points are thus within
+$4d'$ of a chosen vertex. This excludes ordinary background terms
+by the deletion, and failure factors by their $7R$ radius about
+a different candidate at distance at least $200R$. It excludes
+$C_P$ because a site of $P$ would be within $27R|P|$ of an unspoiled
+chosen point. Every remaining factor meets at most two cells.
+
+Combine the factors per pair and per singleton. At each cell the
+matrix coefficient algebras from distinct incident pairs commute,
+by expanding commutators in matrix units on the two other cells.
+The singleton belongs to their common commutant. Successively
+decompose each algebra on the multiplicity spaces of the preceding
+ones (as in~\cite{BravyiVyalyi2005,Hastings2011}). Fixing all direct-sum labels leaves a product of pair and
+singleton weights on separate tensor factors, also for singular
+failure factors. Sample the labels with their trace weights, prepare
+purifications in boundedly many edge colors, undo the cell basis
+changes and discard ancillas. Interacting cells must be grid
+neighbors, possibly diagonal, since the inverse image of the support
+has diameter less than $L/5$. The degree is at most eight, so greedy
+edge coloring needs at most fifteen layers. Each layer has range
+$O(L)$ and hence so does the entire circuit. This proves
+\Cref{thm:B1}. The construction uses isolated planar junctions.
+In higher dimensions the codimension-two junctions can extend over
+many sites, so clearing individual points no longer gives this proof.
+References to the two-dimensional toric code here concern the
+open-square layout with commuting local stabilizer terms and compatible
+boundary terms of bounded strength and range. We use no periodic seam
+or assertion of stability of a phase under perturbation.
+The displayed sufficient perturbation threshold tends to zero as
+the temperature tends to zero.
+
+\section{Theorem~B2: Two-Sided Loewner Factorization and \texorpdfstring{All-$T$}{All-T} Thermal Triviality for Perturbed 2D Quadratic Fermions}
+\label{sec:fermions}
+
+In this section we prove unconditional all-temperature two-dimensional fermionic thermal triviality---and the stronger structural property of two-sided Loewner contact factorization (with no condition-number loss)---for \emph{arbitrary} finite-range two-dimensional quadratic Majorana fermion Hamiltonians perturbed by arbitrary weak finite-range parity-even interactions.
+
+\subsection{Setting and Statement of Theorem~B2}
+\label{sec:B2-statement}
+
+Let $T \subset \Z^2$ be a finite two-dimensional rectangle of side length $H_{\mathrm{side}}$, where each lattice site $x \in T$ carries an \emph{even} number $m_0$ of Hermitian Majorana operators $\{\gamma_a\}$ satisfying $\{\gamma_a, \gamma_b\} = 2\delta_{ab}$ and $\gamma_a^\dagger = \gamma_a$ (so local mode algebras form a $\Z_2$-graded tensor product $\mathrm{Cl}(T) = \bigotimes_{x \in T}^{\mathrm{gr}} \mathrm{Cl}(x)$). Consider the interacting fermionic Hamiltonian
+\begin{equation}
+\label{eq:B2-H}
+  H = H_0 + V, \qquad
+  H_0 = \frac{i}{4}\,\gamma^T A_0 \gamma, \qquad
+  V = \sum_{x \in T} V_x,
+\end{equation}
+where $A_0$ is a real skew-symmetric matrix of finite range $r$ with $\opnorm{A_0} \le J$ (allowing arbitrary complex fermion hoppings, chiral Chern bands with $C \neq 0$, and Bogoliubov--de~Gennes pairing), and each $V_x = V_x^\dagger$ is \emph{parity-even} in the Majorana operators, supported inside the $\ell^1$-ball $B_r(x)$, with $\opnorm{V_x} \le \lambda$. To track dependence on the interaction strength continuously, we write $V_x(\lambda) = \lambda \widehat{V}_x$ with fixed Hermitian parity-even $\widehat{V}_x$ satisfying $\opnorm{\widehat{V}_x} \le 1$. Let $K = \bigsqcup_{i=1}^p K_i$ ($p \le 6$) be side-anchored boundary contact strips of thickness $t_K \le C_K g$ at pairwise distance at least $g$ on a rectangle $T = [1, L_x] \times [1, L_y]$ of bounded aspect ratio ($C_{\mathrm{asp}}^{-1} H_{\mathrm{side}} \le L_x, L_y \le C_{\mathrm{asp}} H_{\mathrm{side}}$) obeying the corner neighborhood count~\cite[(2.6)]{GoI} of \cite[Lemma~2.6]{GoI} (the case $p=1$ being vacuous), and set $C_{\mathrm{ext}} := T \setminus K$.
+
+\begin{theorem}[Theorem~B2: Two-Sided Loewner Factorization and All-$T$ 2D Fermionic Thermal Triviality]
+\label{thm:B2}
+For every fixed $\beta > 0$ and fixed contact-geometry parameters $(C_K, C_{\mathrm{asp}})$, there exist a microscopic perturbation threshold $\lambda_0 = \lambda_0(\beta, J, r, m_0) > 0$, a minimum gap $g_0 > 0$, a decay rate $c = c(\beta, J, r, m_0) > 0$, and a prefactor $C_0 > 0$---with $g_0, C_0$ depending on $(\beta, J, r, p, m_0, C_K, C_{\mathrm{asp}})$ and independent of $H_{\mathrm{side}}$ and $g$---such that for all $\lambda \in [0, \lambda_0]$ and all $g \ge g_0$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Two-sided Loewner contact factorization (no condition-number loss):} The unnormalized contact marginal $\rho_K := \Tr_{C_{\mathrm{ext}}}(e^{-\beta H})$ satisfies
+  \begin{equation}
+  \label{eq:B2-loewner}
+    \bigl(1 - C_0 e^{-cg}\bigr)\bigotimes_{i=1}^p \sigma_i
+    \;\le\; \rho_K \;\le\;
+    \bigl(1 + C_0 e^{-cg}\bigr)\bigotimes_{i=1}^p \sigma_i
+  \end{equation}
+  for strictly positive parity-even operators $\sigma_i > 0$ supported on $K_i$.
+  \item \emph{All-$T$ 2D fermionic thermal triviality:} On any $n$-site two-dimensional open square, the Gibbs state $e^{-\beta H}/Z$ is fermionically $(\polylog(n/\eps), \eps)$-trivial in the sense of \cite[Definition~2.2]{GoI}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope, prior-art boundary, and Litmus~L2 degradation]
+\label{rem:B2-scope}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Fermionic vs.\ spin systems:} \Cref{thm:B2} is a fermionic theorem. Because two-dimensional Jordan--Wigner strings are nonlocal, it does not yield a spin-circuit statement without a local bosonization transfer (and does not cover the spin Kitaev honeycomb model, which carries a $\Z_2$ gauge field).
+  \item \emph{Comparison with prior fermionic results:} Theorem~1.1 of~\cite{RouzeStilckFranca2026} establishes logarithmic mixing of a local Gibbs sampler at every fixed $T > 0$ for spin-$\frac{1}{2}$ Fermi--Hubbard models with \emph{real} spin-independent nearest-neighbor hoppings ($t_{ij}, \mu_i, U_i \in \R$), bounded effective-potential spread ($\omega_{\max} \le \omega_*$), and weak on-site quartic $U$. Moreover, \cite{TongZhan2025} establish a volume-independent spectral gap ($O(N)$ mixing) for general local quadratic Majorana references with weak even interactions, and Theorem~IV.9 of~\cite{SmidMBB2025Rapid} (v3, December 2026) establishes logarithmic mixing for general quasi-local quadratic Majorana references (including complex hopping and BdG pairing) with weak even exponentially decaying interactions. Within this landscape, \Cref{thm:B2}'s distinct contributions are the structural \emph{two-sided Loewner contact factorization}~\eqref{eq:B2-loewner} (with no condition-number loss) and the explicit \emph{geometrically local, parity-even $\polylog(n/\eps)$-range circuit construction} (\Cref{app:fermionic-engine}), rather than being the first all-temperature preparation result for this Hamiltonian class; conversely, \Cref{thm:B2} yields circuit existence rather than a fast-mixing Lindbladian sampler.
+  \item \emph{Fixed-geometry dependence:} Allowing $C_K \to \infty$ at fixed $g$ permits $\Theta(C_K g)$ parallel facing Majorana chains at distance $g$, ruling out constants jointly uniform over unrestricted contact geometries. In the tiling engine (\cite[Section~3]{GoI} and \Cref{app:fermionic-engine}), the contact geometry has fixed $t_K \le 4\lfloor b/100\rfloor$, $g = b/4$, and fixed aspect ratio, so $(C_K, C_{\mathrm{asp}})$ are universal constants.
+  \item \emph{Zero-temperature degradation (L2):} Even for gapped Chern bands whose single-particle correlations decay uniformly in $\beta$, our proved sufficient threshold $\lambda_0(\beta)$ and analytic contour slack $(1-a)/4$ deteriorate as $\beta J \to \infty$ because $a = \tanh(\beta J/2) \to 1$. This is consistent with the expectation that $T=0$ chiral Chern ground states are nontrivial (no $T=0$ claim is made).
+\end{enumerate}
+\end{remark}
+
+\subsection{Exact Gaussian Stinespring Dilation of the Whitened Conditional Expectation}
+\label{sec:B2-dilation}
+
+Let $\Omega_0 := e^{-\beta H_0/2}$, $Z_0 := \Tr(e^{-\beta H_0})$, $\rho^{(0)} := e^{-\beta H_0}/Z_0$, and $\rho_K^{(0)} := \Tr_{C_{\mathrm{ext}}}(\rho^{(0)})$. Define the unital completely positive fermionic Gaussian map $\Phi : \mathrm{Cl}(T) \to \mathrm{Cl}(K)$ by
+\begin{equation}
+\label{eq:B2-Phi}
+  \Phi(X) := \frac{1}{Z_0}\,(\rho_K^{(0)})^{-1/2}\,
+  \Tr_{C_{\mathrm{ext}}}\!\bigl[\Omega_0 X \Omega_0\bigr]\,
+  (\rho_K^{(0)})^{-1/2}.
+\end{equation}
+Let $G_{ab} := \frac{1}{2}\Tr(\rho^{(0)}[\gamma_a,\gamma_b])$ be the Hermitian skew-symmetric covariance matrix, so $G = \tanh(\beta (i A_0)/2)$ has eigenvalues in $[-a,a]$ with $a := \tanh(\beta J/2) < 1$, and $W_{TT} := \Id_T + G_{TT} \ge 0$ is the full two-point matrix $\Tr(\rho^{(0)}\gamma_a\gamma_b)$ with $\opnorm{W_{TT}} \le 2$. By Cauchy interlacing, the principal submatrix $G_{KK}$ also has spectrum in $[-a,a]$, and $\rho_K^{(0)} \propto \exp(-\frac{1}{4}\gamma_K^T X_K \gamma_K)$ with Hermitian skew-symmetric modular matrix $X_K := 2\operatorname{arctanh}(G_{KK})$ obeying $\opnorm{X_K} \le \beta J$. Set
+\[
+  S_{TK} := \bigl(\operatorname{sech}(\beta (iA_0)/2)\bigr)_{TK}, \qquad
+  S_K := \operatorname{sech}(X_K/2) = (\Id_K - G_{KK}^2)^{1/2},
+\]
+\[
+  B := S_{TK} S_K^{-1}, \qquad
+  C := W_{TT} - B W_{KK} B^T.
+\]
+
+\begin{lemma}[Exact Gaussian Stinespring Dilation]
+\label{lem:B2-dilation}
+The matrices $S_{TK}, S_K, B, C$ satisfy:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $S_{TK}$, $S_K$, and $B$ are real matrices.
+  \item For every Grassmann vector $\eta \in \Lambda(T)$,
+  \[
+    \Phi(e^{\eta^T \gamma_T}) = \exp\!\Bigl(-\frac{1}{2}\eta^T (G_{TT} - B G_{KK} B^T)\eta + \eta^T B \gamma_K\Bigr).
+  \]
+  \item $B B^T \le \Id_T$, $0 \le C \le W_{TT} \le 2\Id_T$, and $\ker(\Id_T - B B^T) \subseteq \ker(C)$.
+  \item Let $P_\perp$ be the orthogonal projection onto $\operatorname{ran}(\Id_T - B B^T)$, and define on all $m_0\abs{T}$ canonical auxiliary modes the normalized covariance
+  \[
+    \widetilde{C} := (\Id_T - B B^T)^{-1/2} C (\Id_T - B B^T)^{-1/2} + (\Id_T - P_\perp),
+  \]
+  using the Moore--Penrose pseudoinverse on $\operatorname{ran}(\Id_T - B B^T)$ and the identity on $\ker(\Id_T - B B^T)$ (ensuring an even number of auxiliary modes regardless of $\operatorname{rank}(\Id_T - B B^T)$). Then $0 \le \widetilde{C} \le 2\Id_T$ and $\widetilde{C} + \overline{\widetilde{C}} = 2\Id_T$, so there exists a physical fermionic Gaussian density matrix $\rho_{\mathrm{aux}}$ on an ancillary Clifford algebra $\mathrm{Cl}(\mathrm{aux})$ (anticommuting with $\mathrm{Cl}(K)$, with canonical Majoranas $\tilde{\gamma}_\omega$) satisfying $\Tr_{\mathrm{aux}}(\tilde{\gamma}_\omega \tilde{\gamma}_{\omega'}\rho_{\mathrm{aux}}) = \widetilde{C}_{\omega\omega'}$. Setting $\psi_a := \sum_\omega \bigl((\Id_T - B B^T)^{1/2}\bigr)_{a\omega}\tilde{\gamma}_\omega$ yields $\psi_a^\dagger = \psi_a$, $\opnorm{\psi_a} \le 1$, $\Tr_{\mathrm{aux}}(\psi_a\psi_b\rho_{\mathrm{aux}}) = C_{ab}$, and an exact $*$-algebra homomorphism $\iota : \mathrm{Cl}(T) \to \mathrm{Cl}(K) \otimes_{\mathrm{gr}} \mathrm{Cl}(\mathrm{aux})$ defined on generators by $\iota(\gamma_a) := (B\gamma_K)_a + \psi_a$ such that
+  \begin{equation}
+  \label{eq:B2-stinespring}
+    \Phi(X) = \Tr_{\mathrm{aux}}\!\bigl[\iota(X)\,\rho_{\mathrm{aux}}\bigr] \qquad \forall X \in \mathrm{Cl}(T).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $\operatorname{sech}(z)$ is an even analytic function and $(i A_0)^2 = -A_0^2$ is real symmetric, $S_{TK}$ is real; similarly $G_{KK}^2$ is real symmetric, so $S_K$ and $B$ are real.
+
+(2) For any Grassmann vector $\xi \in \Lambda(K)$, cyclicity of the trace gives
+\[
+  \Tr_K\!\bigl[\Phi(e^{\eta^T\gamma_T})\,(\rho_K^{(0)})^{1/2} e^{\xi^T\gamma_K} (\rho_K^{(0)})^{1/2}\bigr]
+  = \Tr_T\!\bigl[\rho^{(0)} (\Omega_0^{-1} e^{\eta^T\gamma_T} \Omega_0)\, e^{\xi^T\gamma_K}\bigr].
+\]
+Since $[H_0, \gamma_a] = -i(A_0\gamma)_a$, we have $\Omega_0^{-1}\gamma_a\Omega_0 = (e^{-\frac{\beta}{2}i A_0}\gamma)_a$. By Baker--Campbell--Hausdorff and Gaussian Wick's theorem, the right-hand side equals $\exp(-\frac{1}{2}\eta^T G_{TT}\eta - \eta^T S_{TK}\xi - \frac{1}{2}\xi^T G_{KK}\xi)$. Evaluating the left-hand side with $\exp(-\frac{1}{2}\eta^T(G_{TT} - B G_{KK} B^T)\eta + \eta^T B \gamma_K)$ reproduces the exact same exponent because $B S_K = S_{TK}$. Since $\{e^{\xi^T\gamma_K}\}$ spans $\mathrm{Cl}(K)$ and $(\rho_K^{(0)})^{1/2}$ is invertible, (2) follows.
+
+(3) For any real unit vector $v \in \R^T$, $\Phi(v^T\gamma_T) = (v^T B)\gamma_K$. By the Kadison--Schwarz inequality for the unital CP map $\Phi$, $\norm{B^T v}_2^2 \Id = \Phi(v^T\gamma_T)^2 \le \Phi((v^T\gamma_T)^2) = \Id$, so $B B^T \le \Id_T$. Moreover, $C \ge 0$ (for any $z \in \C^T$, $z^\dagger C z = \Tr_K[\rho_K^{(0)} (\Phi(X^\dagger X) - \Phi(X)^\dagger \Phi(X))] \ge 0$ with $X = z^T\gamma_T$, or directly as the Schur complement of the positive KMS two-point matrix). Since $B$ is real and $G_{TT}, G_{KK}$ are purely imaginary skew-symmetric (so $\overline{W_{TT}} = \Id_T - G_{TT}$), we have $\overline{C} \ge 0$ and $C + \overline{C} = 2(\Id_T - B B^T)$, whence $0 \le C \le 2(\Id_T - B B^T)$. In particular, $\ker(\Id_T - B B^T) \subseteq \ker(C)$ (the real kernel complexifies immediately), and since $W_{KK} \ge 0$, $C = W_{TT} - B W_{KK} B^T \le W_{TT} \le 2\Id_T$.
+
+(4) From $0 \le C \le 2(\Id_T - B B^T)$ and $C + \overline{C} = 2(\Id_T - B B^T)$, normalizing on $\operatorname{ran}(\Id_T - B B^T)$ and adding $\Id_T - P_\perp$ gives $0 \le \widetilde{C} \le 2\Id_T$ and $\widetilde{C} + \overline{\widetilde{C}} = 2\Id_T$, so $\widetilde{C} = \Id_T + i\widetilde{\Gamma}$ for a real skew-symmetric matrix with $\opnorm{\widetilde{\Gamma}} \le 1$, which is the covariance matrix of a physical fermionic Gaussian state $\rho_{\mathrm{aux}}$ on $\mathrm{Cl}(\mathrm{aux})$. Direct verification gives $\{\iota(\gamma_a),\iota(\gamma_b)\} = 2(BB^T + (\Id_T - BB^T))_{ab} = 2\delta_{ab}$, $\iota(\gamma_a)^\dagger = \iota(\gamma_a)$, $\psi_a^2 = (1 - (BB^T)_{aa})\Id \le \Id \implies \opnorm{\psi_a} \le 1$, and $\Tr_{\mathrm{aux}}[\iota(e^{\eta^T\gamma_T})\rho_{\mathrm{aux}}] = \Phi(e^{\eta^T\gamma_T})$, proving~\eqref{eq:B2-stinespring} on all of $\mathrm{Cl}(T)$.
+\end{proof}
+
+\subsection{Combes--Thomas Decay and Free-Fermion Loewner Factorization}
+\label{sec:B2-combes}
+
+\begin{lemma}[Uniform Exponential Decay and Corner $\ell_1$-Sum]
+\label{lem:B2-decay}
+There exist geometry-free constants $\alpha, c_1, C_1^{(0)} > 0$ depending only on $(\beta, J, r, m_0)$, and contact-geometry constants $C_1, g_0 > 0$ depending additionally on $(p, C_K, C_{\mathrm{asp}})$---all independent of $H_{\mathrm{side}}$ and $g$---such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\abs{G_{ab}}, \abs{S_{ab}}, \abs{C_{ab}} \le C_1^{(0)} e^{-\alpha\abs{a-b}}$ for all $a, b \in T$, and $\abs{B_{au}} \le C_1^{(0)} e^{-\alpha\abs{a-u}}$ for all $a \in T, u \in K$.
+  \item Let $\rho_0 := \bigotimes_{i=1}^p \rho_{K_i}^{(0)} \propto \exp(-\frac{1}{4}\gamma_K^T X_0 \gamma_K)$ with $X_0 := \bigoplus_{i=1}^p 2\operatorname{arctanh}(G_{K_i})$. For all $g \ge g_0$, the intertwining operator $L := \rho_0^{-1/2}(\rho_K^{(0)})^{1/2}$ admits the exact Gaussian representation $L = c_L \exp(\frac{1}{4}\gamma_K^T Y \gamma_K)$ with $c_L \in [e^{-\delta_0}, e^{\delta_0}]$ ($\delta_0 \le C_1 e^{-c_1 g}$) and $Y \in \mathfrak{so}(m_0\abs{K}, \C)$ obeying the $\ell_1$ entry-sum bound
+  \begin{equation}
+  \label{eq:B2-Y-l1}
+    \sum_{u, v \in K} \abs{Y_{uv}} \le C_1 e^{-c_1 g}.
+  \end{equation}
+  In particular, at $\lambda = 0$, $e^{-2\delta_0'}\rho_0 \le \rho_K^{(0)} \le e^{2\delta_0'}\rho_0$ with $\delta_0' := \delta_0 + \frac{1}{4}C_1 e^{-c_1 g}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Both $\tanh(\beta z/2)$ and $\operatorname{sech}(\beta z/2)$ are analytic on the strip $\abs{\operatorname{Im} z} < \pi/\beta$. Since $i A_0$ has range $r$ and norm at most $J$, standard Chebyshev/contour approximation gives $\abs{G_{ab}}, \abs{S_{ab}} \le C_0 e^{-\alpha_0 \abs{a-b}}$ with constants depending only on $(\beta, J, r, m_0)$. For any $u_0 \in K$, set $(D_{\alpha, u_0})_{vv} := e^{\alpha\abs{v - u_0}}$. By Schur's test, $\opnorm{D_{\alpha,u_0} G_{KK} D_{\alpha,u_0}^{-1} - G_{KK}} \le C'\alpha$ for $\alpha \le \alpha_0/2$. Choosing $\alpha > 0$ so that $C'\alpha \le (1-a)/4$ (where $a = \tanh(\beta J/2) < 1$) yields $\opnorm{D_{\alpha,u_0} G_{KK} D_{\alpha,u_0}^{-1}} \le a + (1-a)/4$, leaving strict slack $(1-a)/4$ inside the contour $\abs{z} = (1+a)/2$. On $\abs{z} = (1+a)/2$, the tilted resolvent has norm at most $4/(1-a)$, whence
+\[
+  \abs{\bigl((z - G_{KK})^{-1}\bigr)_{v, u_0}} \le \frac{4}{1-a}\, e^{-\alpha\abs{v - u_0}}.
+\]
+For any function $f$ analytic on $\abs{z} \le (1+a)/2$, Cauchy's integral formula gives $\abs{f(G_{KK})_{v,u_0}} \le C e^{-\alpha\abs{v - u_0}}$. Applying this to $f(z) = (1-z^2)^{-1/2}$ bounds $S_K^{-1}$, and matrix multiplication bounds $B = S_{TK} S_K^{-1}$ and $C = W_{TT} - B W_{KK} B^T$ (halving $\alpha$ twice).
+
+(2) Let $\Delta G := G_{KK} - G_0$ where $G_0 = \bigoplus_{i=1}^p G_{K_i}$, and $\Delta X := X_K - X_0$. Applying the Combes--Thomas resolvent bound on $\abs{z} = (1+a)/2$ (which yields uniformly bounded absolute row and column sums $\sup_u \sum_v \abs{((z-G_{KK})^{-1})_{uv}} \le C_{\mathrm{rc}}$ and likewise for $(z-G_0)^{-1}$) to
+\[
+  \Delta X = \frac{1}{2\pi i}\oint_{\abs{z}=(1+a)/2} 2\operatorname{arctanh}(z)\,(z - G_{KK})^{-1} \Delta G\, (z - G_0)^{-1}\,\dd z
+\]
+gives $\sum_{u,v \in K} \abs{(\Delta X)_{uv}} \le C' \sum_{w, w' \in K} \abs{(\Delta G)_{w w'}}$. By the corner pair count~\cite[(2.6)]{GoI} of \cite[Lemma~2.6]{GoI}, at most $C_{\mathrm{geom}} s^3$ pairs $(w, w') \in K_i \times K_j$ ($i \neq j$) lie at distance $s \ge g$, independent of $H_{\mathrm{side}}$; summing $e^{-\alpha s}$ yields $\sum_{u,v} \abs{(\Delta X)_{uv}} \le C'' e^{-c' g}$. For any $t \in [0, 1]$, put $X(t) := (1-t)X_0 + t X_K = X_0 + t\Delta X$. Because $X_0$ and $X_K$ both have uniformly bounded $\ell_1$-to-$\ell_1$ and $\ell_\infty$-to-$\ell_\infty$ matrix norms (absolute column and row sums bounded by a constant $M_X$ depending only on $(\beta, J, r, m_0)$ via the Combes--Thomas bound on $\abs{z} = (1+a)/2$), convexity gives $\norm{X(t)}_{1\to 1}, \norm{X(t)}_{\infty\to\infty} \le M_X$ for all $t \in [0, 1]$. Submultiplicativity of these norms in the exponential power series therefore gives $\norm{e^{X_0/2}}_{1\to 1}, \norm{e^{-s X_0}}_{1\to 1}, \norm{e^{-(1/2-s)X(t)}}_{1\to 1} \le e^{M_X/2}$ (and the same for $\infty\to\infty$) uniformly over $s \in [0, 1/2]$ and $t \in [0, 1]$. Substituting into Duhamel's identity
+\[
+  e^{X_0/2} e^{-X(t)/2} - \Id = -t \int_0^{1/2} e^{X_0/2} e^{-s X_0} \Delta X\, e^{-(1/2-s)X(t)}\,\dd s
+\]
+yields $\sum_{u,v} \abs{(e^{X_0/2} e^{-X(t)/2} - \Id)_{uv}} \le C''' e^{-c_1 g} \le 1/2$ uniformly for $t \in [0, 1]$ and $g \ge g_0$. Hence the principal logarithm $Y(t) := \log(e^{X_0/2} e^{-X(t)/2}) \in \mathfrak{so}(m_0\abs{K},\C)$ remains on a single analytic branch for all $t \in [0, 1]$ and satisfies~\eqref{eq:B2-Y-l1} at $t=1$ (setting $Y := Y(1)$). Because $X \mapsto \frac{1}{4}\gamma_K^T X \gamma_K$ is an exact Lie algebra homomorphism $\mathfrak{so}(m_0\abs{K},\C) \to \mathrm{Cl}(K)$, lifting $e^{Y(t)} = e^{X_0/2} e^{-X(t)/2}$ along $t \in [0, 1]$ fixes the Spin-lift sign continuously from $t = 0$ and gives $L = c_L \exp(\frac{1}{4}\gamma_K^T Y \gamma_K)$. Since $\opnorm{\frac{1}{4}\gamma_K^T \Delta X \gamma_K} \le \frac{1}{4}\sum_{u,v}\abs{(\Delta X)_{uv}}$, the log-partition Lipschitz inequality $\abs{\log Z(H_1) - \log Z(H_2)} \le \opnorm{H_1 - H_2}$ gives $c_L \in [e^{-\delta_0}, e^{\delta_0}]$ with $\delta_0 \le C_1 e^{-c_1 g}$. Finally, since $\opnorm{\frac{1}{4}\gamma_K^T Y \gamma_K} \le \frac{1}{4}\sum_{u,v}\abs{Y_{uv}} \le \frac{1}{4}C_1 e^{-c_1 g}$, we have $e^{-2\delta_0'}\Id \le L L^\dagger \le e^{2\delta_0'}\Id$ (with $\delta_0' = \delta_0 + \frac{1}{4}C_1 e^{-c_1 g}$), and conjugating by $\rho_0^{1/2}$ gives $e^{-2\delta_0'}\rho_0 \le \rho_K^{(0)} \le e^{2\delta_0'}\rho_0$.
+\end{proof}
+
+\subsection{Polymer Gas Expansion and Insertion-Level BKAR Spanning-Tree Bound}
+\label{sec:B2-polymer}
+
+By the symmetric Dyson expansion $e^{-\beta(H_0 + V)} = \Omega_0\,\mathcal{T}\exp\bigl(-\int_{-\beta/2}^{\beta/2} \sum_{x \in T} V_x(s)\,\dd s\bigr)\,\Omega_0$ with $V_x(s) := e^{s H_0} V_x e^{-s H_0}$ and \Cref{lem:B2-dilation},
+\[
+  Z_{T, K} := \frac{1}{Z_0}(\rho_K^{(0)})^{-1/2}\,\rho_K\,(\rho_K^{(0)})^{-1/2}
+  = \Tr_{\mathrm{aux}}\!\left[\mathcal{T}\exp\!\left(-\int_{-\beta/2}^{\beta/2} \sum_{x \in T} \iota(V_x(s))\,\dd s\right)\rho_{\mathrm{aux}}\right].
+\]
+For any subsets $U \subseteq T$ and $W \subseteq K$, define the restricted real matrix $(B_W)_{au} := B_{au}\mathbf{1}_{u \in W}$ and the restricted linear map $\iota_W : \mathrm{Cl}^+(T) \to \mathrm{Cl}^+(W) \otimes_{\mathrm{gr}} \mathrm{Cl}(\mathrm{aux})$ defined on generators by $\iota_W(\gamma_a) := (B_W\gamma_W)_a + \psi_a$ and extended linearly to each antisymmetrized Majorana monomial $\gamma_{[a_1}\cdots\gamma_{a_{2k}]}$ via the totally antisymmetrized product
+\[
+  \iota_W\bigl(\gamma_{[a_1}\cdots\gamma_{a_{2k}]}\bigr) := \frac{1}{(2k)!}\sum_{\pi \in S_{2k}} \operatorname{sgn}(\pi)\,\iota_W(\gamma_{a_{\pi(1)}})\cdots\iota_W(\gamma_{a_{\pi(2k)}}).
+\]
+(Notice that for $W \subsetneq K$, $\{\iota_W(\gamma_a),\iota_W(\gamma_b)\} \neq 2\delta_{ab}$, so $\iota_W$ is not a $*$-homomorphism; full antisymmetrization ensures both that reversing $\pi$ multiplies $\operatorname{sgn}(\pi)$ by $(-1)^k$ matching Hermiticity in \Cref{lem:B2-herm}, and that repeated physical Majoranas $\gamma_u$ cancel identically rather than generating $W$-dependent scalar contractions in \Cref{lem:B2-bkar}.) Define the restricted partition operator
+\begin{equation}
+\label{eq:B2-ZUW}
+  Z_{U, W}(\lambda) := \Tr_{\mathrm{aux}}\!\left[\mathcal{T}\exp\!\left(-\int_{-\beta/2}^{\beta/2} \sum_{x \in U} \iota_W\bigl(V_x(s)\bigr)\,\dd s\right)\rho_{\mathrm{aux}}\right].
+\end{equation}
+
+\begin{lemma}[Exact Hermiticity]
+\label{lem:B2-herm}
+For every $U \subseteq T$, $W \subseteq K$, and $\lambda \in \R$, $Z_{U, W}(\lambda)$ is Hermitian, parity-even, and supported on $W$.
+\end{lemma}
+
+\begin{proof}
+Since $B_W$ is real, $\iota_W(\gamma_a)^\dagger = \iota_W(\gamma_a)$. Since $e^{s H_0}\gamma_a e^{-s H_0} = \sum_b (e^{-i s A_0})_{ab}\gamma_b$ with $A_0$ real skew-symmetric, $\overline{(e^{-i s A_0})_{ab}} = (e^{+i s A_0})_{ab}$, so $\iota_W(V_x(s))^\dagger = \iota_W(V_x(-s))$. Taking the adjoint of the time-ordered exponential reverses $s \mapsto -s$ and leaves $Z_{U,W}(\lambda)$ invariant. Evenness follows because each $V_x$ is even and $\rho_{\mathrm{aux}}$ is Gaussian.
+\end{proof}
+
+\begin{lemma}[Exact Polymer Gas and Insertion-Level BKAR Bound]
+\label{lem:B2-bkar}
+Expand each $\iota_W(V_x(s)) = \sum_\alpha W_{x,\alpha}(s)$ into single $\gamma_W$/$\psi$ monomials $W_{x,\alpha}(s) = c_{x,\alpha}(s)\gamma_{S_\alpha}\psi_{R_\alpha}$ of bounded even total degree $\abs{S_\alpha} + \abs{R_\alpha} \le 2k_0$ (with $2k_0 \le m_0\abs{B_r(0)}$). By the factorial imaginary-time bound $\abs{(e^{-i s A_0})_{ab}} \le e^{\abs{s}J}(e\abs{s}J r/\abs{a-b})^{\abs{a-b}/r}$ and \Cref{lem:B2-decay}(1), there exist $\kappa_0, C_0' > 0$ depending only on $(\beta, J, r, m_0)$ such that uniformly in $s \in [-\beta/2,\beta/2]$ and $x \in T$,
+\begin{equation}
+\label{eq:B2-monomial-decay}
+  \sum_\alpha \abs{c_{x,\alpha}(s)}\, e^{\kappa_0\,\diam(\{x\} \cup S_\alpha \cup R_\alpha)} \le C_0' \lambda.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $Z_{U,W}(\lambda)$ admits the exact polymer gas expansion
+  \begin{equation}
+  \label{eq:B2-polymer}
+    Z_{U, W}(\lambda) = \sum_{\substack{\text{families } F \text{ of polymers } P \\ V(P) \subseteq U,\; S(P) \subseteq W \\ \text{pairwise disjoint in } V(P) \sqcup S(P)}} \prod_{P \in F} K_P(\lambda),
+  \end{equation}
+  where each polymer $P = V(P) \sqcup S(P)$ is a nonempty subset of the disjoint union $T \sqcup K$ with $V(P) \subseteq T$ nonempty and $S(P) \subseteq K$ (keeping perturbation centers and retained boundary Majoranas distinct as label types while measuring diameters in the ambient $\ell^1$ metric), each activity $K_P(\lambda)$ is an even operator supported on $S(P)$ independent of $(U, W)$, and activities of disjoint polymers commute identically on $K$.
+  \item There exist constants $c_2, C_2 > 0$ and $\lambda_0 > 0$ depending only on $(\beta, J, r, m_0)$ such that for all $\lambda \in [0,\lambda_0]$, every anchor label $w \in T \sqcup K$, and every diameter threshold $D \ge 0$,
+  \begin{equation}
+  \label{eq:B2-KP-bound}
+    \sum_{\substack{P \ni w \\ \diam(V(P) \cup S(P)) \ge D}} \opnorm{K_P(\lambda)}\, 4^{\abs{V(P)} + \abs{S(P)}} \le C_2 \lambda\, e^{-c_2 D}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At order $m$ in the Dyson expansion of~\eqref{eq:B2-ZUW},
+\[
+  \frac{(-1)^m}{m!}\sum_{(x_1,\alpha_1),\dots,(x_m,\alpha_m)} \int_{[-\beta/2,\beta/2]^m} \dd s_1\cdots\dd s_m\,
+  \Tr_{\mathrm{aux}}\!\Bigl[\mathcal{T}\bigl[W_{x_1,\alpha_1}(s_1)\cdots W_{x_m,\alpha_m}(s_m)\bigr]\,\rho_{\mathrm{aux}}\Bigr],
+\]
+fix the $m$ labeled insertions $\{1,\dots,m\}$ with their records $(x_j, \alpha_j, s_j)$ (retaining all ordered physical and auxiliary slots before Clifford simplification) and form the \emph{overlap graph} joining $j \sim k$ iff $x_j = x_k$ or $S_{\alpha_j} \cap S_{\alpha_k} \neq \emptyset$. Let $G_1, \dots, G_q$ be its connected components (blocks). Apply the Brydges--Kennedy--Abdesselam--Rivasseau (BKAR) forest formula~\cite{AbdesselamRivasseau1995} on $\{1,\dots,q\}$ with interpolation parameters $t_{ab} \in [0,1]$ scaling the auxiliary covariance $C$ between distinct blocks $G_a \neq G_b$. Every BKAR matrix $t_{ab} = \min_{e \in \mathrm{path}(a,b)} s_e$ ($a,b \in \{1,\dots,q\}$) is real positive semidefinite with $t_{aa} = 1$, hence $t_{ab} = \langle r_a, r_b \rangle$ for real unit vectors $r_a$ supported on orthogonal subspaces across distinct trees of the forest $\cF$. Realizing the duplicated auxiliary fields for block $a \in \{1,\dots,q\}$ and Majorana index $i \in T$ as $\psi_{a,i}(t) := \sum_\nu (r_a)_\nu \psi_i^{(\nu)}$ (real linear combinations of independent graded copies of $\psi_i$) yields a physical Gaussian state $\rho_{\mathrm{aux}}(t)$ with Gram matrix $t \otimes (\Id_T - B B^T) \ge 0$ on $\{1,\dots,q\} \times T$, ordered two-point function $\Tr_{\mathrm{aux}}(\psi_{a,i}(t)\psi_{b,j}(t)\rho_{\mathrm{aux}}(t)) = t_{ab} C_{ij}$ (valid even when $i = j$ across distinct blocks $a \neq b$), and $\opnorm{\psi_{a,i}(t)} \le 1$.
+
+Each forest $\cF$ on $\{1,\dots,q\}$ decomposes into trees $\tau_1, \dots, \tau_\ell$, partitioning $\{1,\dots,m\}$ into $I_1 \sqcup \dots \sqcup I_\ell$ with $I_r = \bigcup_{a \in \tau_r} G_a$. In the duplicated-field realization, distinct trees $I_r \neq I_{r'}$ use orthogonal subspaces of auxiliary copies, so their auxiliary fields anticommute identically across trees while $V(I_r) \cap V(I_{r'}) = \emptyset$ and $S(I_r) \cap S(I_{r'}) = \emptyset$; hence the generators of distinct trees graded-commute identically in $\mathrm{Cl}(K) \otimes_{\mathrm{gr}} \mathrm{Cl}(\mathrm{aux}_{\mathrm{dup}})$, and every BKAR derivative along an edge of $\tau_r$ is internal to tree $I_r$. Reordering the even-total-degree insertions by tree $I_1, \dots, I_\ell$ \emph{before} Wick evaluation (while preserving intra-tree time order) therefore incurs sign $+1$ identically. Any tree $I_r$ with nonzero Gaussian expectation has even $\psi$-degree, hence even $\gamma_W$-degree. Thus the integrand factorizes identically over $r = 1,\dots,\ell$, independently of time interleavings between different trees. Summing over partitions of $\{1,\dots,m\}$ cancels $m!$ into $\ell!\prod_{r=1}^\ell \abs{I_r}!$, yielding~\eqref{eq:B2-polymer} with $K_P(\lambda)$ given by the $\frac{1}{m!}$-weighted sum over all $m \ge 1$ and all single-tree ($\ell = 1$) configurations on $\{1,\dots,m\}$ with $V(P) \sqcup S(P) = P$.
+
+(2) Fix $m \ge 1$ and a single-tree BKAR term $(\{G_1,\dots,G_q\}, \tau)$ on $\{1,\dots,m\}$.
+\begin{itemize}
+  \item \emph{Uniform bound on uncontracted $\psi$-Pfaffians:} In the duplicated-field realization $\rho_{\mathrm{aux}}(t)$ constructed in~(1), every $\psi_{a,i}(t)$ satisfies $\opnorm{\psi_{a,i}(t)} \le 1$ and every physical Majorana satisfies $\opnorm{\gamma_u} = 1$. Thus every uncontracted $\psi$-expectation after differentiating along the $q-1$ edges of $\tau$ has modulus at most $1$.
+  \item \emph{Injective map to a marked spanning tree on $\{1,\dots,m\}$:} For each overlap component $G_a$, select its lexicographically minimal spanning tree $T_a$, marking each edge with either equal centers or a chosen pair of equal physical slots. Each of the $q-1$ BKAR derivatives $\partial/\partial t_{ab}$ selects a specific pair of auxiliary slots in some $j_e \in G_a$ and $k_e \in G_b$ (carrying factor $\abs{C_{i,i'}} \le C_1^{(0)} e^{-\alpha\abs{i-i'}}$), defining a marked BKAR edge $e = (j_e, k_e)$. The union $\mathcal{T} := (\bigcup_{a=1}^q T_a) \cup \tau$ has $\sum_a (\abs{G_a}-1) + (q-1) = m-1$ edges and is a marked spanning tree on $\{1,\dots,m\}$; for any fixed insertion record (retaining all ordered slots and differentiated pairs), deleting the BKAR edges uniquely recovers $\{G_1,\dots,G_q\}$ and retaining them uniquely recovers $\tau$ and its differentiated pairs, so the map is injective.
+  \item \emph{Leaf-to-root summation on a fixed marked tree $\mathcal{T}$:} Fix $\mathcal{T}$ (at most $m^{m-2}$ labeled trees on $\{1,\dots,m\}$, times $2^{m-1}$ edge-type markings) and pick a root insertion $j_0 \in \{1,\dots,m\}$ and one of its $\le 1 + 2k_0$ positions representing the anchor $w$. Along any geodesic path realizing $\diam(P)$, each visited insertion $j$ contributes at most $\diam(\{x_j\} \cup S_{\alpha_j} \cup R_{\alpha_j})$ once (regardless of its degree in $\mathcal{T}$) and each traversed BKAR edge $e$ contributes $\dist(i_e, i_e')$, so $\diam(P) \le \sum_{j=1}^m \diam(\{x_j\} \cup S_{\alpha_j} \cup R_{\alpha_j}) + \sum_{e \in \tau} \dist(i_e, i_e')$, while $\abs{V(P)} + \abs{S(P)} \le (1 + 2k_0)m$. Reserving $c_2 := \frac{1}{4}\min(\kappa_0, \alpha)$ on every insertion diameter and every BKAR edge for $e^{-c_2 D}$, integrate $\int_{-\beta/2}^{\beta/2}\dd s_j = \beta$ and sum out non-root insertions from leaves to root given their parent $p(j)$:
+  \begin{itemize}
+    \item if $(j, p(j))$ is a BKAR edge, choosing one of $\le 2k_0$ slots in $p(j)$ and one in $j$ fixes the parent slot coordinate $i_{p(j)}$; summing $(x_j, \alpha_j)$ against the remaining covariance kernel $e^{-(\alpha - c_2)\abs{i_j - i_{p(j)}}}$ and the leftover internal exponential from~\eqref{eq:B2-monomial-decay} costs at most $C_3 \lambda$ (uniformly in the degree of $p(j)$, never re-charging any parent diameter);
+    \item if $(j, p(j))$ is an overlap edge, fixing either $x_j = x_{p(j)}$ or one of $\le 2k_0$ physical slots of $p(j)$ and summing $(x_j, \alpha_j)$ via~\eqref{eq:B2-monomial-decay} again costs at most $C_3 \lambda$ (uniformly in the degree of $p(j)$).
+  \end{itemize}
+  Summing the pinned root $j_0$ costs at most $C_3 \lambda$.
+\end{itemize}
+Multiplying by $4^{(1+2k_0)m}$, summing over all labeled trees, markings, and root choices, and using $m^{m-1}/m! \le e^m$ yields
+\begin{align*}
+  \sum_{\substack{P \ni w \\ \diam(P) \ge D}} \opnorm{K_P(\lambda)}\, 4^{\abs{V(P)} + \abs{S(P)}}
+  &\le e^{-c_2 D} \sum_{m=1}^\infty \frac{m(1+2k_0)\, 2^{m-1} m^{m-2}}{m!} \bigl(4^{1+2k_0} C_3 \lambda\bigr)^m \\
+  &\le C_2 \lambda\, e^{-c_2 D}
+\end{align*}
+for all $\lambda \le \lambda_0(\beta, J, r, m_0)$. All rearrangements at fixed Taylor order are justified by this absolute bound.
+\end{proof}
+
+\subsection{Conjugated Deletion Ratios, Strict Positivity, Peeling, and Restoration}
+\label{sec:B2-peeling}
+
+Because our polymers $P$ span arbitrary distances with exponential decay (no bounded graph degree), we control ratios directly via a conjugated deletion-ratio renewal inequality. For any $V \subseteq U \subseteq T \sqcup K$ and any $w \in U$ (writing $V \setminus \{w\} = V$ if $w \notin V$, and abbreviating $Z_U := Z_{U \cap T,\, U \cap K}(\lambda)$), define
+\[
+  T_w(U, V) := Z_{V \setminus \{w\}}^{-1} \bigl(Z_U Z_{U \setminus \{w\}}^{-1}\bigr) Z_{V \setminus \{w\}}, \qquad
+  T_w^{\mathrm{base}}(V) := Z_{V \setminus \{w\}}^{-1} Z_V.
+\]
+Note that $T_w^{\mathrm{base}}(V) = T_w(V, V)$ if $w \in V$ and $T_w^{\mathrm{base}}(V) = \Id$ if $w \notin V$.
+
+\begin{proposition}[Uniform Ratio Bounds, Positivity, and Peeling]
+\label{prop:B2-peeling}
+Under the hypotheses of \Cref{lem:B2-bkar}, choose $\lambda_0 > 0$ small enough that $C_2 \lambda_0 < 1/4$ and the positive majorant of~\eqref{eq:B2-KP-bound} (obtained by reserving $c_2/2$ for $e^{c_2\diam(P)/2}$ and using $\abs{P}(20/9)^{\abs{P}} \le C' 4^{\abs{P}}$) satisfies
+\[
+  \sup_{\lambda \in [0,\lambda_0]} \sum_{P \ni w} \opnorm{K_P(\lambda)}\,\abs{P}\,(20/9)^{\abs{P}} e^{c_2\diam(P)/2} \le \frac{1}{2}.
+\]
+Then for all $\lambda \in [0, \lambda_0]$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item For every $V \subseteq U \subseteq T \sqcup K$ and $w \in U$, $Z_U(\lambda)$ is invertible and strictly positive definite ($Z_U(\lambda) > 0$), and
+  \begin{equation}
+  \label{eq:B2-Tw-bound}
+    \opnorm{T_w(U, V) - \Id} \le C_2 \lambda < \frac{1}{4}.
+  \end{equation}
+  \item For every $W \subseteq K$ and every single Majorana mode $u \in W$,
+  \begin{equation}
+  \label{eq:B2-half-conj}
+    \opnorm{Z_{T, W}^{-1/2} \gamma_u Z_{T, W}^{1/2}} \le \frac{4}{3}.
+  \end{equation}
+  \item Defining $\widetilde{\phi}(d) := \sup\bigl\{\opnorm{T_w(U,V) - T_w^{\mathrm{base}}(V)} : V \subseteq U,\; w \in V,\; \dist(w, U \setminus V) \ge d\bigr\}$, we have
+  \begin{equation}
+  \label{eq:B2-phi-decay}
+    \widetilde{\phi}(d) \le 2 C_2 \lambda\, e^{-c_2 d / 2} \qquad \forall d \ge 0.
+  \end{equation}
+  \item Consequently, with $c_{\emptyset} := Z_{T, \emptyset}(\lambda) > 0$ and $A := c_{\emptyset}^{1-p} \bigotimes_{i=1}^p Z_{T, K_i}(\lambda)$,
+  \begin{equation}
+  \label{eq:B2-ZTK-loewner}
+    \bigl(1 - C_4 e^{-c_3 g}\bigr) A \;\le\; Z_{T, K}(\lambda) \;\le\; \bigl(1 + C_4 e^{-c_3 g}\bigr) A.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) From~\eqref{eq:B2-polymer}, $Z_U Z_{U\setminus\{w\}}^{-1} - \Id = \sum_{P \subseteq U,\, w \in P} K_P Z_{U \setminus P} Z_{U\setminus\{w\}}^{-1}$. Conjugating by $Z_{V\setminus\{w\}}$ and inserting $Z_{V\setminus P} Z_{V\setminus P}^{-1}$ on both sides of $K_P$---noting that $Z_{V\setminus P}$ is parity-even and supported off $S(P)$, hence commutes identically with $K_P$---gives
+\begin{equation}
+\label{eq:B2-Tw-rec}
+  T_w(U, V) - \Id = \sum_{\substack{P \subseteq U \\ w \in P}} \bigl(Z_{V\setminus\{w\}}^{-1} Z_{V\setminus P}\bigr)\, K_P\, M_P,
+  \qquad M_P := Z_{V\setminus P}^{-1} Z_{U\setminus P} Z_{U\setminus\{w\}}^{-1} Z_{V\setminus\{w\}}.
+\end{equation}
+Order $P \setminus \{w\} = \{w_1, \dots, w_k\}$ and put $U_j := U \setminus \{w, w_1, \dots, w_{j-1}\}$, $V_j := V \setminus \{w, w_1, \dots, w_{j-1}\}$. Telescoping (valid whether $w_j \in V_j$ or $w_j \notin V_j$, since in both cases $T_{w_j}(U_j, V_j)^{-1} T_{w_j}^{\mathrm{base}}(V_j) = Z_{V_{j+1}}^{-1} Z_{U_{j+1}} Z_{U_j}^{-1} Z_{V_j}$) yields
+\begin{equation}
+\label{eq:B2-MP-factor}
+  M_P = \prod_{j=k}^{1} \Bigl(T_{w_j}(U_j, V_j)^{-1}\, T_{w_j}^{\mathrm{base}}(V_j)\Bigr), \qquad
+  Z_{V\setminus\{w\}}^{-1} Z_{V\setminus P} = \prod_{j=1}^{k} T_{w_j}^{\mathrm{base}}(V_j)^{-1}.
+\end{equation}
+Proceed by induction on $\abs{U}$. Assuming invertibility and~\eqref{eq:B2-Tw-bound} at sizes $< \abs{U}$, we have $\opnorm{T_{w_j}^{\mathrm{base}}} \le 5/4$, $\opnorm{T_{w_j}^{-1}} \le 4/3$, and $\opnorm{T_{w_j}^{-1} T_{w_j}^{\mathrm{base}}} \le 5/3$, so~\eqref{eq:B2-Tw-rec} and~\eqref{eq:B2-KP-bound} give
+\[
+  \opnorm{T_w(U, V) - \Id} \le \sum_{P \ni w} \opnorm{K_P}\,(4/3)^{\abs{P}-1}(5/3)^{\abs{P}-1}
+  = \sum_{P \ni w} \opnorm{K_P}\,(20/9)^{\abs{P}-1} \le C_2\lambda < \frac{1}{4},
+\]
+since $20/9 < 4$. Taking $V = \emptyset$ shows $Z_U Z_{U\setminus\{w\}}^{-1}$ is invertible, so $Z_U(\lambda)$ is invertible for all $\lambda \in [0, \lambda_0]$. Since $Z_U(\lambda)$ is Hermitian by \Cref{lem:B2-herm}, equals $\Id > 0$ at $\lambda = 0$, and never acquires a zero eigenvalue on $[0, \lambda_0]$, continuity of eigenvalues forces $Z_U(\lambda) > 0$.
+
+(2) For $u \in W \subseteq K$, write $Z_{T,W} = Z_{T, W\setminus\{u\}} B_u$ with $\opnorm{B_u}, \opnorm{B_u^{-1}} \le 4/3$ by~\eqref{eq:B2-Tw-bound}. Because $Z_{T, W\setminus\{u\}}$ is even and supported on $W \setminus \{u\}$, it commutes identically with $\gamma_u$, so $\opnorm{Z_{T,W}^{-1}\gamma_u Z_{T,W}} = \opnorm{B_u^{-1}\gamma_u B_u} \le 16/9$. Applying the Hadamard Three-Lines Lemma to $f(z) := Z_{T,W}^{-z}\gamma_u Z_{T,W}^z$ on the strip $0 \le \operatorname{Re} z \le 1$ (where $\opnorm{f(it)} = 1$ and $\opnorm{f(1+it)} \le 16/9$) yields~\eqref{eq:B2-half-conj} at $z = 1/2$.
+
+(3) Subtracting $T_w^{\mathrm{base}}(V) - \Id = \sum_{P \subseteq V,\, w \in P} (Z_{V\setminus\{w\}}^{-1} Z_{V\setminus P}) K_P$ from~\eqref{eq:B2-Tw-rec} gives
+\[
+  T_w(U, V) - T_w^{\mathrm{base}}(V)
+  = \sum_{\substack{P \ni w \\ P \not\subseteq V}} \bigl(Z_{V\setminus\{w\}}^{-1} Z_{V\setminus P}\bigr) K_P M_P
+  + \sum_{\substack{P \ni w \\ P \subseteq V}} \bigl(Z_{V\setminus\{w\}}^{-1} Z_{V\setminus P}\bigr) K_P (M_P - \Id).
+\]
+In the first sum, $P$ meets $U \setminus V$, so $\diam(P) \ge d$, contributing at most $C_2 \lambda e^{-c_2 d}$ by~\eqref{eq:B2-KP-bound}. In the second sum ($P \subseteq V$), every $w_j \in P \setminus \{w\}$ satisfies $\dist(w_j, U \setminus V) \ge (d - \diam(P))_+$, and each factor in~\eqref{eq:B2-MP-factor} equals $\Id - T_{w_j}(U_j, V_j)^{-1}(T_{w_j}(U_j, V_j) - T_{w_j}^{\mathrm{base}}(V_j))$, so telescoping yields $\opnorm{M_P - \Id} \le \abs{P}(5/3)^{\abs{P}}\widetilde{\phi}((d - \diam(P))_+)$. Multiplying by $e^{c_2 d/2}$ and taking the supremum over $d \ge 0$ (which is finite in any fixed finite volume) gives $\sup_d e^{c_2 d/2}\widetilde{\phi}(d) \le C_2\lambda + \frac{1}{2}\sup_d e^{c_2 d/2}\widetilde{\phi}(d)$, proving~\eqref{eq:B2-phi-decay}.
+
+(4) Peel off contact $K_i$ by adding sites $w \in K_i$ one by one to $W_V = \emptyset$ and $W_U = \bigcup_{j \neq i} K_j$, tracking $Y := Q^{-1} P B^{-1}$ with $Q = Z_{T, W_V}$, $P = Z_{T, W_U}$, and $B = c_{\emptyset}^{-1} Z_{T, \bigcup_{j\neq i} K_j}$ (so $Y_{\mathrm{init}} = \Id$). At each step $Y' = (\Id + W_w)Y$, we have identically
+\[
+  W_w = Q'^{-1} P' P^{-1} Q - \Id = \bigl(T_w^{\mathrm{base}}(V)\bigr)^{-1} \bigl(T_w(U, V) - T_w^{\mathrm{base}}(V)\bigr),
+\]
+whence $\opnorm{W_w} \le \frac{4}{3}\widetilde{\phi}(\dist(w, K \setminus K_i)) \le 3 C_2 \lambda e^{-c_2 \dist(w, K \setminus K_i)/2}$ by~\eqref{eq:B2-phi-decay}. Summing over $w \in K_i$ using the corner neighborhood count~\cite[(2.6)]{GoI} of \cite[Lemma~2.6]{GoI} gives $\opnorm{Y_{\mathrm{final}} - \Id} \le C_3 \lambda e^{-c_3 g} =: e_g$, where $Y_{\mathrm{final}} = Q^{-1} P B^{-1}$ with $Q = Z_{T, K_i} > 0$, $B = c_{\emptyset}^{-1} Z_{T, K \setminus K_i} > 0$, and $P = Z_{T, K} > 0$. Because $Q$ and $B$ are parity-even on disjoint contacts and therefore commute identically, $Y_{\mathrm{final}}$ is directly similar to the Hermitian positive definite congruence $(QB)^{-1/2} P (QB)^{-1/2}$ via $Q^{1/2} B^{-1/2}$:
+\[
+  Q^{1/2} B^{-1/2}\, Y_{\mathrm{final}}\, Q^{-1/2} B^{1/2} = (QB)^{-1/2} P (QB)^{-1/2}.
+\]
+Hence the spectrum of $(QB)^{-1/2} P (QB)^{-1/2}$ lies in $[1 - e_g,\, 1 + e_g]$, yielding the two-sided Loewner sandwich $(1 - e_g) Q B \le P \le (1 + e_g) Q B$ (with no condition-number dependence). Iterating this peeling step in Loewner order across $i = 1, \dots, p-1$ establishes~\eqref{eq:B2-ZTK-loewner}.
+\end{proof}
+
+\subsection{Proof of Theorem~B2}
+\label{sec:B2-proof}
+
+\begin{proof}[Proof of \Cref{thm:B2}]
+\emph{Part~(1):} By~\eqref{eq:B2-ZTK-loewner} and \Cref{lem:B2-decay}(2),
+\[
+  \frac{\rho_K}{Z_0} = (\rho_K^{(0)})^{1/2} Z_{T, K} (\rho_K^{(0)})^{1/2}
+\]
+lies within $(1 \pm C_4 e^{-c_3 g})$ in Loewner order of $(\rho_K^{(0)})^{1/2} A (\rho_K^{(0)})^{1/2} = \rho_0^{1/2} (L A L^\dagger) \rho_0^{1/2}$, where $L = c_L \exp(\frac{1}{4}\gamma_K^T Y \gamma_K)$. Since $A = c_{\emptyset}^{1-p}\bigotimes_{i=1}^p Z_{T, K_i}$ is a product of commuting even positive operators on $K_1, \dots, K_p$, \Cref{prop:B2-peeling}(2) gives $\opnorm{A^{-1/2}\gamma_u A^{1/2}} \le 4/3$ for every $u \in K$, hence $\opnorm{A^{-1/2}\gamma_u\gamma_v A^{1/2}} \le 16/9$ for all $u, v \in K$. Summing with~\eqref{eq:B2-Y-l1},
+\[
+  \opnorm{A^{-1/2}\Bigl(\frac{1}{4}\gamma_K^T Y \gamma_K\Bigr) A^{1/2}}
+  \le \frac{4}{9}\sum_{u, v \in K} \abs{Y_{uv}} \le C_5 e^{-c_1 g}.
+\]
+Functional calculus gives $\opnorm{A^{-1/2} L A^{1/2} - c_L \Id} \le C_6 e^{-c_1 g}$, so
+\[
+  \bigl(1 - C_7 e^{-c_1 g}\bigr) A \;\le\; c_L^{-2} L A L^\dagger \;\le\; \bigl(1 + C_7 e^{-c_1 g}\bigr) A.
+\]
+Conjugating by $\rho_0^{1/2} = \bigotimes_{i=1}^p (\rho_{K_i}^{(0)})^{1/2}$ and absorbing the positive scalar factor $Z_0 c_L^2 c_{\emptyset}^{1-p}$ into the product factors proves~\eqref{eq:B2-loewner} with $\sigma_i \propto (\rho_{K_i}^{(0)})^{1/2} Z_{T, K_i}(\lambda) (\rho_{K_i}^{(0)})^{1/2} > 0$ even on $K_i$.
+
+\emph{Part~(2):} We feed Part~(1) into the Graded 2D Reduction Engine (\Cref{thm:appC-graded-engine} in \Cref{app:fermionic-engine}). In \Cref{thm:appC-graded-engine}, the contact strips on each tile rectangle $T$ have fixed thickness ratio ($t_K \le 4\lfloor b/100\rfloor$, $g = b/4$) and fixed aspect ratio, fixing universal $(C_K, C_{\mathrm{asp}})$. Before any cut, declare the centered ball $B_r(x) \cap \Lambda$ (including $x$ as a support label) to be the support region of each whole interaction term $V_x$, and cut solely by dropping whole terms whose declared support exits the notched core $D \subseteq T$ (never splitting a term $V_x$). Then the core Hamiltonian $H_D = \frac{i}{4}\gamma^T A_{0,D}\gamma + \sum_{B_r(x) \cap \Lambda \subseteq D} V_x$ (padded by zero on $T \setminus D$, which multiplies the unnormalized marginal on $K$ only by a positive scalar) has principal compression $\opnorm{A_{0,D}} \le \opnorm{A_0} \le J$ (by Cauchy interlacing on $i A_0$) and every retained $V_x$ obeys $\opnorm{V_x} \le \lambda$. Thus $H_D$ lies in the exact same model class with identical $(\beta, J, r, m_0, \lambda)$, so Part~(1) establishes~\eqref{eq:appC-bad}--\eqref{eq:appC-good} with a single term ($\omega_1 = e^{-\beta H_D}$, $q = 0$, $\delta = C_0 e^{-cg}$). With $g = b/4$ and $b = \lceil a \log \ell \rceil$, choosing $a > 12/c$ sufficiently large (handling the finite range of small $\ell$ where $g < g_0$ or $\delta > c_0 \ell^{-3}$ by a single parity-even global gate, as in \cite[Section~3]{GoI}) ensures both $g \ge g_0$ and $\delta \le c_0 \ell^{-3}$ uniformly over all tiles. Applying \Cref{thm:appC-graded-engine} proves Part~(2).
+\end{proof}
+
+\appendix
+\setcounter{section}{2}
+
+\section{Graded Fermionic Reduction Engine (Case~(a))}
+\label{app:fermionic-engine}
+
+This appendix provides the graded fermionic transfer of the two-sided Loewner Case~(a) of \cite[Theorem~3.1]{GoI} (for strictly positive parity-even factors $\sigma_{iu} > 0$), establishing every algebraic, analytic, and spectral-gap modification required to transfer \cite[Section~3]{GoI} from spin tensor products to the parity-even subalgebra $\mathrm{Cl}^+(\Lambda)$ of a two-dimensional Majorana fermion lattice. (Theorem~B2 uses only the two-sided Loewner Case~(a) with strictly positive factors and never invokes Case~(b)'s shielded minimax argument.)
+
+\begin{theorem}[Graded 2D Reduction Engine, Two-Sided Loewner Case~(a)]
+\label{thm:appC-graded-engine}
+Let $\Lambda \subset \Z^2$ be an open square of $n$ fermionic sites, each carrying an even number $m_0$ of Hermitian Majorana modes with graded algebra $\mathrm{Cl}(\Lambda) = \bigotimes_{x \in \Lambda}^{\mathrm{gr}} \mathrm{Cl}(x)$. Let $H = \sum_X h_X \in \mathrm{Cl}^+(\Lambda)$ be a finite-range bounded-strength Hamiltonian whose local terms $h_X \in \mathrm{Cl}^+(X)$ are termwise parity-even (note any globally even $H$ can be termwise evenized by parity averaging without changing supports or increasing norms), let $\beta > 0$ be fixed, and let $\eps \in (0, 1/2)$. Set $\ell := \log(100 n/\eps)$ and $b := \lceil a \log \ell \rceil$ for a sufficiently large constant $a > 0$. Suppose that for every notched core $D \subseteq T$ of a tile rectangle $T$ of side $\asymp H_{\mathrm{side}} = \poly(\ell)$ (carrying the whole-term restricted parity-even Hamiltonian $H_D$, padded with zero-interaction isolated sites on $T \setminus D$) and its $p \le 6$ side-anchored boundary contact strips $K = \bigsqcup_{i=1}^p K_i$ (thickness $t_K \le 4\lfloor b/100\rfloor$, mutual separation $\ge g = b/4$, and fixed aspect ratio as in \cite[Section~3]{GoI}), the unnormalized operator $e^{-\beta H_D}$ admits a finite parity-even positive decomposition $e^{-\beta H_D} = \sum_u \omega_u$ ($\omega_u \in \mathrm{Cl}^+(D)$, $\omega_u \ge 0$) such that
+\begin{align}
+  \Tr_{D \setminus K}\!\Bigl(\sum_{\text{bad } u} \omega_u\Bigr)
+    &\le q\,\Tr_{D \setminus K}\!\bigl(e^{-\beta H_D}\bigr), \label{eq:appC-bad} \\
+  (1 - \delta)\bigotimes_{i=1}^p \sigma_{iu}
+    \;\le\; \Tr_{D \setminus K}(\omega_u)
+    &\le (1 + \delta)\bigotimes_{i=1}^p \sigma_{iu} \qquad \text{for every good } u, \label{eq:appC-good}
+\end{align}
+with strictly positive parity-even $\sigma_{iu} \in \mathrm{Cl}^+(K_i)$, $\sigma_{iu} > 0$, a sufficiently small constant $q \ge 0$ (including $q = 0$), and $\delta \le c_0 \ell^{-3}$ for a sufficiently small constant $c_0 > 0$. Here $\Tr_{D \setminus K}$ denotes the mode-grouped fermionic partial trace. Then $e^{-\beta H}/Z$ is fermionically $(\polylog(n/\eps), \eps)$-trivial in the sense of \cite[Definition~2.2]{GoI}.
+\end{theorem}
+
+We prove \Cref{thm:appC-graded-engine} in four self-contained lemmas tracking each stage of \cite[Section~3]{GoI} verbatim.
+
+\begin{lemma}[Parity-Even Commutativity, CAR Conditional Expectation, and Even Lieb--Robinson]
+\label{lem:appC-car-ce}
+Let $m_0$ be even on every site.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Disjoint even commutativity:} Any two parity-even operators $X \in \mathrm{Cl}^+(A)$ and $Y \in \mathrm{Cl}^+(B)$ supported on disjoint subsets $A \cap B = \emptyset$ commute identically: $[X, Y] = 0$.
+  \item \emph{CAR conditional expectation:} For any subset $S \subseteq \Lambda$, let $\mathcal{M}(\Lambda \setminus S)$ be the set of all $2^{m_0 \abs{\Lambda \setminus S}}$ normalized Majorana monomials supported on $\Lambda \setminus S$ (each Hermitian or anti-Hermitian unitary, $M^\dagger M = \Id$). Define $\cE_S : \mathrm{Cl}^+(\Lambda) \to \mathrm{Cl}^+(S)$ by
+  \begin{equation}
+  \label{eq:appC-ce}
+    \cE_S(X) := 2^{-m_0\abs{\Lambda \setminus S}} \sum_{M \in \mathcal{M}(\Lambda \setminus S)} M^\dagger X M.
+  \end{equation}
+  Then $\cE_S$ is a unital completely positive, Hermiticity-preserving, operator-norm-contractive projection onto $\mathrm{Cl}^+(S)$ satisfying $\cE_{S_1}\cE_{S_2} = \cE_{S_1 \cap S_2}$ for all $S_1, S_2 \subseteq \Lambda$, and
+  \begin{equation}
+  \label{eq:appC-ce-comm}
+    \opnorm{X - \cE_S(X)} \le \sup_{M \in \mathcal{M}(\Lambda \setminus S)} \opnorm{[X, M]} \qquad \forall X \in \mathrm{Cl}^+(\Lambda).
+  \end{equation}
+  \item \emph{Even Lieb--Robinson iteration against exterior monomials:} Let $K(t) = \sum_\alpha K_\alpha(t) \in \mathrm{Cl}^+(\Lambda)$ be a (possibly time-dependent) finite-range parity-even generator with supremum overlap bound $\chi$ (bounding $\sum_{\alpha} \sup_t \opnorm{K_\alpha(t)}$ over all terms meeting any fixed support or seed support), and let $U(u)$ be the time-ordered unitary propagator generated by $K(t)$ over an interval of length $\abs{u}$. For any parity-even seed $O \in \mathrm{Cl}^+(S_0)$ and any exterior Majorana monomial $M \in \mathcal{M}(\Lambda \setminus S)$ (of \emph{either} parity) requiring at least $l_M$ successive interacting term supports to connect $S_0$ to $\supp(M)$ (with $l_M = +\infty$ if no connecting chain exists),
+  \begin{equation}
+  \label{eq:appC-lr}
+    \opnorm{[U(u)^\dagger O U(u),\, M]} \le 2\opnorm{O} \sum_{j \ge l_M} \frac{(2\chi \abs{u})^j}{j!} \le 2\opnorm{O}\, e^{2e\chi \abs{u} - l_M}.
+  \end{equation}
+  Consequently, setting $l_S := \min_{x \in \Lambda \setminus S} d_{\mathrm{int}}(S_0, x)$---the minimum number of successive interacting term supports required to connect $S_0$ to any site $x \in \Lambda \setminus S$ (with $l_S = +\infty$ if $\Lambda \setminus S$ is completely decoupled from $S_0$)---every nontrivial $M \in \mathcal{M}(\Lambda \setminus S) \setminus \{\Id\}$ obeys $l_M \ge l_S$, and hence
+  \begin{equation}
+  \label{eq:appC-lr-ce}
+    \opnorm{U(u)^\dagger O U(u) - \cE_S\bigl(U(u)^\dagger O U(u)\bigr)} \le 2\opnorm{O}\, e^{2e\chi \abs{u} - l_S}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every Majorana in $A$ anticommutes with every Majorana in $B$; moving an even monomial on $A$ past an even monomial on $B$ incurs $(-1)^{2a \cdot 2b} = +1$.
+
+(2) Expand any $X \in \mathrm{Cl}^+(\Lambda)$ uniquely in the orthonormal Majorana monomial basis $X = \sum_{I \subseteq \Lambda_{\mathrm{modes}},\, \abs{I}\text{ even}} c_I \gamma_I$. If $I$ contains a mode $a \notin S$, then conjugating by the single Majorana $\gamma_a$ gives $\gamma_a \gamma_I \gamma_a = -\gamma_I$ (since $\abs{I}$ is even, $\gamma_a$ anticommutes with the $\abs{I}-1$ odd number of remaining modes in $I$ and commutes with itself!). Pairing each $M \in \mathcal{M}(\Lambda \setminus S)$ with $\gamma_a M$ cancels every term with $I \not\subseteq S$ identically, while if $I \subseteq S$ then $M^\dagger \gamma_I M = \gamma_I$ because $\abs{I}$ is even (so $\gamma_I$ commutes with every exterior Majorana regardless of the parity of $M$). Thus $\cE_S(X) \in \mathrm{Cl}^+(S)$ equals the exact projection onto monomials supported inside $S$. Unitality, complete positivity, Hermiticity preservation, contractivity, and $\cE_{S_1}\cE_{S_2} = \cE_{S_1 \cap S_2}$ follow immediately from~\eqref{eq:appC-ce}. Finally, $X - \cE_S(X) = 2^{-m_0\abs{\Lambda\setminus S}} \sum_M M^\dagger [M, X]$ yields~\eqref{eq:appC-ce-comm}.
+
+(3) Write $O(u) := U(u)^\dagger O U(u)$. Because $O \in \mathrm{Cl}^+(S_0)$ is \emph{even}, $[O, M] = 0$ whenever $S_0 \cap \supp(M) = \emptyset$, regardless of whether $M$ is even or odd. Removing the sum $K_{\mathrm{touch}}(t)$ of parity-even terms touching $S_0$ by unitary interaction-picture conjugation preserves evenness of $O$ and leaves $M$ untouched if $S_0$ and all touching supports miss $\supp(M)$; iterating the ordered-time Duhamel commutator integral over touching parity-even terms $K_\alpha(t)$ (which likewise commute with any $M$ supported off $\supp(K_\alpha)$, regardless of the parity of $M$) reproduces the identical ordered-simplex path sum $\sum_{j \ge l_M} (2\chi\abs{u})^j/j! \le e^{2e\chi\abs{u} - l_M}$ of \cite[Section~3]{GoI} (and vanishes identically if $l_M = +\infty$). Since $[O(u), \Id] = 0$ and every nontrivial $M \in \mathcal{M}(\Lambda \setminus S) \setminus \{\Id\}$ touches at least one site $x \in \Lambda \setminus S$ and hence has $l_M \ge l_S = \min_{x \in \Lambda \setminus S} d_{\mathrm{int}}(S_0, x)$, taking the supremum over $M \in \mathcal{M}(\Lambda \setminus S)$ in~\eqref{eq:appC-lr} and combining with~\eqref{eq:appC-ce-comm} gives~\eqref{eq:appC-lr-ce}.
+\end{proof}
+
+\begin{lemma}[Parity-Even Cuts, Sequential Splittings, and Defect Percolation]
+\label{lem:appC-cuts}
+Under the hypotheses of \Cref{thm:appC-graded-engine}, the Gaussian-gauge QBP cuts, Manhattan-level interval-moment shell bounds (\cite[Lemma~3.2]{GoI}), interface splitting, vertical and horizontal thinning, whole-term internal tile cuts, and defect percolation of \cite[Section~3]{GoI} remain entirely inside $\mathrm{Cl}^+(\Lambda)$ with identical norms, supports, relative operator-order errors $z$, and percolation cluster bounds.
+\end{lemma}
+
+\begin{proof}
+Every interaction term $h_X$ of $H$ is parity-even. Therefore every cut Hamiltonian $H_s$, every Gaussian-gauge QBP generator $K_s, \eta_s$ from~\cite{NishikawaKuwahara2026}, every restricted propagator $P_S, Q_j, F_0, U_0$, and every positive compensation operator $B_T$ belongs to $\mathrm{Cl}^+(\Lambda)$. By \Cref{lem:appC-car-ce}(1)--(3), replacing exterior Haar averaging by $\cE_S$ in the shell decompositions of \cite[Lemma~3.2]{GoI} gives identical exponential shell bounds at every rate $a > 0$, because all generators and seeds are parity-even and commute on disjoint supports. For internal tile cuts, each interaction term $h_X$ retains its declared support $X$ before cutting (never splitting a term), so $H_D$ is the sum of whole parity-even terms supported in $D$, padded by zero on $T \setminus D$. Every positive weight $W_e, \widehat{W}_e, Q_j^\dagger Q_j$ is parity-even on its claimed support, so disjoint resources commute identically; all sequential relative-order splits $Y = (1-z)Y_0 + [Y - (1-z)Y_0]$, skipped-trial commutations, and the connected bad-component percolation bound at size $\lceil\log_2(100n/\eps)\rceil$ (giving surviving merged resources of diameter $O(H_{\mathrm{side}}\ell)$ with at most $h_0 = O(\ell)$ adjacent clean tiles) carry over verbatim inside $\mathrm{Cl}^+(\Lambda)$.
+\end{proof}
+
+\begin{lemma}[Graded Kraus Stacks, Even Purifications, and Parity-Intertwining Polar Decomposition]
+\label{lem:appC-kraus}
+For each retained word after defect percolation in \Cref{lem:appC-cuts}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Every merged resource $e$ carries a globally parity-even positive density $\rho_e \in \mathrm{Cl}^+(A_e)$ (which may possess coherences that are locally odd on individual legs $A_{ve}$ while globally even on $A_e$). Pairing each parity-homogeneous eigenvector of $\rho_e$ with an orthogonal ancilla basis state of matching fermion parity (using an even number of ancilla Majorana modes placed at the anchor of $e$) yields a \emph{globally parity-even} purification $\ket{\phi_e}$ on $A_e \cup \mathrm{anc}_e$, prepared from a product input in $\mathrm{Cl}^+(x \cup \mathrm{anc}_x)$ by a parity-even unitary of diameter $O(H_{\mathrm{side}}\ell)$. Because each $\ket{\phi_e}$ is globally even on disjoint mode sets, $\ket{\Phi_0} := \bigotimes_e \ket{\phi_e}$ is an unambiguous graded tensor product.
+  \item For each clean tile $v$ and outcome $u$ in~\eqref{eq:appC-bad}--\eqref{eq:appC-good}, define the tile Kraus stack $L_{vu}$ as a parity-even linear map on the full graded Fock spaces by appending the globally parity-even purifications of the collar identity $\Id_{B_v \setminus A_v}$ and the parity-even core state $\omega_u$, applying the globally parity-even operator $F_v \Omega_{B_v}$, and retaining the local ancilla environment $E_v$. Using mode-grouped partial trace over $E_v$, contracting $\bigotimes_v L_{vu}$ with $\ket{\Phi_0}$ reproduces the exact target post-cut state and yields parity-even effects $G_{vu} := L_{vu}^\dagger L_{vu} \in \mathrm{Cl}^+(A_v)$ on the full Fock space satisfying
+  \begin{equation}
+  \label{eq:appC-G-order}
+    G_{v,\mathrm{bad}} := \sum_{\text{bad } u} G_{vu} \;\le\; 2q\, G_v,
+    \qquad
+    (1 - \eps_{\mathrm{loc}})\, G_{0,vu} \;\le\; G_{vu} \;\le\; (1 + \eps_{\mathrm{loc}})\, G_{0,vu}
+    \quad (\text{good } u),
+  \end{equation}
+  where $G_v := \sum_u G_{vu}$, $\eps_{\mathrm{loc}} := \delta + 6\opnorm{E}$, and $G_{0,vu} = \bigotimes_e G_{0,veu}$ is a product of commuting parity-even positive operators $G_{0,veu} \in \mathrm{Cl}^+(A_{ve})$. In particular, before the final component cutoff, tensor order on the disjoint commuting parity-even effects $G_{v,\mathrm{bad}} \le 2q G_v$ (valid whenever $\opnorm{E} \le 1/9$, applied before taking the trace against the arbitrary positive merged resource weight, with no dephasing of individual legs) together with backward summation over skipped trials in \cite[Lemma~3.8]{GoI} gives the exact $(2q)^{\abs{S}}$ bad-core probability bound entering defect percolation (and in \Cref{thm:B2}, $q = 0$, so $G_{v,\mathrm{bad}} = 0$ identically).
+  \item Because each $G_{0,veu}^{1/2} \in \mathrm{Cl}^+(A_{ve})$ is parity-even, acting with $\bigotimes_{v \sim e} G_{0,veu}^{1/2}$ on $\ket{\phi_e}$ (absorbing the good product square roots leg by leg) preserves global parity-evenness of every modified resource vector $\ket{\widetilde{\phi}_e}$ (even in the presence of locally odd leg coherences). On $\operatorname{supp}(G_{0,vu})$, the polar decomposition $L_{vu} = U_{vu} T_{vu} G_{0,vu}^{1/2}$ yields a parity-even filter $T_{vu} := (G_{0,vu}^{-1/2} G_{vu} G_{0,vu}^{-1/2})^{1/2} \in \mathrm{Cl}^+(A_v)$ with $\opnorm{T_{vu} - \Id} \le \eps_{\mathrm{loc}}$ and a parity-intertwining isometry $U_{vu}$, which extends (with matched even/odd ancilla dimensions) to a parity-even tile-local unitary $U_{vu}$ on tile $v$ plus its local ancillas.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $\rho_e \in \mathrm{Cl}^+(A_e)$ commutes with the total fermion parity operator $P_{A_e}$, it diagonalizes in a basis of eigenvectors $\{\ket{\psi_{e,\alpha}}\}$ of definite parity $p_\alpha \in \{0, 1\}$. Choosing an even number of ancilla Majoranas at the anchor of $e$ with at least as many even and odd basis states as the rank of $\rho_e$ in each sector, $\ket{\phi_e} := \sum_\alpha \sqrt{\lambda_\alpha}\ket{\psi_{e,\alpha}} \otimes_{\mathrm{gr}} \ket{a_\alpha}$ (where $\ket{a_\alpha}$ has parity $p_\alpha$) is globally parity-even. Because two globally even vectors on disjoint mode sets commute under the graded swap, $\bigotimes_e \ket{\phi_e}$ is independent of ordering and is prepared from a local parity-even product state (e.g.\ vacuum on all modes inside each merged resource box) by a parity-even unitary on the resource box of diameter $O(H_{\mathrm{side}}\ell)$.
+
+(2) Because $F_v, \Omega_{B_v}, \Id_{B_v \setminus A_v}, \omega_u$ are all parity-even, the map $L_{vu}$ acting on the full graded Fock space $\mathrm{Cl}(A_v)$ (without restricting to local even subalgebras on individual legs) is parity-even and correctly acts on any locally odd-on-each-leg component of $\ket{\Phi_0}$. Under mode-grouped partial trace over the retained environment $E_v$, the adjoint satisfies $L_{vu}^\dagger L_{vu} = \Phi_{vu}^*(\Id) = G_{vu} \in \mathrm{Cl}^+(A_v)$. Writing $F_v = (\Id + E)F_{0,v}$ with $F_{0,v} = \bigotimes_e F_{ve}$ (disjoint parity-even factors $F_{ve}$) and using $(1 - 3\opnorm{E})\Id \le (\Id + E)^\dagger(\Id + E) \le (1 + 3\opnorm{E})\Id$ on the full Fock space compares $G_{vu}$ to the truncated effect $G_{vu}^0 = \Phi_{vu}^{0*}(\Id)$, which is a positive linear map of $\Tr_{D \setminus K}\omega_u$. Substituting~\eqref{eq:appC-bad} yields $G_{v,\mathrm{bad}}^0 \le q G_v^0$ and hence $G_{v,\mathrm{bad}} \le q\frac{1+3\opnorm{E}}{1-3\opnorm{E}} G_v \le 2q G_v$, while substituting~\eqref{eq:appC-good} yields the good-outcome Loewner sandwich in~\eqref{eq:appC-G-order} with $G_{0,veu} \in \mathrm{Cl}^+(A_{ve})$ identically as in \cite[Section~3]{GoI}. Since disjoint parity-even positive effects commute, tensor order holds on $\bigotimes_{v \in S} G_{v,\mathrm{bad}} \le (2q)^{\abs{S}} \bigotimes_{v \in S} G_v$ on the full Fock space before pairing with the arbitrary positive merged resource state.
+
+(3) Since $G_{0,veu} \in \mathrm{Cl}^+(A_{ve})$, its positive square root and pseudoinverse on $\operatorname{supp}(G_{0,veu})$ are parity-even, so $\ket{\widetilde{\phi}_e} \propto (\bigotimes_{v \sim e} G_{0,veu}^{1/2})\ket{\phi_e}$ remains globally parity-even. Likewise $G_{vu}$ and $G_{0,vu}$ both commute with $P_{A_v}$, so $T_{vu} \in \mathrm{Cl}^+(A_v)$ satisfies $\opnorm{T_{vu} - \Id} \le \eps_{\mathrm{loc}}$ by~\eqref{eq:appC-G-order}. Since $L_{vu}$ and $T_{vu} G_{0,vu}^{1/2}$ both intertwine fermion parity, $U_{vu} := L_{vu} G_{0,vu}^{-1/2} T_{vu}^{-1}$ maps the even and odd subspaces of $\operatorname{supp}(G_{0,vu})$ isometrically into the even and odd subspaces of the tile-plus-environment Fock space. Embedding the source with fixed even blank ancillas into the enlarged tile Fock space (appending an even ancilla mode if needed so the orthogonal complements have equal dimension in each parity sector) extends $U_{vu}$ separately in each parity sector to a parity-even tile-local unitary.
+\end{proof}
+
+\begin{lemma}[Parity-Even Commuting Idempotents, Spectral Gap, Flow, and 4-Layer CAR Blocking]
+\label{lem:appC-gap-flow}
+For each retained word in \Cref{lem:appC-kraus}, work on the active resource-register CAR algebra $\mathrm{Cl}(\Lambda_{\mathrm{act}})$ defined as the graded tensor product of the active modified resource registers supporting $\bigotimes_i \ket{\widetilde{\phi}_i}$ (holding the physical tile legs and anchored resource ancillas; any blank output ancillas used to extend the tile isometries $U_v$ to parity-even unitaries are appended in fixed even vacuum states only after the spectral flow, or equivalently penalized by commuting vacuum projectors on unused modes). Let $Q_i := \Id - \ketbra{\widetilde{\phi}_i}{\widetilde{\phi}_i}$ project off the globally parity-even modified resource vector $\ket{\widetilde{\phi}_i}$ on active resource register $i$, and define for $s \in [0, 1]$ the parity-even invertible product $S(s) := \prod_v (\Id + s(T_v - \Id))$, the commuting parity-even idempotents
+\[
+  D_i(s) := S(s) Q_i S(s)^{-1}, \qquad \mathcal{H}(s) := \sum_i D_i(s)^\dagger D_i(s).
+\]
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item As in \cite[Proposition~3.16]{GoI} (Case~(a)), for $c_0$ and $\opnorm{E}$ sufficiently small ($\ell^3 \eps_{\mathrm{loc}} \ll 1$), $\mathcal{H}(s) \in \mathrm{Cl}^+(\Lambda_{\mathrm{act}})$ has a unique normalized globally parity-even ground state $\ket{\psi(s)} \propto S(s)\bigotimes_i \ket{\widetilde{\phi}_i}$ on $\mathrm{Cl}(\Lambda_{\mathrm{act}})$ and satisfies $\mathcal{H}(s)^2 \ge \mathcal{H}(s)/2$ (spectral gap $\gamma_0 = 1/2$) uniformly for $s \in [0, 1]$.
+  \item The Gaussian spectral-flow generator $K_s$ of \cite[Proposition~3.17]{GoI} (with parameters $\gamma_0 = 1/2$, $B = 1 + \sum_i \sup_s \opnorm{\mathcal{H}_i'(s)}$, $L = \log(10^4 B(n+1)/\eps)$, $\sigma = \sqrt{2L}/\gamma_0$, and $T = 2\sigma\sqrt{L}$) belongs to $\mathrm{Cl}^+(\Lambda_{\mathrm{act}})$. Replacing exterior Haar averaging by $\cE_S$ (\Cref{lem:appC-car-ce}) in both the neighborhood-radius truncation of $(\lceil 2e\chi T + 3L\rceil + 2)$ term diameters and the vertical/horizontal interaction-picture cuts (refreshing range and overlap for the transverse pass as in \cite[Proposition~3.17]{GoI}) produces four layers of disjoint parity-even local unitaries of $\polylog(n/\eps)$ total range for the flow, with identical error bounds $2BT e^{-3L}$ and $4BT e^{-3L}$.
+  \item Combining parity-even initialization of $\bigotimes_i \ket{\widetilde{\phi}_i}$, parity-even fermionic-swap routing of anchored registers, the 4-layer parity-even flow circuit on $\mathrm{Cl}(\Lambda_{\mathrm{act}})$, appending the fixed even blank tile ancillas, applying the parity-even tile unitaries $U_v$ and parity-even extracted cut rotations, then taking the mode-grouped partial trace over ancillas and averaging over retained words, prepares $e^{-\beta H}/Z$ to trace-norm error $\le \eps$ in the sense of \cite[Definition~2.2]{GoI}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since every $\ket{\widetilde{\phi}_i}$ is globally parity-even, $Q_i \in \mathrm{Cl}^+$ and $[Q_i, Q_j] = 0$ for $i \neq j$; since every $T_v \in \mathrm{Cl}^+$ acts on disjoint tile leg sets $A_v$, the factors $\Id + s(T_v - \Id)$ commute identically and belong to $\mathrm{Cl}^+$. Hence $D_i(s) \in \mathrm{Cl}^+$ are commuting idempotents supported on the union of register $i$ and the at most $h_0 = O(\ell)$ clean tiles touching $i$. Both $\opnorm{D_i(s) - Q_i}$ and $\opnorm{D_i'(s)}$ are $O(h_0 \eps_{\mathrm{loc}})$, and each support overlaps at most $O(h_0^2)$ other supports. By the exact commuting-idempotent identity
+\[
+  \mathcal{H}(s)^2 = \sum_{i,j} (D_i D_j)^\dagger(D_i D_j) + \sum_{i,j} D_i^\dagger [D_i, D_j^\dagger] D_j
+\]
+of \cite[Section~3]{GoI}, the diagonal of the first sum is $\mathcal{H}(s)$ and the symmetric row-sum bound on $\opnorm{[D_i, D_j^\dagger]}$ is $O(h_0^3 \eps_{\mathrm{loc}}) = O(\ell^3(\delta + 6\opnorm{E})) \le 1/2$ for $c_0$ and $\opnorm{E}$ sufficiently small, yielding $\mathcal{H}(s)^2 \ge \mathcal{H}(s)/2$.
+
+(2) Since $\mathcal{H}(s)$ and $\mathcal{H}'(s)$ are parity-even, $K_s \in \mathrm{Cl}^+(\Lambda_{\mathrm{act}})$ with identical ground-state residual $B e^{-L}/\gamma_0$ and time-truncation error $B\sigma\sqrt{2/\pi} e^{-2L}$. Applying \Cref{lem:appC-car-ce}(2)--(3) to each parity-even seed $\mathcal{H}_i'(s)$ localizes $K_s$ via $\cE_S$ to a neighborhood radius of $(\lceil 2e\chi T + 3L\rceil + 2)$ term diameters inside $\mathrm{Cl}^+(\Lambda_{\mathrm{act}})$ at total error $\le 2BT e^{-3L}$, yielding a parity-even generator of polylogarithmic range $r_1$, overlap $\chi_1$, and total norm $\le BT$. Vertical cuts spaced between $4w$ and $8w$ ($w = (\lceil 2e\chi_1 + 3L\rceil + 5)r_1$) separate the parity-even generator into disjoint strip evolutions plus parity-even deleted crossing terms; conjugating each deleted term by the time-dependent parity-even strip evolution and applying $\cE_S$ via \Cref{lem:appC-car-ce}(3) onto its $w$-neighborhood yields disjoint parity-even correction strips at error $\le 2BT e^{-3L}$. Refreshing the range and weighted overlap bounds for the resulting vertical-strip and collar layers and repeating horizontally (as in \cite[Proposition~3.17]{GoI}) yields four layers of disjoint parity-even unitaries on polylogarithmic rectangles at additional error $\le 4BT e^{-3L}$.
+
+(3) Routing anchored resource modes to their physical tile legs uses local fermionic swaps (each generated by a quadratic Majorana rotation, hence parity-even!). Grouping anchors into squares and coloring enlargements yields boundedly many additional layers of parity-even gates of $\polylog(n/\eps)$ diameter for resource initialization, routing, restoring $U_v$, and restoring the extracted parity-even cut rotations. Since all pure-state trace-norm errors double at most from vector errors, and taking the mode-grouped partial trace over ancillas contracts trace norm, averaging over retained words gives total error $\le \eps$ and completes the proof of \Cref{thm:appC-graded-engine}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{BLMT24}
+
+\bibitem[AR95]{AbdesselamRivasseau1995}
+Abdelmalek Abdesselam and Vincent Rivasseau.
+\newblock Trees, forests and jungles: A botanical garden for cluster
+  expansions.
+\newblock In {\em Constructive Physics: Results in Field Theory, Statistical
+  Mechanics and Condensed Matter Physics}, volume 446 of {\em Lecture Notes in
+  Physics}, pages 7--36. Springer, 1995.
+\newblock \texttt{arXiv:hep-th/9409094}.
+
+\bibitem[BLMT24]{BakshiLiuMoitraTang2024}
+Ainesh Bakshi, Allen Liu, Ankur Moitra, and Ewin Tang.
+\newblock High-temperature {Gibbs} states are unentangled and efficiently
+  preparable.
+\newblock \texttt{arXiv:2403.16850}, 2024.
+
+\bibitem[BMT26]{BakshiMoitraTan2026}
+Ainesh Bakshi, Ankur Moitra, and Xinyu Tan.
+\newblock Algorithmic aspects of the {Fermi--Hubbard} model.
+\newblock \texttt{arXiv:2604.08408v2}, 2026.
+
+\bibitem[BV05]{BravyiVyalyi2005}
+Sergey Bravyi and Mikhail Vyalyi.
+\newblock Commutative version of the $k$-local {Hamiltonian} problem and common
+  eigenspace problem.
+\newblock {\em Quantum Information and Computation}, 5(3):187--215, 2005.
+\newblock \texttt{arXiv:quant-ph/0308021}.
+
+\bibitem[Has11]{Hastings2011}
+Matthew~B. Hastings.
+\newblock Topological order at nonzero temperature.
+\newblock {\em Physical Review Letters}, 107(21):210501, 2011.
+\newblock \texttt{arXiv:1106.6026v2}.
+
+\bibitem[Kim26a]{Kim2026}
+Isaac~H. Kim.
+\newblock Global {Markov} property of quantum {Gibbs} states.
+\newblock Preprint (UC Davis), \texttt{hexagon:2612.03328v1}, 2026.
+
+\bibitem[Kim26b]{LKim2026}
+Leeseok Kim.
+\newblock Rapid mixing of quantum spin chains at any finite temperature.
+\newblock \texttt{arXiv:2610.01190v1}, 2026.
+
+\bibitem[KYL26]{KimYangLee2026}
+Andrew~D. Kim, Tai~Hsuan Yang, and Jong~Yeon Lee.
+\newblock High-temperature {Gibbs} states are uniformly {Markovian} and
+  trivial.
+\newblock \texttt{arXiv:2611.26626v1}, 2026.
+
+\bibitem[NK26]{NishikawaKuwahara2026}
+Hideaki Nishikawa and Tomotaka Kuwahara.
+\newblock Global {Markovianity} of two-dimensional quantum {Gibbs} states:
+  Quasi-locality of quantum belief propagation and its limitations.
+\newblock \texttt{arXiv:2612.25936}, 2026.
+
+\bibitem[RS26]{RouzeStilckFranca2026}
+Cambyse Rouz{\'e} and Daniel {Stilck Fran{\c{c}}a}.
+\newblock Rapid mixing of {Gibbs} samplers via quantum {Dobrushin--Shlosman}
+  conditions.
+\newblock \texttt{arXiv:2610.03578v2}, 2026.
+
+\bibitem[{\v{S}}MBB25]{SmidMBB2025NatComm}
+{\v{S}}t{\v{e}}p{\'a}n {\v{S}}m{\'i}d, Richard Meister, Mario Berta, and
+  Roberto Bondesan.
+\newblock Polynomial-time quantum {Gibbs} sampling for the weak and strong
+  coupling regime of the {Fermi--Hubbard} model at any temperature.
+\newblock {\em Nature Communications}, 16:10736, 2025.
+
+\bibitem[{\v{S}}MBB26]{SmidMBB2025Rapid}
+{\v{S}}t{\v{e}}p{\'a}n {\v{S}}m{\'i}d, Richard Meister, Mario Berta, and
+  Roberto Bondesan.
+\newblock Rapid mixing of quantum {Gibbs} samplers for weakly-interacting
+  quantum systems.
+\newblock \texttt{arXiv:2510.04954v3} (submitted December 10, 2026), 2026.
+
+\bibitem[TZ25]{TongZhan2025}
+Yu~Tong and Yongtao Zhan.
+\newblock Fast mixing of weakly interacting fermionic systems at any
+  temperature.
+\newblock {\em PRX Quantum}, 6(3):030301, 2025.
+\newblock \texttt{arXiv:2501.00443}.
+
+\bibitem[I]{GoI}
+D.~Goel, \emph{Hastings's (2011) 2D Thermal Triviality Question Reduces to a Single Corner Inequality}, preprint (2026), \href{https://doi.org/10.5281/zenodo.25371875}{doi:10.5281/zenodo.25371875}
+
+\bibitem[III]{GoIII}
+D.~Goel, \emph{Gibbs States Pass Structured Joint Separability Tests; Ten Barriers Pinpoint What the 2D Reduction Still Needs}, preprint (2026), \href{https://doi.org/10.5281/zenodo.25371891}{doi:10.5281/zenodo.25371891}
+
+\end{thebibliography}
+
+\end{document}
