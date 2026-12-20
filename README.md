@@ -14,3 +14,15 @@ Hastings proved that every two-dimensional finite-range commuting quantum spin H
 ## Copyright
 
 Copyright © 2026 Dave Goel. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | RFC 3161 (DigiCert): `2026-12-20 03:16:00 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980871** (`2026-12-20 03:25:21 UTC`)
+
+The tag-time `SHA256SUMS` manifest certified by each proof is preserved verbatim at its release tag.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
