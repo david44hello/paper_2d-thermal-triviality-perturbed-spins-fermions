@@ -1,11 +1,11 @@
 # Weak Noncommuting Perturbations Keep 2D Commuting Spins and Free Fermions Thermally Trivial at Every Positive Temperature
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (First version: December 18, 2026 UTC)  
+**Version:** `v2` (First version: December 18, 2026 UTC; This version: December 20, 2026 UTC; explicit LaTeX cross-references for cross-compiler portability)  
 **Series:** Part II of three companion papers sharing one numbering  
-**Preprint:** [Zenodo (`v1`): 10.5281/zenodo.25371886](https://doi.org/10.5281/zenodo.25371886) · [latest version: 10.5281/zenodo.25371885](https://doi.org/10.5281/zenodo.25371885)
+**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25436816](https://doi.org/10.5281/zenodo.25436816) · [Zenodo (`v1`): 10.5281/zenodo.25371886](https://doi.org/10.5281/zenodo.25371886) · [latest version: 10.5281/zenodo.25371885](https://doi.org/10.5281/zenodo.25371885) · [Hexagon: 2612.04110](https://hexagonmath.org/2612.04110)
 
-[Read the v1 paper](paper/2d_thermal_triviality_perturbed_spins_fermions_v1.pdf) · [v1 LaTeX source](paper/2d_thermal_triviality_perturbed_spins_fermions_v1.tex)
+[Read the v2 paper](paper/2d_thermal_triviality_perturbed_spins_fermions_v2.pdf) · [v2 LaTeX source](paper/2d_thermal_triviality_perturbed_spins_fermions_v2.tex)
 
 ## Abstract
 
