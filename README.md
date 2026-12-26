@@ -11,9 +11,14 @@
 
 Hastings proved that every two-dimensional finite-range commuting quantum spin Hamiltonian has a thermally trivial Gibbs state at every nonzero temperature T > 0—meaning it is close in trace norm to a classical mixture of states prepared by polylogarithmic-range local quantum circuits from product states—and raised the open question of what happens for arbitrary noncommuting two-dimensional Hamiltonians. We establish unconditional all-temperature two-dimensional thermal triviality in two broad noncommuting model classes. (i) Arbitrary finite-range commuting spin Hamiltonians plus weak arbitrary noncommuting local perturbations have (polylog(n/ε), ε)-trivial Gibbs states at every T > 0 whenever the perturbation strength is below an explicit temperature-dependent threshold, with total circuit range O(log(n/ε)) at fixed temperature (Theorem B1). No spatial-mixing assumption on the reference is needed, so this covers weak noncommuting perturbations of critical and ordered two-dimensional Ising models at T ≤ T_c as well as perturbed two-dimensional toric codes on open squares. (ii) For arbitrary finite-range two-dimensional quadratic Majorana fermion Hamiltonians—including complex-hopping chiral Chern insulators and Bogoliubov–de Gennes superconductors—plus sufficiently weak arbitrary finite-range parity-even interactions, contact marginals on separated boundary strips satisfy a two-sided Loewner factorization with no condition-number loss, and the Gibbs state is fermionically (polylog(n/ε), ε)-trivial via explicit parity-even circuits (Theorem B2). For (ii) we develop a graded fermionic version of the global two-dimensional reduction theorem of a companion paper. The proved perturbation thresholds depend on the temperature and tend to zero as T → 0.
 
-## Copyright
+## Lean 4 Formalization
 
-Copyright © 2026 Dave Goel. All rights reserved.
+A partial Lean 4 formalization of version 2 of this paper is in [`lean/`](lean/). See [`lean/README.md`](lean/README.md) for the exact scope, checked theorems, and assumed interfaces.
+
+## License
+
+- Manuscript (`paper/`): Copyright © 2026 Dave Goel. All rights reserved.
+- Lean 4 formalization and repository documentation (`lean/` and root documentation): Copyright © 2026 Dave Goel. Licensed under the Apache License, Version 2.0 (see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE)).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
