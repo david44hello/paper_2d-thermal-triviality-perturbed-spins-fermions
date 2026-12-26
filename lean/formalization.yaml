@@ -1,0 +1,200 @@
+version: v0.4
+project:
+  name: >-
+    Weak Noncommuting Perturbations Keep 2D Commuting Spins and Free Fermions Thermally Trivial at Every Positive Temperature (compared: Theorem B1 given [BV05]; Theorem B2 Part (1) given [AR95])
+  description: >-
+    Two compared theorems on two-dimensional quantum Gibbs states at every inverse temperature
+    beta > 0 under weak finite-range perturbations. (Theorem B1 / Theorem 5.1) Given the
+    finite-dimensional commuting-algebra structure lemma of Bravyi and Vyalyi (2005) as an
+    explicit typed hypothesis (BravyiVyalyi2005Structure), any finite-range commuting 2D spin
+    Hamiltonian perturbed by arbitrary weak noncommuting finite-range interactions of strength
+    lam <= b1Lambda0(beta, J, R) has Gibbs state thermally trivial at logarithmic range
+    O(R exp(2 beta J (13 R)^2) log(8 n / eps)) on every 2D open square for 0 < eps < 1 (the
+    triviality sentence of Theorem 5.1, called Part (a) here), and for every R >= 1 there exist
+    c_R > 0 and g_0 depending only on R (and C_pref > 0 depending on R, C_K, C_asp) such that on
+    any bounded-aspect rectangle openRect Lx Ly and any subset D <= openRect Lx Ly containing
+    1 to 6 nonempty side-anchored contacts of thickness <= C_K g (at most two on each of the left
+    and right sides and at most one on each of the bottom and top sides, at pairwise l1 distance
+    >= g and longitudinal separation >= g along a common side) with g >= g_0, its whole-term core
+    Gibbs operator satisfies operator-order corner contact factorization with exact product
+    marginals (delta = 0) on good terms and bad-term marginal <= C_pref exp(-c_R g) times the
+    full marginal (the contact sentence of Theorem 5.1, called Part (b) here). (Theorem B2 / Theorem 6.1, Part (1))
+    Given the Brydges-Kennedy-Abdesselam-Rivasseau forest formula and Gram-matrix positivity
+    (Abdesselam and Rivasseau 1995) as an explicit typed hypothesis (AbdesselamRivasseau1995BKAR),
+    for fixed k_0 >= 1, r, beta > 0, J >= 0 there exist geometry-free lam_0 > 0 and c > 0, and
+    for any C_K > 0, C_asp >= 1 there exist C_0 > 0 and g_0 (depending on C_K, C_asp, independent
+    of H_side, Lx, Ly, g), such that for all g >= g_0, all 1 to 6 side-anchored contacts with the
+    same geometry, and any finite-range 2D quadratic Majorana fermion Hamiltonian perturbed by weak
+    finite-range parity-even interactions (0 <= lam <= lam_0), the unnormalized contact marginal
+    rho_K satisfies the two-sided Loewner sandwich (1 - C_0 exp(-c g)) prod sigma_i <= rho_K <=
+    (1 + C_0 exp(-c g)) prod sigma_i for strictly positive parity-even contact operators sigma_i
+    with no condition-number loss. No proof step of the paper is assumed in either compared
+    theorem. All proofs use only Lean's three standard axioms.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [quant-ph, math-ph, cond-mat.stat-mech]
+  msc2020: [82B10, 81P68, 82B20, 81V74]
+sources:
+- title: "Weak Noncommuting Perturbations Keep 2D Commuting Spins and Free Fermions Thermally Trivial at Every Positive Temperature"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25371885"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25371885
+  relationship: formalizes
+  note: >-
+    Preprint; this concept DOI stands for all versions. Theorem numbers (Theorem 5.1 / B1,
+    Theorem 6.1 / B2, Theorem C.1) follow version 2; internal Lean helper names in Section 6 are
+    numbered one lower than in version 2 (`lemma_6_2` = Lemma 6.3, `lemma_6_3` = Lemma 6.4,
+    `lemma_6_4_and_6_5` = Lemmas 6.5-6.6, `prop_6_6` = Proposition 6.7). The compared entry covers
+    Theorem B1 (Theorem 5.1; we call its triviality sentence Part (a) and its contact sentence
+    Part (b)) and Theorem B2 Part (1). Theorem B2 Part (2) and Theorem C.1 are proved in the
+    library only under two further assumed interfaces, GoISection3CutsAndPercolation and
+    GoIProp317SpectralFlowBlocking; parts of Lemmas C.2, C.4, and C.5(1),
+    `lemma_C_3_parity_even_net`, and `[GoI, Lemma 2.6]` are proved without them and excluded from
+    the compared challenge.
+- title: "Commutative version of the k-local Hamiltonian problem and common eigenspace problem"
+  authors: [Sergey Bravyi, Mikhail Vyalyi]
+  id: "arXiv:quant-ph/0308021"
+  type: paper
+  location: https://arxiv.org/abs/quant-ph/0308021
+  relationship: other
+  note: >-
+    Quantum Information and Computation 5(3):187-215 (2005). Enters Theorem B1 as the explicit
+    typed hypothesis BravyiVyalyi2005Structure.
+- title: "Trees, forests and jungles: A botanical garden for cluster expansions"
+  authors: [Abdelmalek Abdesselam, Vincent Rivasseau]
+  id: "arXiv:hep-th/9409094"
+  type: paper
+  location: https://arxiv.org/abs/hep-th/9409094
+  relationship: other
+  note: >-
+    Lecture Notes in Physics 446, pp. 7-36 (1995). Enters Theorem B2 Part (1) as the explicit
+    typed hypothesis AbdesselamRivasseau1995BKAR (including PSD property of the forest Gram matrix).
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Logarithmic-range thermal triviality for perturbed 2D commuting spins and two-sided Loewner contact factorization for perturbed 2D quadratic fermions (given [BV05] and [AR95])
+  abstract: >-
+    Machine-checked proofs of two main theorems on 2D quantum Gibbs states at every inverse
+    temperature beta > 0. Given the commuting-algebra structure lemma of Bravyi and Vyalyi (2005),
+    weakly perturbed 2D commuting spin Hamiltonians are thermally trivial at logarithmic circuit
+    range on open squares (for 0 < eps < 1), and on bounded-aspect rectangles with 1 to 6
+    side-anchored contacts of thickness <= C_K g at pairwise l1 distance and same-side gap
+    >= g >= g_0 their core Gibbs operator is a finite sum of positive terms whose good terms have
+    exact product marginals (delta = 0) on the contacts and whose bad terms together have marginal
+    at most C_pref exp(-c_R g) times the full marginal (Theorem B1 / Theorem 5.1). Given the BKAR
+    forest formula of Abdesselam and Rivasseau (1995), weakly perturbed 2D quadratic Majorana
+    fermion Hamiltonians satisfy two-sided Loewner contact factorization with strictly positive
+    parity-even factors and no condition-number loss for 1 to 6 such contacts on a bounded-aspect
+    rectangle with g >= g_0 (Theorem B2 / Theorem 6.1, Part (1)). No proof step of the paper is
+    assumed in either compared theorem.
+status:
+  scope: >-
+    The two compared theorems in RegistryChallenge.lean state Theorem B1 (Theorem 5.1; we call its
+    triviality sentence Part (a) and its contact sentence Part (b)) and Theorem B2 (Theorem 6.1,
+    Part (1)) of version 2 of the paper. They take only two published theorems as explicit typed
+    hypotheses: BravyiVyalyi2005Structure ([BV05]) for Theorem B1 and AbdesselamRivasseau1995BKAR
+    ([AR95]) for Theorem B2 Part (1). No proof step of the paper is assumed in either compared
+    theorem. RegistryChallenge.lean has two open proofs, one for each compared theorem; no other
+    file in the library has open proofs. Also proved in PerturbedThermalTriviality/Paper/Statements.lean
+    but intentionally excluded from RegistryChallenge.lean are Theorem B2 Part (2), the combined
+    Theorem B2, and Theorem C.1 (which depend on the companion/Appendix-C QBP cut, percolation,
+    and spectral-flow blocking interfaces GoISection3CutsAndPercolation and
+    GoIProp317SpectralFlowBlocking), together with parts of Lemmas C.2, C.4, and C.5(1),
+    lemma_C_3_parity_even_net, [GoI, Lemma 2.6], and a concrete nontriviality witness. Not
+    formalized: the auxiliary Gaussian state and *-homomorphism iota in Lemma 6.3(4) (replaced by
+    the Pfaffian dilation formula), the c_L bounds and lambda = 0 sandwich of Lemma 6.4(2), the
+    separate commutator bound (C.5), time-dependent generators, and complete positivity in
+    Lemma C.2, the paper's Lemma C.3, singular-support whitening, the Kraus-stack effect-sandwich
+    derivation, the parity-intertwining isometry of Lemma C.4(3) and its unitary extension, and
+    the bounded-diameter preparation in Lemma C.4(1), ground-state uniqueness and parts (2)-(3) of
+    Lemma C.5, and in-Lean derivations of the companion/Appendix-C QBP cut, percolation, and
+    spectral-flow blocking stages.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    For the two compared theorems (theorem_B1 and theorem_B2_part_1), all physical objects (2D
+    lattice rectangles and squares, side-anchored boundary contacts, commuting spin Hamiltonians,
+    noncommuting perturbations, Jordan-Wigner Majorana operators, quadratic Majorana Hamiltonians,
+    parity-even interactions, Gibbs states, and local circuits) are defined concretely with no
+    abstract model axioms; only [BV05] and [AR95] enter as explicit typed hypotheses. Side-anchored
+    contacts (SideAnchoredContacts) follow [GoI, Lemma 2.6]: 1 to 6 nonempty contacts (at most two
+    each on left/right and one each on bottom/top) of thickness <= C_K g, pairwise l1 separation
+    >= g, and longitudinal separation >= g along any shared side (for arbitrary collar subsets
+    rather than full strips this longitudinal-gap condition is slightly narrower than disjoint
+    intervals at l1 distance >= g). In theorem_B1, Part (a) specifies 0 < eps < 1 with universal
+    C_range, and Part (b) holds for any subset D <= openRect Lx Ly containing the contacts (with
+    c_R and g_0 depending only on R, and C_pref depending on R, C_K, C_asp), stating the bad-weight
+    inequality on the contact marginal (matching [GoI, (3.1)], proved in B1_PartB.lean from
+    full-operator domination). Internal Lean helper names in Section 6 are numbered one lower than
+    in version 2 (`lemma_6_2` = Lemma 6.3, `prop_6_6` = Proposition 6.7). In Defs.lean the comment
+    on `carCondExp` cites (C.1), where version 2 prints (C.3); RegistryChallenge.lean cites (C.3).
+    Outside the compared entry, lemma_C_2_car_ce_and_lr covers time-independent generators,
+    lemma_C_4_graded_kraus requires full-space G_0.PosDef, and theorem_C1 quantifies the contact
+    factorization over all admissible side-anchored rectangles and subsets containing their
+    contacts. WHAT_TO_READ.md documents the main scope differences; the range 0 < eps < 1 is
+    stated here, and the parameter range of the first interface is stated in README.md.
+alignment:
+  statements:
+  - source: "Theorem B1 (Theorem 5.1)"
+    lean: PerturbedThermalTriviality.theorem_B1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conjunction of Parts (a) and (b) given BravyiVyalyi2005Structure ([BV05]). Part (a)
+      establishes (C_range * L_grid, eps)-thermal triviality on openSquare L_box for 0 < eps < 1
+      and 0 <= lam <= b1Lambda0 beta J R with universal C_range, p_del = exp(-2 beta J (13 R)^2),
+      and L_grid = ceil(40000 R p_del^-1 log(8 n / eps)). Part (b) establishes that for every
+      R >= 1 there exist c_R > 0 and g_0 depending only on R, and for every C_K > 0, C_asp >= 1
+      there exists C_pref > 0 depending on (R, C_K, C_asp), such that on any bounded-aspect
+      rectangle openRect Lx Ly and any subset D <= openRect Lx Ly containing 1 to 6 side-anchored
+      contacts with g >= g_0 and 0 <= lam <= b1Lambda0 beta J R, gibbsUnnorm beta (sys.HCore D)
+      satisfies SatisfiesSpinCornerOrder (exact product marginals delta = 0 on good terms, and
+      the bad terms together have marginal <= C_pref exp(-c_R g) times the full marginal).
+  - source: "Theorem B2 (Theorem 6.1), Part (1)"
+    lean: PerturbedThermalTriviality.theorem_B2_part_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given AbdesselamRivasseau1995BKAR ([AR95]). For fixed k_0 >= 1, r, beta > 0, J >= 0, yields
+      geometry-free lam_0 > 0 and c > 0 such that for any contact geometry bounds C_K > 0,
+      C_asp >= 1 there exist C_0 > 0 and g_0 (depending on C_K, C_asp, independent of H_side,
+      Lx, Ly, g) such that for every g >= g_0, all 1 to 6 side-anchored contacts obeying
+      SideAnchoredContacts, and all 0 <= lam <= lam_0, (1 - C_0 exp(-c g)) prod sigma_i <=
+      fermPartialTrace (gibbsUnnorm beta sys.H) <= (1 + C_0 exp(-c g)) prod sigma_i with strictly
+      positive parity-even sigma_i on each K_i.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+acknowledgements: >-
+  Uses Mathlib v4.37.1, including matrix spectral theory, continuous functional calculus,
+  Hadamard's three-lines theorem, and Cauchy integral formulas.
