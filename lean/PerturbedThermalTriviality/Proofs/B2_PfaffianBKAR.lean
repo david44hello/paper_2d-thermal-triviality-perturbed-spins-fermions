@@ -17,7 +17,7 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 /-!
 # Section 6.4 (Part 1): Pfaffian Identities, BKAR Forest Factorization, and Cayley's Tree Bound
 
-Pure algebraic, analytic, and combinatorial tools for Lemmas 6.4 and 6.5:
+Pure algebraic, analytic, and combinatorial tools for Lemmas 6.5–6.6:
 1. Pfaffian algebraic identities:
    - `pfaffianList_odd_zero`, `pfaffianList_swap_head`, `pfaffianList_swap_adj`.
    - `pfaffianList_append_of_ortho` (block-diagonal factorization).

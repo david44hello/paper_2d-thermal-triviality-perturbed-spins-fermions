@@ -18,11 +18,14 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 /-!
 # Compared statements and self-contained definitions (`RegistryChallenge.lean`)
 
-This file contains the self-contained definitions (matching `PerturbedThermalTriviality.Defs`)
-and the two compared main theorems (`PerturbedThermalTriviality.theorem_B1` and
-`PerturbedThermalTriviality.theorem_B2_part_1`) for the paper *Weak Noncommuting
-Perturbations Keep 2D Commuting Spins and Free Fermions Thermally Trivial at Every
-Positive Temperature*:
+This file gives self-contained definitions and three comparison targets for
+*Weak Noncommuting Perturbations Keep 2D Commuting Spins and Free Fermions
+Thermally Trivial at Every Positive Temperature*. The targets are both parts
+of Theorem B1 together, both parts of Theorem B2 together, and Theorem C.1.
+
+The notation [GoI] refers to D. Goel, *Hastings's (2011) 2D Thermal
+Triviality Question Reduces to a Single Corner Inequality*, version 2,
+doi:10.5281/zenodo.25436814. Its Section 2 specifies the contact geometry.
 
 1. Finite 2D lattice geometry (`Site`, `l1Dist`, `linfDist`, `openRect`, `openSquare`,
    `SideAnchoredContacts`).
@@ -90,7 +93,7 @@ inductive RectSide : Type
   | top
   deriving DecidableEq
 
-/-- Inner boundary collar of thickness `t` along a side of `[1, Lx] × [1, Ly]`. -/
+/-- Sites at distance at most `t` from the side, including its boundary layer. -/
 def sideCollar (Lx Ly t : ℕ) (s : RectSide) : Finset Site :=
   match s with
   | RectSide.left   => (openRect Lx Ly).filter fun x => x.1 ≤ 1 + (t : ℤ)
@@ -168,7 +171,7 @@ noncomputable def gibbsUnnorm {ι : Type*} [Fintype ι] [DecidableEq ι]
     (β : ℝ) (H : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
   matExp ((-β : ℂ) • H)
 
-/-- Normalized Gibbs state `ρ_β = e^{-β H} / Tr(e^{-β H})`. -/
+/-- Gibbs normalization by the trace. For a Hermitian Hamiltonian on a nonzero space the trace is positive. -/
 noncomputable def gibbsState {ι : Type*} [Fintype ι] [DecidableEq ι]
     (β : ℝ) (H : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
   ((gibbsUnnorm β H).trace)⁻¹ • gibbsUnnorm β H
@@ -224,7 +227,7 @@ def embedSpinOp {Λ S : Finset Site} {d : ℕ} (hS : S ⊆ Λ)
     else
       0
 
-/-- Partial trace `Tr_{Λ \ S}` from `SpinOp Λ d` to `SpinOp S d`. -/
+/-- For `S ⊆ Λ`, partial trace over the complement of `S`. -/
 def partialTraceSpin {Λ S : Finset Site} {d : ℕ}
     (A : SpinOp Λ d) : SpinOp S d :=
   fun σ τ => ∑ η : SpinBasis (Λ \ S) d, A (mergeSpin σ η) (mergeSpin τ η)
@@ -285,7 +288,7 @@ noncomputable def b1ParamA (R : ℕ) : ℝ :=
 noncomputable def b1Lambda0 (β J : ℝ) (R : ℕ) : ℝ :=
   β⁻¹ * Real.exp (-β * J * ((2 * R + 1 : ℕ) : ℝ) ^ 2) * Real.log (1 + b1ParamA R / 2)
 
-/-- Spin basis with local ancilla registers `anc : Λ → ℕ` (`anc x ≥ 1`). -/
+/-- Spin basis with local ancillary dimensions. `IsSpinThermallyTrivial` requires them to be positive. -/
 abbrev SpinBasisAnc (Λ : Finset Site) (d : ℕ) (anc : Λ → ℕ) : Type :=
   (x : Λ) → Fin d × Fin (anc x)
 
@@ -293,7 +296,7 @@ abbrev SpinBasisAnc (Λ : Finset Site) (d : ℕ) (anc : Λ → ℕ) : Type :=
 abbrev SpinOpAnc (Λ : Finset Site) (d : ℕ) (anc : Λ → ℕ) : Type :=
   Matrix (SpinBasisAnc Λ d anc) (SpinBasisAnc Λ d anc) ℂ
 
-/-- Operator on `Λ` with ancillas supported on `S ⊆ Λ`. -/
+/-- Ancillary spin support on `S ∩ Λ`. Circuit layers require `S ⊆ Λ` separately. -/
 def SpinAncSupportedOn {Λ : Finset Site} {d : ℕ} {anc : Λ → ℕ}
     (S : Finset Site) (A : SpinOpAnc Λ d anc) : Prop :=
   (∀ σ τ : SpinBasisAnc Λ d anc, (∃ x : Λ, (x : Site) ∉ S ∧ σ x ≠ τ x) → A σ τ = 0) ∧
@@ -307,7 +310,7 @@ def partialTraceSpinAnc {Λ : Finset Site} {d : ℕ} {anc : Λ → ℕ}
     (A : SpinOpAnc Λ d anc) : SpinOp Λ d :=
   fun σ τ => ∑ η : (x : Λ) → Fin (anc x), A (fun x => (σ x, η x)) (fun x => (τ x, η x))
 
-/-- Tensor product of single-site density matrices on `Λ` with local ancillas. -/
+/-- Tensor product of single-site matrices including ancillas. Preparation separately requires density matrices. -/
 def prodSpinAncState {Λ : Finset Site} {d : ℕ} {anc : Λ → ℕ}
     (loc : (x : Λ) → Matrix (Fin d × Fin (anc x)) (Fin d × Fin (anc x)) ℂ) :
     SpinOpAnc Λ d anc :=
@@ -353,7 +356,7 @@ def IsSpinThermallyTrivial (Λ : Finset Site) (d : ℕ) (ℓ ε : ℝ) (ρ : Spi
         (spinCircuitUnitary (layers α) * prodSpinAncState (loc α) *
           (spinCircuitUnitary (layers α))ᴴ)) ≤ ε
 
-/-- Product of commuting positive operators supported on disjoint contact strips `K_1, …, K_p`. -/
+/-- Ordered product of embedded spin operators. The contact application supplies positivity and disjoint supports. -/
 def prodSpinContacts {K : Finset Site} {p d : ℕ} {Ki : Fin p → Finset Site}
     (hKi : ∀ i : Fin p, Ki i ⊆ K)
     (σ : (i : Fin p) → SpinOp (Ki i) d) : SpinOp K d :=
@@ -533,17 +536,169 @@ noncomputable def QuadraticMajoranaHam.H {Λ : Finset Site} {k₀ r : ℕ} {J la
     (sys : QuadraticMajoranaHam Λ k₀ r J lam) : ClOp Λ k₀ :=
   sys.H0 + sys.V
 
-/-- Product of commuting parity-even operators supported on disjoint contact strips `K_1, …, K_p`. -/
+/-- Ordered product of embedded fermionic operators. In the contact bounds the factors are even with disjoint supports. -/
 noncomputable def prodFermContacts {K : Finset Site} {p k₀ : ℕ} {Ki : Fin p → Finset Site}
     (hKi : ∀ i : Fin p, Ki i ⊆ K)
     (σ : (i : Fin p) → ClOp (Ki i) k₀) : ClOp K k₀ :=
   (List.finRange p).foldr (fun i acc => embedFerm (hKi i) (σ i) * acc) 1
 
+/-- Lift a physical Majorana index from `k₀` pairs per site into `k₀ + anc` pairs per site. -/
+def liftAncMode {Λ : Finset Site} {k₀ anc : ℕ}
+    (a : MajoranaIdx Λ k₀) : MajoranaIdx Λ (k₀ + anc) :=
+  ((a.1.1, Fin.castAdd anc a.1.2), a.2)
+
+/-- Lift a finset of physical Majorana modes into the system+ancilla algebra. -/
+def liftAncModes {Λ : Finset Site} {k₀ anc : ℕ}
+    (I : Finset (MajoranaIdx Λ k₀)) : Finset (MajoranaIdx Λ (k₀ + anc)) :=
+  I.image liftAncMode
+
+/-- Mode-grouped fermionic partial trace over the `anc` local ancilla pairs per site. -/
+noncomputable def fermPartialTraceAnc {Λ : Finset Site} {k₀ anc : ℕ}
+    (X : ClOp Λ (k₀ + anc)) : ClOp Λ k₀ :=
+  ((2 : ℂ) ^ (k₀ * Λ.card))⁻¹ •
+    ∑ I ∈ (Finset.univ : Finset (MajoranaIdx Λ k₀)).powerset,
+      ((majoranaMonomial (liftAncModes I))ᴴ * X).trace • majoranaMonomial I
+
+/-- A single layer of disjoint parity-even fermionic unitary gates of `ℓ¹`-diameter `≤ diamBound`. -/
+structure FermCircuitLayer (Λ : Finset Site) (k₀ : ℕ) where
+  diamBound : ℕ
+  gates : List (Finset Site × ClOp Λ k₀)
+  hDisj : gates.Pairwise fun g₁ g₂ => Disjoint g₁.1 g₂.1
+  hSub : ∀ g ∈ gates, g.1 ⊆ Λ
+  hDiam : ∀ g ∈ gates, l1Diam g.1 ≤ diamBound
+  hSupp : ∀ g ∈ gates, IsFermSupportedOn g.1 g.2
+  hEven : ∀ g ∈ gates, IsParityEven g.2
+  hUnit : ∀ g ∈ gates, IsUnitaryMat g.2
+
+/-- Total parity-even unitary of a single fermionic circuit layer. -/
+def FermCircuitLayer.unitary {Λ : Finset Site} {k₀ : ℕ}
+    (layer : FermCircuitLayer Λ k₀) : ClOp Λ k₀ :=
+  layer.gates.foldr (fun g acc => g.2 * acc) 1
+
+/-- Total unitary of a fermionic circuit. -/
+def fermCircuitUnitary {Λ : Finset Site} {k₀ : ℕ}
+    (layers : List (FermCircuitLayer Λ k₀)) : ClOp Λ k₀ :=
+  layers.foldr (fun layer acc => layer.unitary * acc) 1
+
+/-- Total range `∑ r_k` of a fermionic circuit. -/
+def fermCircuitRange {Λ : Finset Site} {k₀ : ℕ}
+    (layers : List (FermCircuitLayer Λ k₀)) : ℕ :=
+  (layers.map FermCircuitLayer.diamBound).sum
+
+/-- Ordered product of embedded single-site matrices. Fermionic preparation requires even density matrices. -/
+noncomputable def prodFermSiteState {Λ : Finset Site} {k₀ : ℕ}
+    (loc : (x : Λ) → ClOp ({x.1} : Finset Site) k₀) : ClOp Λ k₀ :=
+  (Λ.attach.toList).foldr
+    (fun x acc => embedFerm (Finset.singleton_subset_iff.mpr x.2) (loc x) * acc) 1
+
+/-- Fermionic `(ℓ, ε)`-thermal triviality (`[GoI, Definition 2.2]`). -/
+def IsFermThermallyTrivial (Λ : Finset Site) (k₀ : ℕ) (ℓ ε : ℝ) (ρ : ClOp Λ k₀) : Prop :=
+  ∃ (m : ℕ) (p : Fin m → ℝ) (anc : Fin m → ℕ)
+    (loc : (α : Fin m) → (x : Λ) → ClOp ({x.1} : Finset Site) (k₀ + anc α))
+    (layers : (α : Fin m) → List (FermCircuitLayer Λ (k₀ + anc α))),
+    (∀ α : Fin m, 0 ≤ p α) ∧
+    (∑ α : Fin m, p α = 1) ∧
+    (∀ α : Fin m, ∀ x : Λ, IsDensityMat (loc α x) ∧ IsParityEven (loc α x)) ∧
+    (∀ α : Fin m, (fermCircuitRange (layers α) : ℝ) ≤ ℓ) ∧
+    traceNorm (ρ - ∑ α : Fin m, (p α : ℂ) •
+      fermPartialTraceAnc
+        (fermCircuitUnitary (layers α) * prodFermSiteState (loc α) *
+          (fermCircuitUnitary (layers α))ᴴ)) ≤ ε
+
+/-- Finite-range parity-even fermionic Hamiltonian `H = ∑_{X ⊆ Λ} h_X` on `Λ`
+as in Theorem C.1. -/
+structure LocalEvenFermHam (Λ : Finset Site) (k₀ r : ℕ) (J : ℝ) where
+  hk₀ : 1 ≤ k₀
+  hJ : 0 ≤ J
+  h : Finset Site → ClOp Λ k₀
+  h_supp : ∀ X : Finset Site, IsFermSupportedOn X (h X)
+  h_sub : ∀ X : Finset Site, h X ≠ 0 → X ⊆ Λ
+  h_diam : ∀ X : Finset Site, h X ≠ 0 → l1Diam X ≤ r
+  h_herm : ∀ X : Finset Site, (h X).IsHermitian
+  h_even : ∀ X : Finset Site, IsParityEven (h X)
+  h_bound : ∀ x ∈ Λ, ∑ X ∈ Λ.powerset.filter (fun X => x ∈ X), opNorm (h X) ≤ J
+
+/-- Total Hamiltonian `H = ∑_{X ⊆ Λ} h_X` of a `LocalEvenFermHam`. -/
+def LocalEvenFermHam.H {Λ : Finset Site} {k₀ r : ℕ} {J : ℝ}
+    (sys : LocalEvenFermHam Λ k₀ r J) : ClOp Λ k₀ :=
+  ∑ X ∈ Λ.powerset, sys.h X
+
+/-- Whole-term restriction of `LocalEvenFermHam` to a notched core `D ⊆ Λ`
+(retaining only whole terms with `X ⊆ D`, normalized without spurious trace factors). -/
+noncomputable def LocalEvenFermHam.HCore {Λ : Finset Site} {k₀ r : ℕ} {J : ℝ}
+    (sys : LocalEvenFermHam Λ k₀ r J) {D : Finset Site} (hD : D ⊆ Λ) : ClOp D k₀ :=
+  ∑ X ∈ D.powerset, restrictFermOp hD (sys.h X)
+
+/-- Two-sided Loewner contact decomposition hypothesis `(C.1)`–`(C.2)` of Theorem C.1
+(strictly positive parity-even contact factors). -/
+def SatisfiesFermContactLoewner {D : Finset Site} {p k₀ : ℕ} {Ki : Fin p → Finset Site}
+    (hKi : ∀ i : Fin p, Ki i ⊆ D) (q δ : ℝ) (W : ClOp D k₀) : Prop :=
+  let K : Finset Site := Finset.univ.biUnion Ki
+  have hKsub : ∀ i : Fin p, Ki i ⊆ K := fun i _ hx => Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, hx⟩
+  have hKsubD : K ⊆ D := Finset.biUnion_subset.mpr fun i _ => hKi i
+  ∃ (m : ℕ) (w : Fin m → ClOp D k₀) (good : Finset (Fin m)),
+    (∀ u : Fin m, (w u).PosSemidef ∧ IsParityEven (w u)) ∧
+    W = ∑ u : Fin m, w u ∧
+    loewnerLe
+      (fermPartialTrace hKsubD (∑ u ∈ goodᶜ, w u))
+      ((q : ℂ) • fermPartialTrace hKsubD W) ∧
+    (∀ u ∈ good, ∃ σ : (i : Fin p) → ClOp (Ki i) k₀,
+      (∀ i : Fin p, (σ i).PosDef ∧ IsParityEven (σ i)) ∧
+      loewnerLe (((1 - δ : ℝ) : ℂ) • prodFermContacts hKsub σ)
+        (fermPartialTrace hKsubD (w u)) ∧
+      loewnerLe (fermPartialTrace hKsubD (w u))
+        (((1 + δ : ℝ) : ℂ) • prodFermContacts hKsub σ))
+
+def translateSite (u x : Site) : Site := (u.1 + x.1, u.2 + x.2)
+
+def shiftedSites (u : Site) (S : Finset Site) : Finset Site := S.image (translateSite u)
+
+def shiftedRect (u : Site) (Lx Ly : ℕ) : Finset Site := shiftedSites u (openRect Lx Ly)
+
+/-- A depth-t rectangle in local tile coordinates, restricted to a longitudinal interval. -/
+def tileLeg (Lx Ly t : ℕ) (s : RectSide) (lo hi : ℤ) : Finset Site :=
+  (sideCollar Lx Ly (t - 1) s).filter fun x =>
+    0 < t ∧ lo ≤ sideLongCoord s x ∧ sideLongCoord s x ≤ hi
+
+/-- The closed maximum-metric neighborhood clipped at the tile boundary. -/
+def tileEnlarge (T : Finset Site) (t : ℕ) (A : Finset Site) : Finset Site :=
+  A.biUnion (linfBall T t)
+
+/-- The notches are disjoint enlargements of the input legs. Each
+associated contact lies within maximum distance t of its notch.
+`TileContactInput` separately requires the shifted contacts to lie in D. -/
+def IsNotchedCore {Lx Ly g : ℕ} {H C_K C_asp : ℝ}
+    (C : SideAnchoredContacts Lx Ly g H C_K C_asp)
+    (u : Site) (t : ℕ) (D : Finset Site) : Prop :=
+  ∃ lo hi : Fin C.p → ℤ,
+    let T := openRect Lx Ly
+    let A := fun i => tileLeg Lx Ly t (C.side i) (lo i) (hi i)
+    let B := fun i => tileEnlarge T t (A i)
+    (∀ i, (A i).Nonempty) ∧
+    (∀ i j, i ≠ j → Disjoint (B i) (B j)) ∧
+    (∀ i, C.K i ⊆ tileEnlarge T t (B i)) ∧
+    D = shiftedSites u (T \ Finset.univ.biUnion B)
+
+/-- The tile exponent is chosen uniformly before L and ε. Integral
+distances at least b/4 are exactly those at least (b+3)/4 in natural division. -/
+def TileContactInput {L k₀ r : ℕ} {J : ℝ}
+    (sys : LocalEvenFermHam (openSquare L) k₀ r J)
+    (β a c₀ q ε : ℝ) (d : ℕ) : Prop :=
+  let ℓ := Real.log (100 * ((openSquare L).card : ℝ) / ε)
+  let b := Nat.ceil (a * Real.log ℓ)
+  let H := Nat.ceil (ℓ ^ d)
+  ∀ (u : Site) (Lx Ly : ℕ)
+    (C : SideAnchoredContacts Lx Ly ((b + 3) / 4) H 1 3)
+    (D : Finset Site) (hTsub : shiftedRect u Lx Ly ⊆ openSquare L)
+    (hDsubT : D ⊆ shiftedRect u Lx Ly) (hKi : ∀ i, shiftedSites u (C.K i) ⊆ D),
+    IsNotchedCore C u (b / 100) D → C.t_K ≤ 4 * (b / 100) →
+    SatisfiesFermContactLoewner hKi q (c₀ * ℓ ^ (-3 : ℤ))
+      (gibbsUnnorm β (sys.HCore (hDsubT.trans hTsub)))
 
 /-! ## 5. Named typed hypotheses for cited external and companion results -/
 
 /-- **[BV05] Commuting-algebra structure lemma**
-(Bravyi & Vyalyi, *Quantum Information and Computation* 5(3):187–215, 2005, Lemma 8).
+(Bravyi & Vyalyi, *Quantum Information and Computation* 5(3):187–215, 2005, Fact 2 in the proof of Lemma 8).
 Every finite-dimensional unital `*`-subalgebra `𝒜 ⊆ B(H)` induces a unitary block
 decomposition `H ≅ ⨁_α (V_α ⊗ W_α)` in which `𝒜` acts as `M_α ⊗ I` and its commutant
 `𝒜'` acts as `I ⊗ N_α`. -/
@@ -595,7 +750,7 @@ noncomputable def iterEdgeDeriv {q : ℕ} {E : Type*} [NormedAddCommGroup E] [No
   es.foldr (fun e g => fun t => fderiv ℝ g t (symEdgeDir e)) F
 
 /-- **[AR95] BKAR Forest Formula**
-(Abdesselam & Rivasseau, *Lecture Notes in Physics* 446, pp. 7–36, 1995, Theorem III.1).
+(Abdesselam & Rivasseau, *Lecture Notes in Physics* 446, pp. 7–36, 1995, Theorems III.1 and IV.5).
 For any finite block set `Fin q` and smooth matrix-valued function `F` of symmetric
 interpolation parameters `t_{ab}` (`t_{aa} = 1`), `F(1)` equals the sum over acyclic
 forests `ℱ` on `Fin q` of the integral over the unit hypercube `s ∈ [0, 1]^{Sym2 (Fin q)}`
@@ -619,9 +774,15 @@ def AbdesselamRivasseau1995BKAR : Prop :=
 /-! ## Compared Main Theorems -/
 
 /-- **Theorem B1 (Theorem 5.1, combined).**
-Given `[BV05]` (`BravyiVyalyi2005Structure`), both Parts (a) and (b) hold simultaneously
-under all stated hypotheses (with `c_R` and `g₀` depending only on `R`, and `C_pref`
-depending only on `(R, C_K, C_asp)`). -/
+Assume [BV05] in the block form `BravyiVyalyi2005Structure`. For positive
+local dimension and inverse temperature, both the commuting terms and
+the Hermitian perturbation have maximum-metric range at most `R ≥ 1`.
+Their per-site strength bounds satisfy `J ≥ 0` and `0 ≤ lam ≤ b1Lambda0 β J R`.
+Part (a) gives the grid range for nonempty open squares at `0 < ε < 1`.
+Part (b) applies on nonempty rectangles at `g ≥ g₀`, for any core containing
+the 1 to 6 contacts of `SideAnchoredContacts`. For `C_K > 0` and `C_asp ≥ 1`,
+the prefactor may depend on both and on R. The rate and minimum gap depend
+only on R. The bad marginal bound is relative to the full marginal. -/
 theorem theorem_B1
     (hBV : BravyiVyalyi2005Structure) :
     (∃ C_range : ℝ, 0 < C_range ∧
@@ -647,23 +808,25 @@ theorem theorem_B1
                 (gibbsUnnorm β (sys.HCore D))) := by
   sorry
 
-/-- **Theorem B2 (Theorem 6.1), Part (1): Two-Sided Loewner Contact Factorization.**
-Given `[AR95]` (`AbdesselamRivasseau1995BKAR`), for every `k₀ ≥ 1` (`m₀ = 2 k₀`), `r : ℕ`,
-`β > 0`, `J ≥ 0`, there exist a geometry-free microscopic perturbation threshold `lam₀ > 0`
-and decay rate `c > 0` (depending only on `(β, J, r, k₀)`), such that for every fixed
-contact-geometry bounds `C_K > 0`, `C_asp ≥ 1`, there exist `C₀ > 0` and `g₀ : ℕ`
-(independent of `H_side`, `Lx`, `Ly`, `g`) such that for any rectangle `openRect Lx Ly`
-with side-anchored contacts `C : SideAnchoredContacts Lx Ly g H_side C_K C_asp` (`g ≥ g₀`)
-and any `sys : QuadraticMajoranaHam (openRect Lx Ly) k₀ r J lam` with `0 ≤ lam ≤ lam₀`,
-the unnormalized contact marginal `ρ_K = fermPartialTrace hK (gibbsUnnorm β sys.H)` satisfies
-`(1 - C₀ e^{-c g}) ∏_i σ_i ≤ₗ ρ_K ≤ₗ (1 + C₀ e^{-c g}) ∏_i σ_i` for strictly positive
-parity-even operators `σ_i > 0` supported on `C.K i`. -/
-theorem theorem_B2_part_1
+/-- **Theorem B2 (Theorem 6.1, combined).**
+Assume [AR95] in the form `AbdesselamRivasseau1995BKAR`. For fixed
+`k₀ ≥ 1`, `β > 0`, range `r` and `J ≥ 0`, the real skew reference matrix
+has range at most r and norm at most J. Each perturbation is lam times
+an even Hermitian operator of norm at most one on a radius-r ball.
+One positive threshold gives both results for `0 ≤ lam ≤ lam₀`.
+Part (1) uses nonempty rectangles with `C_K > 0`, `C_asp ≥ 1` and `g ≥ g₀`.
+The 1 to 6 nonempty contacts lie within distance `C_K g` of their sides,
+at most two on each vertical side and one on each horizontal side.
+Pairwise Manhattan distance is at least g. On a shared side, one
+longitudinal interval lies entirely before the other with gap at least g.
+The prefactor and minimum gap may depend on geometry, the rate and threshold
+do not. Part (2) uses nonempty open squares and `0 < ε < 1`. -/
+theorem theorem_B2
     (hBKAR : AbdesselamRivasseau1995BKAR)
     (k₀ r : ℕ) (β J : ℝ)
     (hk₀ : 1 ≤ k₀) (hβ : 0 < β) (hJ : 0 ≤ J) :
-    ∃ (lam₀ c : ℝ), 0 < lam₀ ∧ 0 < c ∧
-      ∀ (C_K C_asp : ℝ), 0 < C_K → 1 ≤ C_asp →
+    ∃ (lam₀ c C_poly : ℝ) (deg : ℕ), 0 < lam₀ ∧ 0 < c ∧ 0 < C_poly ∧
+      (∀ (C_K C_asp : ℝ), 0 < C_K → 1 ≤ C_asp →
         ∃ (C₀ : ℝ) (g₀ : ℕ), 0 < C₀ ∧
           ∀ (Lx Ly g : ℕ) (H_side lam : ℝ)
             (C : SideAnchoredContacts Lx Ly g H_side C_K C_asp)
@@ -680,7 +843,37 @@ theorem theorem_B2_part_1
                 (fermPartialTrace hKsubT (gibbsUnnorm β sys.H)) ∧
               loewnerLe
                 (fermPartialTrace hKsubT (gibbsUnnorm β sys.H))
-                (((1 + C₀ * Real.exp (-c * (g : ℝ)) : ℝ) : ℂ) • prodFermContacts hKsub σ) := by
+                (((1 + C₀ * Real.exp (-c * (g : ℝ)) : ℝ) : ℂ) • prodFermContacts hKsub σ)) ∧
+      (∀ (L : ℕ) (lam ε : ℝ)
+        (sys : QuadraticMajoranaHam (openSquare L) k₀ r J lam),
+        0 < L → 0 < ε → ε < 1 → lam ≤ lam₀ →
+        IsFermThermallyTrivial (openSquare L) k₀
+          (C_poly * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg)
+          ε (gibbsState β sys.H)) := by
+  sorry
+
+/-- **Theorem C.1, graded reduction for two-sided contact bounds.**
+For `k₀ ≥ 1` and `β > 0`, take Hermitian parity-even local terms with
+range bound r and per-site norm bound `J ≥ 0`. Given `a ≥ a₀ > 0`,
+`0 < c₀ ≤ cMax` and `0 ≤ q ≤ qMax`, the exponent d and circuit constants
+are fixed before the nonempty open square and tolerance `0 < ε < 1/2`.
+At `ℓ = log(100 n / ε)`, `b = ⌈a log ℓ⌉`, `t = ⌊b/100⌋`, the test uses
+all qualifying translated notched cores with side scale `⌈ℓ^d⌉`,
+`C_K = 1`, `C_asp = 3`, `g = ⌈b/4⌉` and `t_K ≤ 4t`.
+Each nonempty depth-t leg has a disjoint t-enlargement. Its contact
+lies within distance t of that notch in the core. The contact bound
+on the whole-term Gibbs operator has bad fraction q and relative
+error `c₀ ℓ⁻³`. The conclusion is fermionic thermal triviality. -/
+theorem theorem_C1 :
+    ∀ (k₀ r : ℕ) (β J : ℝ), 1 ≤ k₀ → 0 < β → 0 ≤ J →
+      ∃ a₀ cMax qMax : ℝ, 0 < a₀ ∧ 0 < cMax ∧ 0 < qMax ∧
+      ∀ a c₀ q : ℝ, a₀ ≤ a → 0 < c₀ → c₀ ≤ cMax → 0 ≤ q → q ≤ qMax →
+        ∃ (d : ℕ) (C_poly : ℝ) (deg : ℕ), 0 < d ∧ 0 < C_poly ∧
+          ∀ (L : ℕ) (ε : ℝ) (sys : LocalEvenFermHam (openSquare L) k₀ r J),
+            0 < L → 0 < ε → ε < 1 / 2 → TileContactInput sys β a c₀ q ε d →
+            IsFermThermallyTrivial (openSquare L) k₀
+              (C_poly * Real.log (((openSquare L).card : ℝ) / ε) ^ deg)
+              ε (gibbsState β sys.H) := by
   sorry
 
 end PerturbedThermalTriviality

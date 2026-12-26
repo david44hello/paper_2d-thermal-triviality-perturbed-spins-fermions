@@ -12,18 +12,12 @@ public import PerturbedThermalTriviality.Proofs.B2_Lemma63
 public import PerturbedThermalTriviality.Proofs.B2_Lemma64_65
 
 /-!
-# Sections 6.3–6.4 (Lemmas 6.3, 6.4, 6.5): Spin-Lift Free-Fermion Intertwiner and BKAR Polymer Gas
+# Sections 6.3–6.4, estimates for Lemmas 6.4–6.6
 
-Provides the two remaining analytical bridges for Theorem B2:
-1. `lemma_6_3_spin_lift_loewner` (Lemma 6.3): Uniform exponential decay of `G, S, B, C`
-   from `B2_CombesThomas` + `B2_Dilation` + `CornerGeometry`, yielding the Spin-lift
-   intertwiner `L = (ρ_0)^{-1/2} (ρ_K^{(0)})^{1/2} = c_L • exp(quadOp Y)` with `c_L > 0`
-   and `∑_{u,v} ‖Y u v‖ ≤ C₁ e^{-c₁ g}`.
-2. `lemma_6_4_and_6_5_polymer_bkar` (Lemmas 6.4 & 6.5): Exact restricted partition operator
-   `Z lam U` on `B2Label T K k₀ = T ⊕ MajoranaIdx K k₀` (Hermitian, parity-even, mode-local,
-   scalar on `W = ∅`, matching `Z₀⁻¹ (ρ_K^{(0)})^{-1/2} Tr_{T \ K}(e^{-β H}) (ρ_K^{(0)})^{-1/2}`
-   at `U = univ`), together with the duplicated-field BKAR polymer gas expansion `(6.4)` and
-   insertion-level spanning-tree activity bound `(6.5)` ready for `prop_6_6_peeling_engine`.
+The first statement gives the spin lift with exponential control of the
+entry sum. The second supplies the deletion recursion on the perturbation
+interval, the corresponding activity estimates and the full marginal
+identity at the specified perturbation strength.
 -/
 
 @[expose] public section
@@ -34,7 +28,7 @@ attribute [local instance] Classical.propDecidable
 
 namespace PerturbedThermalTriviality
 
-/-- **Lemma 6.3 (Assembly): Free-Fermion Spin-Lift Intertwiner and Corner `ℓ₁` Bound.**
+/-- **Lemma 6.4 (Assembly): Free-Fermion Spin-Lift Intertwiner and Corner `ℓ₁` Bound.**
 For fixed `k₀ ≥ 1`, `r : ℕ`, `β > 0`, `J ≥ 0`, there exists a geometry-free decay rate
 `c₁ > 0` such that for any fixed contact-geometry bounds `C_K > 0`, `C_asp ≥ 1`, there exist
 `C₁ > 0` and `g₀ : ℕ` (independent of `H_side`, `Lx`, `Ly`, `g`) such that for every
@@ -76,11 +70,11 @@ theorem lemma_6_3_spin_lift_loewner
                 C₁ * Real.exp (-c₁ * (g : ℝ))) := by
   exact lemma_6_3_spin_lift_loewner_proof k₀ r β J hk₀ hβ hJ
 
-/-- **Lemmas 6.4 & 6.5 (Assembly): Restricted Partition Operator and Duplicated-Field BKAR Polymer Gas.**
+/-- **Lemmas 6.5–6.6 (Assembly): Restricted Partition Operator and Duplicated-Field BKAR Polymer Gas.**
 Given `AbdesselamRivasseau1995BKAR`, for fixed `k₀ ≥ 1`, `r : ℕ`, `β > 0`, `J ≥ 0`, there exist
 geometry-free constants `C₂, c₂, lam₀ > 0` with `C₂ * lam₀ < 1/4` such that for any finite
 `K ⊆ T` and any `sys : QuadraticMajoranaHam T k₀ r J lam_max` with `lam_max ≤ lam₀`, there
-exist `Z, Kact : ℝ → Finset (B2Label T K k₀) → ClOp K k₀` satisfying:
+exist `Z, Kact : ℝ → Finset (B2Label T K k₀) → ClOp K k₀` with the following properties on `[0, lam₀]`.
 - All hypotheses of `prop_6_6_peeling_engine` (`Z 0 U = 1`, `Z lam ∅ = 1`, continuity on `[0, lam₀]`,
   Hermiticity, parity-evenness, polymer recursion `hZ_rec`, disjoint commutation `hK_comm`,
   exponential activity bound `hK_bound`, and majorant bound `hK_majorant ≤ 1/2`);

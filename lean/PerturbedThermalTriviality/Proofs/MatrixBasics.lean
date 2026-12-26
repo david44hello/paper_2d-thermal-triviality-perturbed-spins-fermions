@@ -4,14 +4,11 @@ module
 public import PerturbedThermalTriviality.Defs
 
 /-!
-# Matrix norms, Loewner order, Gibbs positivity, and commuting-idempotent spectral gap
+# Matrix bounds and the commuting-idempotent spectral gap
 
-Self-contained finite-dimensional matrix analysis used throughout Sections 5, 6, and Appendix C:
-1. Spectral operator norm and Loewner congruence lemmas.
-2. Unnormalized Gibbs positivity (`gibbsUnnorm_posDef`, `gibbsUnnorm_trace_pos`).
-3. Lemma C.4(1) (`F = (1 + E) F₀` Loewner sandwich for `‖E‖ ≤ 1/9`).
-4. Lemma C.4(2) (whitened filter norm bound `‖T_vu - 1‖ ≤ ε_loc`).
-5. Lemma C.5(1) (exact commuting-idempotent identity and uniform spectral gap `ℋ² ≥ ℋ/2`).
+The norm and Loewner estimates give the perturbation sandwich used in
+the graded filter argument. The commuting-idempotent identity implies
+the gap of Lemma C.5(1) under the commutator row-sum bound.
 -/
 
 @[expose] public section
@@ -142,7 +139,7 @@ lemma hermitian_loewner_bounds {ι : Type*} [Fintype ι] [DecidableEq ι]
       Complex.ofReal_im, zero_mul, sub_zero, Complex.re_sum]
     linarith
 
-/-- **Lemma C.4, Part (1)**: If `F = (1 + E) * F₀` and `‖E‖ ≤ 1/9`, then
+/-- **Lemma C.4, Part (2), perturbation estimate**: If `F = (1 + E) * F₀` and `‖E‖ ≤ 1/9`, then
 `(1 - 3 ‖E‖) • (F₀ᴴ * F₀) ≤ₗ Fᴴ * F ≤ₗ (1 + 3 ‖E‖) • (F₀ᴴ * F₀)`. -/
 theorem lemma_C_4_part1_F_sandwich {ι : Type*} [Fintype ι] [DecidableEq ι]
     (F₀ E : Matrix ι ι ℂ) (hE : opNorm E ≤ (1 : ℝ) / 9) :

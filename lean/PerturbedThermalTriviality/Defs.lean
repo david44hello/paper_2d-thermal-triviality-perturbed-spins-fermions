@@ -33,8 +33,8 @@ Free Fermions Thermally Trivial at Every Positive Temperature*:
    parity, parity-even subalgebra `Cl⁺(Λ)`, CAR conditional expectation `ℰ_S`,
    mode-grouped fermionic partial trace, quadratic Majorana Hamiltonians with parity-even
    perturbations, and fermionic `(ℓ, ε)`-thermal triviality (`[GoI, Definition 2.2]`).
-5. Typed hypotheses for the genuine external/companion results cited by the paper
-   (`[BV05]`, `[AR95]`, `[NK26]` / `[GoI, Lemmas 3.2–3.8]`, and `[GoI, Proposition 3.17]`).
+5. Typed inputs for `[BV05]` and `[AR95]`, and the spectral-flow and blocking statement
+   proved in `C5_BlockingAssembly`.
 -/
 
 @[expose] public section
@@ -88,7 +88,7 @@ inductive RectSide : Type
   | top
   deriving DecidableEq
 
-/-- Inner boundary collar of thickness `t` along a side of `[1, Lx] × [1, Ly]`. -/
+/-- Sites at distance at most `t` from the side, including its boundary layer. -/
 def sideCollar (Lx Ly t : ℕ) (s : RectSide) : Finset Site :=
   match s with
   | RectSide.left   => (openRect Lx Ly).filter fun x => x.1 ≤ 1 + (t : ℤ)
@@ -166,7 +166,7 @@ noncomputable def gibbsUnnorm {ι : Type*} [Fintype ι] [DecidableEq ι]
     (β : ℝ) (H : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
   matExp ((-β : ℂ) • H)
 
-/-- Normalized Gibbs state `ρ_β = e^{-β H} / Tr(e^{-β H})`. -/
+/-- Gibbs normalization by the trace. For a Hermitian Hamiltonian on a nonzero space the trace is positive. -/
 noncomputable def gibbsState {ι : Type*} [Fintype ι] [DecidableEq ι]
     (β : ℝ) (H : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
   ((gibbsUnnorm β H).trace)⁻¹ • gibbsUnnorm β H
@@ -222,7 +222,7 @@ def embedSpinOp {Λ S : Finset Site} {d : ℕ} (hS : S ⊆ Λ)
     else
       0
 
-/-- Partial trace `Tr_{Λ \ S}` from `SpinOp Λ d` to `SpinOp S d`. -/
+/-- For `S ⊆ Λ`, partial trace over the complement of `S`. -/
 def partialTraceSpin {Λ S : Finset Site} {d : ℕ}
     (A : SpinOp Λ d) : SpinOp S d :=
   fun σ τ => ∑ η : SpinBasis (Λ \ S) d, A (mergeSpin σ η) (mergeSpin τ η)
@@ -283,7 +283,7 @@ noncomputable def b1ParamA (R : ℕ) : ℝ :=
 noncomputable def b1Lambda0 (β J : ℝ) (R : ℕ) : ℝ :=
   β⁻¹ * Real.exp (-β * J * ((2 * R + 1 : ℕ) : ℝ) ^ 2) * Real.log (1 + b1ParamA R / 2)
 
-/-- Spin basis with local ancilla registers `anc : Λ → ℕ` (`anc x ≥ 1`). -/
+/-- Spin basis with local ancillary dimensions. `IsSpinThermallyTrivial` requires them to be positive. -/
 abbrev SpinBasisAnc (Λ : Finset Site) (d : ℕ) (anc : Λ → ℕ) : Type :=
   (x : Λ) → Fin d × Fin (anc x)
 
@@ -291,7 +291,7 @@ abbrev SpinBasisAnc (Λ : Finset Site) (d : ℕ) (anc : Λ → ℕ) : Type :=
 abbrev SpinOpAnc (Λ : Finset Site) (d : ℕ) (anc : Λ → ℕ) : Type :=
   Matrix (SpinBasisAnc Λ d anc) (SpinBasisAnc Λ d anc) ℂ
 
-/-- Operator on `Λ` with ancillas supported on `S ⊆ Λ`. -/
+/-- Ancillary spin support on `S ∩ Λ`. Circuit layers require `S ⊆ Λ` separately. -/
 def SpinAncSupportedOn {Λ : Finset Site} {d : ℕ} {anc : Λ → ℕ}
     (S : Finset Site) (A : SpinOpAnc Λ d anc) : Prop :=
   (∀ σ τ : SpinBasisAnc Λ d anc, (∃ x : Λ, (x : Site) ∉ S ∧ σ x ≠ τ x) → A σ τ = 0) ∧
@@ -305,7 +305,7 @@ def partialTraceSpinAnc {Λ : Finset Site} {d : ℕ} {anc : Λ → ℕ}
     (A : SpinOpAnc Λ d anc) : SpinOp Λ d :=
   fun σ τ => ∑ η : (x : Λ) → Fin (anc x), A (fun x => (σ x, η x)) (fun x => (τ x, η x))
 
-/-- Tensor product of single-site density matrices on `Λ` with local ancillas. -/
+/-- Tensor product of single-site matrices including ancillas. Preparation separately requires density matrices. -/
 def prodSpinAncState {Λ : Finset Site} {d : ℕ} {anc : Λ → ℕ}
     (loc : (x : Λ) → Matrix (Fin d × Fin (anc x)) (Fin d × Fin (anc x)) ℂ) :
     SpinOpAnc Λ d anc :=
@@ -351,7 +351,7 @@ def IsSpinThermallyTrivial (Λ : Finset Site) (d : ℕ) (ℓ ε : ℝ) (ρ : Spi
         (spinCircuitUnitary (layers α) * prodSpinAncState (loc α) *
           (spinCircuitUnitary (layers α))ᴴ)) ≤ ε
 
-/-- Product of commuting positive operators supported on disjoint contact strips `K_1, …, K_p`. -/
+/-- Ordered product of embedded spin operators. The contact application supplies positivity and disjoint supports. -/
 def prodSpinContacts {K : Finset Site} {p d : ℕ} {Ki : Fin p → Finset Site}
     (hKi : ∀ i : Fin p, Ki i ⊆ K)
     (σ : (i : Fin p) → SpinOp (Ki i) d) : SpinOp K d :=
@@ -492,7 +492,7 @@ noncomputable def fermPartialTrace {Λ S : Finset Site} {k₀ : ℕ} (hS : S ⊆
       ((majoranaMonomial (liftModes hS I))ᴴ * X).trace • majoranaMonomial I
 
 /-- CAR conditional expectation `ℰ_S(X) = 2^{-m₀ |Λ \ S|} ∑_{M ∈ M(Λ \ S)} M† X M`
-from Lemma C.2, equation `(C.1)`. -/
+from Lemma C.2, equation `(C.3)`. -/
 noncomputable def carCondExp {Λ : Finset Site} {k₀ : ℕ}
     (S : Finset Site) (X : ClOp Λ k₀) : ClOp Λ k₀ :=
   ((2 : ℂ) ^ (2 * k₀ * (Λ \ S).card))⁻¹ •
@@ -531,7 +531,7 @@ noncomputable def QuadraticMajoranaHam.H {Λ : Finset Site} {k₀ r : ℕ} {J la
     (sys : QuadraticMajoranaHam Λ k₀ r J lam) : ClOp Λ k₀ :=
   sys.H0 + sys.V
 
-/-- Product of commuting parity-even operators supported on disjoint contact strips `K_1, …, K_p`. -/
+/-- Ordered product of embedded fermionic operators. In the contact bounds the factors are even with disjoint supports. -/
 noncomputable def prodFermContacts {K : Finset Site} {p k₀ : ℕ} {Ki : Fin p → Finset Site}
     (hKi : ∀ i : Fin p, Ki i ⊆ K)
     (σ : (i : Fin p) → ClOp (Ki i) k₀) : ClOp K k₀ :=
@@ -580,7 +580,7 @@ def fermCircuitRange {Λ : Finset Site} {k₀ : ℕ}
     (layers : List (FermCircuitLayer Λ k₀)) : ℕ :=
   (layers.map FermCircuitLayer.diamBound).sum
 
-/-- Product of commuting single-site parity-even density matrices across `Λ`. -/
+/-- Ordered product of embedded single-site matrices. Fermionic preparation requires even density matrices. -/
 noncomputable def prodFermSiteState {Λ : Finset Site} {k₀ : ℕ}
     (loc : (x : Λ) → ClOp ({x.1} : Finset Site) k₀) : ClOp Λ k₀ :=
   (Λ.attach.toList).foldr
@@ -613,8 +613,8 @@ structure LocalEvenFermHam (Λ : Finset Site) (k₀ r : ℕ) (J : ℝ) where
   h_even : ∀ X : Finset Site, IsParityEven (h X)
   h_bound : ∀ x ∈ Λ, ∑ X ∈ Λ.powerset.filter (fun X => x ∈ X), opNorm (h X) ≤ J
 
-/-- `K.InteractReachable S₀ k x` holds if site `x` can be reached from `S₀` by a chain of
-at most `k` nonzero interacting term supports of `K` (matching `d_int(S₀, x) ≤ k` in Lemma C.2(3)). -/
+/-- An interaction chain of exactly `k` steps from `S₀` to `x`.
+The distance test excludes every chain shorter than its lower bound. -/
 inductive LocalEvenFermHam.InteractReachable {Λ : Finset Site} {k₀ r : ℕ} {J : ℝ}
     (K : LocalEvenFermHam Λ k₀ r J) (S₀ : Finset Site) : ℕ → Site → Prop
   | base {x : Site} (hx : x ∈ S₀) : InteractReachable K S₀ 0 x
@@ -657,7 +657,7 @@ def SatisfiesFermContactLoewner {D : Finset Site} {p k₀ : ℕ} {Ki : Fin p →
 /-! ## 5. Named typed hypotheses for cited external and companion results -/
 
 /-- **[BV05] Commuting-algebra structure lemma**
-(Bravyi & Vyalyi, *Quantum Information and Computation* 5(3):187–215, 2005, Lemma 8).
+(Bravyi & Vyalyi, *Quantum Information and Computation* 5(3):187–215, 2005, Fact 2 in the proof of Lemma 8).
 Every finite-dimensional unital `*`-subalgebra `𝒜 ⊆ B(H)` induces a unitary block
 decomposition `H ≅ ⨁_α (V_α ⊗ W_α)` in which `𝒜` acts as `M_α ⊗ I` and its commutant
 `𝒜'` acts as `I ⊗ N_α`. -/
@@ -709,7 +709,7 @@ noncomputable def iterEdgeDeriv {q : ℕ} {E : Type*} [NormedAddCommGroup E] [No
   es.foldr (fun e g => fun t => fderiv ℝ g t (symEdgeDir e)) F
 
 /-- **[AR95] BKAR Forest Formula**
-(Abdesselam & Rivasseau, *Lecture Notes in Physics* 446, pp. 7–36, 1995, Theorem III.1).
+(Abdesselam & Rivasseau, *Lecture Notes in Physics* 446, pp. 7–36, 1995, Theorems III.1 and IV.5).
 For any finite block set `Fin q` and smooth matrix-valued function `F` of symmetric
 interpolation parameters `t_{ab}` (`t_{aa} = 1`), `F(1)` equals the sum over acyclic
 forests `ℱ` on `Fin q` of the integral over the unit hypercube `s ∈ [0, 1]^{Sym2 (Fin q)}`
@@ -729,9 +729,8 @@ def AbdesselamRivasseau1995BKAR : Prop :=
           ∫ s in Set.univ.pi (fun _ : Sym2 (Fin q) => Set.Icc (0 : ℝ) 1),
             iterEdgeDeriv ℱ.edgeFinset.toList F (bkarGramMatrix ℱ s))
 
-/-- Abstract commuting local `*`-algebra net equipped with contractive UCP conditional
-expectations and Lieb--Robinson localization, capturing the exact axiomatic interface
-of `[NK26]` and `[GoI, Section 3]`. -/
+/-- Regional predicates with disjoint commutation. The maps send global
+members into regional predicates and obey the stated composition and norm laws. -/
 structure CommutingLocalAlgebraNet (Λ : Finset Site) where
   Basis : Type
   [fintypeBasis : Fintype Basis]
@@ -747,12 +746,11 @@ structure CommutingLocalAlgebraNet (Λ : Finset Site) where
   hCondExp_contr : ∀ S : Finset Site, ∀ X : Matrix Basis Basis ℂ,
     inAlg Λ X → opNorm (condExp S X) ≤ opNorm X
 
-/-- Retained tile-and-resource configuration on `Λ` with `k₀` Majorana pairs per site,
-capturing the output of `[NK26]` + `[GoI, Lemmas 3.2–3.8]` transferred inside `Cl⁺(Λ)`
-(Appendix C, Lemmas C.3–C.4): a partition of `Λ` into disjoint merged resource regions
-`resRegion e` carrying rank-1-on-`resRegion e` globally parity-even projectors
-`resProj e = |ψ̃_e⟩⟨ψ̃_e| ⊗ I_{Λ \ resRegion e}`, together with disjoint clean tile regions
-`tileRegion v` carrying parity-even whitened filters `tileFilter v` within `epsLoc < 1` of `1`. -/
+/-- Data used by the circuit construction of Appendix C. A partition of
+the lattice carries even orthogonal projectors of local rank one. The
+tile regions are mutually disjoint, and their supported even operators
+are at distance at most `epsLoc < 1` from identity. This structure imposes
+no whitening or positivity constraint on those operators. -/
 structure RetainedPercolationWord (Λ : Finset Site) (k₀ : ℕ) where
   numResources : ℕ
   resRegion : Fin numResources → Finset Site
@@ -786,8 +784,8 @@ structure RetainedPercolationWord (Λ : Finset Site) (k₀ : ℕ) where
   hResDiam : ∀ e : Fin numResources, l1Diam (resRegion e) ≤ diamBound
   hTileDiam : ∀ v : Fin numTiles, l1Diam (tileRegion v) ≤ diamBound
 
-/-- Product pure globally parity-even resource density matrix `⨂_e |ψ̃_e⟩⟨ψ̃_e|` of a
-`RetainedPercolationWord` (the unique normalized ground state of `parentPathHam` at `s = 0`). -/
+/-- Product of the resource projectors. The initial ground-state
+argument uses the complementary projectors `wordResourceProj word`. -/
 def wordInitPureState {Λ : Finset Site} {k₀ : ℕ}
     (word : RetainedPercolationWord Λ k₀) : ClOp Λ k₀ :=
   (List.finRange word.numResources).foldr (fun e acc => word.resProj e * acc) 1
@@ -803,8 +801,8 @@ def parentPathSim {Λ : Finset Site} {k₀ : ℕ}
   (List.finRange word.numTiles).foldr
     (fun v acc => (1 + (s : ℂ) • (word.tileFilter v - 1)) * acc) 1
 
-/-- Commuting-idempotent parent Hamiltonian `ℋ(s) = ∑_i D_i(s)† D_i(s)` of Lemma C.5,
-given orthogonal resource projectors `Q_i ∈ Cl⁺(resRegion i)`. -/
+/-- Sum of the positive squares of the transformed operators. The parent
+construction uses `wordResourceProj word` and invertible similarity. -/
 noncomputable def parentPathHam {Λ : Finset Site} {k₀ : ℕ}
     (word : RetainedPercolationWord Λ k₀)
     (Q : Fin word.numResources → ClOp Λ k₀) (s : ℝ) : ClOp Λ k₀ :=
@@ -821,79 +819,25 @@ noncomputable def wordFilteredState {Λ : Finset Site} {k₀ : ℕ}
   let unnorm := S1 * wordInitPureState word * S1ᴴ
   (unnorm.trace)⁻¹ • unnorm
 
-/-- Physical post-flow target density matrix obtained from `wordFilteredState word` by applying
-the bounded-range parity-even post-flow unitary layers `postLayers` (tile unitaries `U_v` and
-extracted cut rotations) and tracing out the `anc` local ancilla pairs per site. -/
+/-- Conjugate the filtered operator by the given circuit, then trace out
+the ancillary modes. A bound on the range of the circuit is a separate
+hypothesis of the preparation theorem. -/
 noncomputable def wordPostTarget {Λ : Finset Site} {k₀ anc : ℕ}
     (word : RetainedPercolationWord Λ (k₀ + anc))
     (postLayers : List (FermCircuitLayer Λ (k₀ + anc))) : ClOp Λ k₀ :=
   fermPartialTraceAnc
     (fermCircuitUnitary postLayers * wordFilteredState word * (fermCircuitUnitary postLayers)ᴴ)
 
-/-- **[NK26] + [GoI, Lemmas 3.2–3.8] Parity-Even QBP Cut and Defect Percolation Reduction**
-(Nishikawa & Kuwahara, `arXiv:2612.25936`; Goel, `[GoI, Section 3]`,
-`doi:10.5281/zenodo.25371875`, Lemmas 3.2–3.8; transferred to `Cl⁺(Λ)` in Appendix C,
-Lemmas C.3–C.4).
-Encapsulates the companion QBP cut, thinning, defect percolation, and graded Kraus
-polar-decomposition stage inside `Cl⁺(Λ)`: given a commuting local `*`-algebra net on
-`openSquare L` and a finite-range parity-even Hamiltonian satisfying the uniform Case (a)
-contact Loewner factorization on every admissible side-anchored rectangle `openRect Lx Ly ⊆ openSquare L`
-and subset `D ⊆ openRect Lx Ly` containing its contacts (`b = ⌈a log ℓ⌉`, `g = b / 4`,
-`t_K ≤ 4 ⌊b / 100⌋`, aspect ratio `C_asp = 2`), `gibbsState β sys.H` is approximated to
-trace-norm error `≤ ε/2` by a finite convex mixture of physical states
-`wordPostTarget (words α) (postLayers α)` built from retained parity-even words obeying
-`maxDeg^3 * epsLoc ≤ 1/100`, `diamBound ≤ C_diam * (log(n/ε))^deg_diam`, and
-`fermCircuitRange (postLayers α) ≤ C_diam * (log(n/ε))^deg_diam`. -/
-def GoISection3CutsAndPercolation : Prop :=
-  ∀ (k₀ r : ℕ) (β J : ℝ),
-    1 ≤ k₀ → 0 < β → 0 ≤ J →
-    ∀ (a c₀ q : ℝ), 0 < a → 0 < c₀ → 0 ≤ q → q < (1 : ℝ) / 100 →
-    ∃ (C_diam : ℝ) (deg_diam : ℕ), 0 < C_diam ∧
-      ∀ (L : ℕ) (ε : ℝ) (sys : LocalEvenFermHam (openSquare L) k₀ r J)
-        (net : CommutingLocalAlgebraNet (openSquare L)),
-      0 < L → 0 < ε → ε < (1 : ℝ) / 2 →
-      net.Basis = FockBasis (openSquare L) k₀ →
-      (∀ S : Finset Site, ∀ X : ClOp (openSquare L) k₀,
-        IsFermSupportedOn S X ∧ IsParityEven X →
-        ∃ h : net.Basis = FockBasis (openSquare L) k₀,
-          net.inAlg S (h ▸ X)) →
-      (let ℓ : ℝ := Real.log (100 * ((openSquare L).card : ℝ) / ε)
-       let b : ℕ := Nat.ceil (a * Real.log ℓ)
-       ∀ (Lx Ly : ℕ) (H_side : ℝ)
-         (C : SideAnchoredContacts Lx Ly (b / 4) H_side 1 2)
-         (D : Finset Site) (hTsub : openRect Lx Ly ⊆ openSquare L)
-         (hDsubT : D ⊆ openRect Lx Ly) (hKi : ∀ i : Fin C.p, C.K i ⊆ D),
-         C.t_K ≤ 4 * (b / 100) →
-         SatisfiesFermContactLoewner hKi q (c₀ * ℓ ^ (-3 : ℤ))
-           (gibbsUnnorm β (sys.HCore (Finset.Subset.trans hDsubT hTsub)))) →
-      ∃ (m : ℕ) (wProb : Fin m → ℝ) (anc : Fin m → ℕ)
-        (words : (α : Fin m) → RetainedPercolationWord (openSquare L) (k₀ + anc α))
-        (postLayers : (α : Fin m) → List (FermCircuitLayer (openSquare L) (k₀ + anc α))),
-        (∀ α : Fin m, 0 ≤ wProb α) ∧
-        (∑ α : Fin m, wProb α = 1) ∧
-        (∀ α : Fin m, ((words α).maxDeg : ℝ) ^ 3 * (words α).epsLoc ≤ (1 : ℝ) / 100) ∧
-        (∀ α : Fin m, ((words α).diamBound : ℝ) ≤
-          C_diam * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg_diam) ∧
-        (∀ α : Fin m, (fermCircuitRange (postLayers α) : ℝ) ≤
-          C_diam * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg_diam) ∧
-        (∀ α : Fin m, 0 < ((parentPathSim (words α) 1 * wordInitPureState (words α) *
-          (parentPathSim (words α) 1)ᴴ).trace).re) ∧
-        traceNorm (gibbsState β sys.H -
-          ∑ α : Fin m, (wProb α : ℂ) • wordPostTarget (words α) (postLayers α)) ≤ ε / 2
-
 /-- **[GoI, Proposition 3.17] Hastings--Wen Gaussian Spectral Flow and 4-Layer Blocking**
 (Goel, `[GoI, Proposition 3.17]`, `doi:10.5281/zenodo.25371875`; Hastings & Wen 2005;
 transferred to `Cl⁺(Λ)` in Appendix C, Lemma C.5(2)–(3)).
-Uniformly over all `L > 0`, `anc : ℕ`, and `0 < ε < 1/2`, given a retained parity-even word
-`word` on `(openSquare L, k₀ + anc)` with `diamBound ≤ C_diam * (log(n/ε))^deg_diam`,
-post-flow parity-even circuit `postLayers` of range `≤ C_diam * (log(n/ε))^deg_diam`,
-nondegenerate filtered norm `Re Tr(S(1) ρ₀ S(1)†) > 0`, invertible interpolating product
-`S(s) = parentPathSim word s`, and uniform spectral gap `ℋ(s)² ≥ ℋ(s)/2` for the actual
-resource-projector parent path `ℋ(s) = parentPathHam word (wordResourceProj word) s`
-(`s ∈ [0, 1]`, proved in Lemma C.5(1)), Gaussian spectral flow localized via `ℰ_S` and blocked
-in two transverse passes prepares the exact physical target state
-`wordPostTarget word postLayers` to trace-norm error `≤ ε/2` at uniform range
-`C_poly * (log(n/ε))^deg`. -/
+For `k₀ ≥ 1`, positive diameter coefficient, `L > 0` and `0 < ε < 1/2`,
+the word must satisfy `maxDeg^3 * epsLoc ≤ 1/100`, the diameter and post-layer
+range bounds, strict positivity of the filtered trace, invertibility along
+the path, and the stated parity, positivity and gap conditions for
+`parentPathHam word (wordResourceProj word) s` over `0 ≤ s ≤ 1`.
+Under these hypotheses the physical target admits preparation to trace-norm
+error at most ε/2 with uniform polylogarithmic circuit range. -/
 def GoIProp317SpectralFlowBlocking : Prop :=
   ∀ (k₀ : ℕ) (C_diam : ℝ) (deg_diam : ℕ),
     1 ≤ k₀ → 0 < C_diam →

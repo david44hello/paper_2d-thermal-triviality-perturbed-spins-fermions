@@ -42,7 +42,7 @@ private lemma nat_mul_twenty_ninths_pow_le_four_pow (n : ℕ) :
         _ = (4 : ℝ) ^ (n + 2 + 1) := by rw [pow_succ]; ring
 
 set_option maxHeartbeats 800000 in
-/-- **Main Proof of Lemmas 6.4 & 6.5 (`lemma_6_4_and_6_5_polymer_bkar`)**. -/
+/-- **Deletion recursion and activity estimates for Lemmas 6.5–6.6 (`lemma_6_4_and_6_5_polymer_bkar`)**. -/
 theorem lemma_6_4_and_6_5_polymer_bkar_proof
     (hBKAR : AbdesselamRivasseau1995BKAR)
     (k₀ r : ℕ) (β J : ℝ)

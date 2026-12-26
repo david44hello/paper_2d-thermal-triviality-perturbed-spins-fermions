@@ -12,7 +12,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Connected.Basic
 
 /-!
-# Section 6.3 (Part 2): Free-Fermion Spin-Lift Intertwiner and Corner `ℓ₁` Bound (Lemma 6.3)
+# Section 6.3 (Part 2): Free-Fermion Spin-Lift Intertwiner and Corner `ℓ₁` Bound (Lemma 6.4)
 
 Proves `lemma_6_3_spin_lift_loewner_proof`:
 1. `embedFerm` is a unital `*`-algebra homomorphism sending `majorana u ↦ majorana (liftMode hS u)`
@@ -2709,7 +2709,7 @@ private lemma G_TT_basic_props {T : Finset Site} {k₀ r : ℕ} {β J lam : ℝ}
       rw [this, hW_add, sub_self])
   exact ⟨hGTT_herm, hGTT_skew, (spectral_opNorm_B0_and_GTT hXT_herm hM0 hXT_norm).2.2⟩
 
-/-- Final assembly of Lemma 6.3: given `entryL1 (G_KK - G₀)` and power decay, lift to
+/-- Final assembly of Lemma 6.4: given `entryL1 (G_KK - G₀)` and power decay, lift to
 `ΔX = X_K - X₀`, apply Duhamel + principal log + Spin-lift, and identify `(CFC.sqrt ρ_prod)⁻¹ * CFC.sqrt ρK₀`. -/
 private lemma lemma_6_3_spin_lift_from_deltaG
     {K : Finset Site} {k₀ g : ℕ}
@@ -2838,9 +2838,9 @@ private lemma lemma_6_3_spin_lift_from_deltaG
       _ = 2 * C_Duh * Real.exp (-c₁ * (g : ℝ)) := by simp only [δ]; ring
       _ ≤ C₁ * Real.exp (-c₁ * (g : ℝ)) := mul_le_mul_of_nonneg_right hC₁_ge (le_of_lt (Real.exp_pos _))
 
-/-! ### 4. Proof of Lemma 6.3 (`lemma_6_3_spin_lift_loewner_proof`) -/
+/-! ### 4. Spin lift in Lemma 6.4 (`lemma_6_3_spin_lift_loewner_proof`) -/
 
-/-- Full proof of Lemma 6.3 (`lemma_6_3_spin_lift_loewner`). -/
+/-- Spin-lift intertwining and exponential entry-sum control used in Lemma 6.4. -/
 theorem lemma_6_3_spin_lift_loewner_proof
     (k₀ r : ℕ) (β J : ℝ)
     (hk₀ : 1 ≤ k₀) (hβ : 0 < β) (hJ : 0 ≤ J) :

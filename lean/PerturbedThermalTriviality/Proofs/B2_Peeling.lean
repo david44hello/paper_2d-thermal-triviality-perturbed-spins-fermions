@@ -8,17 +8,12 @@ public import PerturbedThermalTriviality.Proofs.MatrixBasics
 public import PerturbedThermalTriviality.Proofs.CornerGeometry
 
 /-!
-# Section 6.5 (Proposition 6.6): Conjugated deletion-ratio bounds, Hadamard half-conjugation, and peeling
+# Section 6.5, estimates for Proposition 6.7
 
-Self-contained proof of Proposition 6.6 for any finite-volume Hermitian parity-even polymer
-gas `Z_U(λ) = ∑_{F ⊆ U} ∏_{P ∈ F} K_P(λ)` satisfying the insertion-level BKAR bound `(6.5)`:
-1. Uniform conjugated deletion-ratio bound `‖T_w(U, V) - I‖ ≤ C₂ λ < 1/4` and strict
-   positivity `Z_U(λ) > 0` by induction on `|U|`.
-2. Half-conjugation bound `‖Z_{T,W}^{-1/2} γ_u Z_{T,W}^{1/2}‖ ≤ 4/3` via Hadamard's
-   Three-Lines Theorem (`Mathlib.Analysis.Complex.Hadamard`).
-3. Exponential decay `φ̃(d) ≤ 2 C₂ λ e^{-c₂ d / 2}` via the renewal inequality.
-4. Peeling similarity `(QB)^{-1/2} P (QB)^{-1/2}` yielding the two-sided Loewner sandwich
-   `(1 - C₄ e^{-c₃ g}) A ≤ₗ Z_{T,K}(λ) ≤ₗ (1 + C₄ e^{-c₃ g}) A` with no condition-number loss.
+The deletion recursion, disjoint commutation and activity bounds imply
+strict positivity and control of the conjugated deletion ratios and
+their dependence on distant labels. The half-conjugation and peeling
+identities below are used in the final contact comparison.
 -/
 
 @[expose] public section
@@ -250,7 +245,7 @@ private lemma posDef_inv_isHermitian {ι : Type*} [Fintype ι] [DecidableEq ι]
     _ = (A⁻¹ᴴ * A) * A⁻¹ := by simp only [Matrix.mul_assoc]
     _ = A⁻¹ := by rw [h1, Matrix.one_mul]
 
-/-- Hadamard Three-Lines half-conjugation bound (Proposition 6.6, Part (2)):
+/-- Hadamard Three-Lines half-conjugation bound (Proposition 6.7, Part (2)):
 if `Z` is positive definite, `γ` is unitary (`‖γ‖ = 1`), and `‖Z⁻¹ * γ * Z‖ ≤ 16/9`,
 then `‖(CFC.sqrt Z)⁻¹ * γ * CFC.sqrt Z‖ ≤ 4/3`. -/
 theorem prop_6_6_part2_hadamard_half_conj
@@ -285,7 +280,7 @@ theorem prop_6_6_part2_hadamard_half_conj
       _ = ((4 : ℝ) / 3) ^ 2 := by norm_num
   exact opNorm_le_sqrt_of_conjTranspose_mul_self A (by norm_num) hnorm_AA
 
-/-- Peeling similarity lemma (Proposition 6.6, Part (4) core step):
+/-- Peeling similarity lemma (Proposition 6.7, Part (4) core step):
 if `Q, B, P > 0` are positive definite, `Q` and `B` commute (`Q * B = B * Q`), and
 `‖Q⁻¹ * P * B⁻¹ - 1‖ ≤ e_g` with `0 ≤ e_g`, then
 `(1 - e_g) • (Q * B) ≤ₗ P ≤ₗ (1 + e_g) • (Q * B)` with NO condition-number loss. -/
@@ -426,7 +421,7 @@ theorem prop_6_6_part4_peeling_similarity
     rw [hRMR, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hR_herm.eq, hR_sq] at h2
     exact h2
 
-/-! ### Peeling engine helper lemmas (Proposition 6.6, Parts (1) & (3)) -/
+/-! ### Peeling engine helper lemmas (Proposition 6.7, Parts (1) & (3)) -/
 
 private lemma l1Dist_triangle (x y z : Site) :
     l1Dist x z ≤ l1Dist x y + l1Dist y z := by
@@ -1484,9 +1479,10 @@ private theorem prop_6_6_peeling_engine_aux
       positivity
     simpa [opNorm] using this
 
-/-- Full Proposition 6.6 (Parts (1)–(4)): conjugated deletion-ratio induction, positivity,
-half-conjugation, exponential decay `φ̃(d)`, and two-sided Loewner sandwich `(6.10)`
-for any finite-volume Hermitian parity-even polymer gas obeying `(6.5)`. -/
+/-- Proposition 6.7, parts (1) and (3) in version 2. Under the recursion, commutation
+and activity bounds below, the restricted partition operators are positive definite,
+the conjugated deletion ratio is close to one, and its dependence on distant labels
+decays exponentially. -/
 theorem prop_6_6_peeling_engine
     {T K : Finset Site} {k₀ : ℕ}
     (C₂ c₂ lam₀ : ℝ)

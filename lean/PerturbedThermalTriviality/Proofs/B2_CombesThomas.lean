@@ -11,17 +11,11 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 
 /-!
-# Section 6.3 (Lemma 6.3): Combes--Thomas decay and free-fermion Spin-lift Loewner bound
+# Section 6.3, tools for the spin lift in Lemma 6.4
 
-Self-contained finite-dimensional matrix analysis for Lemma 6.3:
-1. Schur's test (`opNorm M ≤ √(maxRowSum * maxColSum)`).
-2. Combes--Thomas tilted resolvent decay on finite subsets of `ℤ²`:
-   for any Hermitian matrix `G` with `‖G‖ ≤ a < 1` and exponentially decaying entries
-   `|G_{uv}| ≤ C₀ e^{-α₀ |u - v|}`, on the contour `|z| = (1 + a)/2`,
-   `|((z I - G)⁻¹)_{v, u₀}| ≤ (4 / (1 - a)) e^{-α |v - u₀|}`.
-3. Duhamel identity for matrix exponentials and `ℓ₁`-to-`ℓ₁` / entry-sum bounds on
-   `e^{X₀/2} e^{-X(t)/2} - I` and its principal matrix logarithm `Y(t)`.
-4. Free-fermion Loewner bound `e^{-2 δ₀'} ρ₀ ≤ₗ ρ_K^{(0)} ≤ₗ e^{2 δ₀'} ρ₀`.
+Schur's test and submatrix contraction support the weighted resolvent
+estimate. The other two main results concern a Duhamel identity and an
+entry-sum estimate for the principal logarithm under a smallness bound.
 -/
 
 @[expose] public section

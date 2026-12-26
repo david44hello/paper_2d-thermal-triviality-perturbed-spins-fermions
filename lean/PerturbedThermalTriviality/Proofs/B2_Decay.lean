@@ -17,7 +17,7 @@ Proves geometry-free uniform exponential decay (depending only on `(k₀, r, β,
 2. Tilted matrix exponential bounds for finite-range matrices (`exp_imag_time_decay`).
 3. Uniform exponential decay of `W_TT`, `G_TT`, `S_TT`, `S_K⁻¹`, `X_K`, `B`, `C`
    (`lemma_6_3_part1_decay`), together with the general tilted power-decay lemma
-   `tilted_power_decay` used for both `G_KK` and the block-diagonal `G_0` in Lemma 6.3(2).
+   `tilted_power_decay` used for both `G_KK` and the block-diagonal `G_0` in Lemma 6.4(2).
 -/
 
 @[expose] public section
@@ -1693,7 +1693,7 @@ private lemma tilted_inv_one_add_exp_bounds
       linarith
     exact le_trans (opNorm_matExp_le _) (Real.exp_le_exp.mpr harg_norm)
 
-/-- **Lemma 6.3, Part (1)**: Geometry-free uniform exponential decay for
+/-- **Lemma 6.4, Part (1)**: Geometry-free uniform exponential decay for
 `W_TT`, `G_TT`, `S_TT`, `S_K⁻¹`, `X_K`, `B`, `C`. -/
 theorem lemma_6_3_part1_decay
     (k₀ r : ℕ) (β J : ℝ) (hk₀ : 1 ≤ k₀) (hβ : 0 < β) (hJ : 0 ≤ J) :

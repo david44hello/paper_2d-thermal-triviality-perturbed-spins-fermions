@@ -7,13 +7,13 @@ public import PerturbedThermalTriviality.Proofs.MatrixBasics
 public import PerturbedThermalTriviality.Proofs.MajoranaCAR
 
 /-!
-# Appendix C helpers: Unitary norm invariance, Lemma C.4(2)–(3), and Trace-norm subadditivity
+# Appendix C helpers: Unitary norm invariance, Lemma C.4(1) and (3), and Trace-norm subadditivity
 
 Proves:
 1. Unitary invariance of `opNorm` and Loewner-to-norm bound for Hermitian matrices.
 2. Parity-evenness closure (`CFC.sqrt`, inverse, algebraic operations).
-3. Lemma C.4(2): Whitened filter parity-evenness and `opNorm (T_vu - 1) ≤ ε_loc`.
-4. Lemma C.4(3): Globally parity-even purification of any parity-even density matrix.
+3. Lemma C.4(3) for a positive definite reference under the stated effect bounds.
+4. Lemma C.4(1), a globally even purification of any parity-even density matrix.
 5. Subadditivity and positive homogeneity of `traceNorm`.
 -/
 
@@ -295,7 +295,7 @@ lemma isParityEven_sum {Λ : Finset Site} {k₀ : ℕ} {α : Type*}
   rw [Matrix.mul_sum, Matrix.sum_mul]
   exact Finset.sum_congr rfl fun i hi => hf i hi
 
-/-! ## 3. Lemma C.4, Part (2): Whitened filter -/
+/-! ## 3. Lemma C.4, Part (3), whitened filter -/
 
 /-- Generic matrix bound: if `T.PosSemidef` and `T * T = M`, then `opNorm (T - 1) ≤ opNorm (M - 1)`. -/
 lemma opNorm_sqrt_sub_one_le {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -340,7 +340,7 @@ lemma opNorm_sqrt_sub_one_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     change ‖w‖ ≤ opNorm (M - 1) * ‖x‖
     nlinarith
 
-/-- **Lemma C.4, Part (2)**: Whitened filter parity-evenness and `opNorm (T_vu - 1) ≤ ε_loc`. -/
+/-- Whitened filter bound for a positive definite reference and even effects satisfying the sandwich. -/
 theorem lemma_C_4_part2_whitened_filter
     {Λ : Finset Site} {k₀ : ℕ}
     (G_vu G₀ : ClOp Λ k₀) (ε_loc : ℝ)
@@ -411,7 +411,7 @@ theorem lemma_C_4_part2_whitened_filter
     CFC.sqrt_mul_sqrt_self M (Matrix.nonneg_iff_posSemidef.mpr hM_psd)
   exact le_trans (opNorm_sqrt_sub_one_le hT_psd hT_sq) hMsub_norm
 
-/-! ## 4. Lemma C.4, Part (3): Globally parity-even purification -/
+/-! ## 4. Lemma C.4, Part (1), globally parity-even purification -/
 
 def splitFockSys {Λ : Finset Site} {k₀ anc : ℕ}
     (ω : FockBasis Λ (k₀ + anc)) : FockBasis Λ k₀ :=
@@ -931,7 +931,7 @@ lemma jwAncDecoupleMat_conj_monomial {Λ : Finset Site} {k₀ anc : ℕ}
       · simp
       · simp
 
-/-- **Lemma C.4, Part (3)**: Globally parity-even purification of any parity-even density matrix. -/
+/-- **Lemma C.4, Part (1)**: Globally parity-even purification of any parity-even density matrix. -/
 theorem lemma_C_4_part3_even_purification
     {Λ : Finset Site} {k₀ : ℕ}
     (ρ : ClOp Λ k₀) (hDens : IsDensityMat ρ) (hEven : IsParityEven ρ) :

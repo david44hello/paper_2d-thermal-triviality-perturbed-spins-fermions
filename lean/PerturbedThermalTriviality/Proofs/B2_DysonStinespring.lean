@@ -22,13 +22,13 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Section 6.4 (Part 2): Gaussian Stinespring Dilation, Symmetric Dyson Series, and Single-Insertion Decay
 
-Bridges Lemma 6.2 (`B2_Dilation`) and Lemma 6.3(1) (`B2_Decay`) to the polymer gas of
-Lemmas 6.4 and 6.5:
+Bridges Lemma 6.3 (`B2_Dilation`) and Lemma 6.4(1) (`B2_Decay`) to the polymer gas of
+Lemmas 6.5–6.6:
 1. Exact Gaussian Stinespring dilation `stinespring_dilation_list` for any list of Majorana
    generators `L : List (MajoranaIdx T k₀)` via `pfaffianList_add` and `gaussian_wick_theorem`.
 2. Symmetric time-ordered Dyson series `symmetric_dyson_expansion` on `[-β/2, β/2]^m`.
 3. Single-insertion monomial records `InsRec T K k₀ r x`, their antisymmetrized equivalence to
-   `dilationOp` at full boundary `K`, their exact adjoint-reversal involution (for Lemma 6.4),
+   `dilationOp` at full boundary `K`, their exact adjoint-reversal involution (for Lemma 6.5),
    and their uniform exponential diameter decay `(6.3)` (`single_insertion_exp_decay`).
 -/
 
@@ -1597,7 +1597,7 @@ theorem symmetric_dyson_expansion {κ : Type*} [Fintype κ] [DecidableEq κ]
     have heq_tsum : (∑' m : ℕ, ((-1 : ℂ) ^ m) • iterSimplexInt V_ev a m b) = F b :=
       tendsto_nhds_unique hsumm.hasSum.tendsto_sum_nat htend_F
     exact heq_tsum ▸ hsumm.hasSum
-  -- Step 5: Match `iterSimplexInt V_ev a m b` with `(m.factorial : ℂ)⁻¹ • ∫_{symDysonCube β m} timeOrderedProd`!
+  -- Step 5: Match `iterSimplexInt V_ev a m b` with `(m.factorial : ℂ)⁻¹ • ∫_{symDysonCube β m} time-ordered product`!
   have hSimplex_eq : ∀ m : ℕ,
       iterSimplexInt V_ev a m b =
         ((m.factorial : ℂ))⁻¹ •
@@ -1998,7 +1998,7 @@ def auxModes {T K : Finset Site} {k₀ r : ℕ} {x : T} (α : InsRec T K k₀ r 
     List (MajoranaIdx T k₀) :=
   (List.finRange α.q).map α.2.2
 
-/-- Reversal involution on auxiliary slots (used for Hermiticity in Lemma 6.4). -/
+/-- Reversal involution on auxiliary slots (used for Hermiticity in Lemma 6.5). -/
 def rev {T K : Finset Site} {k₀ r : ℕ} {x : T} (α : InsRec T K k₀ r x) : InsRec T K k₀ r x :=
   ⟨α.1, α.2.1, fun i => α.2.2 i.rev⟩
 
@@ -2307,7 +2307,7 @@ lemma sign_revTail_perm {n p : ℕ} (hp : p ≤ n) :
     rw [← Nat.div_add_mod a 2, ← Nat.div_add_mod b 2, h, pow_add, pow_add, pow_mul, pow_mul]; norm_num
   exact hpow_mod _ _ hmod
 
-/-- Exact single-insertion adjoint-reversal identity for Lemma 6.4 (Hermiticity). -/
+/-- Exact single-insertion adjoint-reversal identity for Lemma 6.5 (Hermiticity). -/
 lemma insRec_rev_coeff_physOp
     {T K : Finset Site} {k₀ r : ℕ} {J_ham lam : ℝ}
     (sys : QuadraticMajoranaHam T k₀ r J_ham lam)

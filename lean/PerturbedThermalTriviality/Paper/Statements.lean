@@ -7,14 +7,16 @@ public import PerturbedThermalTriviality.Proofs.MatrixBasics
 public import PerturbedThermalTriviality.Proofs.MajoranaCAR
 public import PerturbedThermalTriviality.Proofs.C_FilterAndPurify
 public import PerturbedThermalTriviality.Proofs.C_GradedEngine
+public import PerturbedThermalTriviality.Proofs.C5_BlockingAssembly
 public import PerturbedThermalTriviality.Proofs.B1_Main
-public import PerturbedThermalTriviality.Proofs.B2_Main
+public import PerturbedThermalTriviality.Proofs.B2_Thermal
+public import PerturbedThermalTriviality.Proofs.C4_GridAllocation
 
 /-!
 # Formal statements of the main theorems and lemmas
 
-This file collects the exact formal statements corresponding to:
-- `[GoI, Lemma 2.6]`: Corner neighborhood and pair count (`goI_lemma_2_6_corner_count`).
+This file collects the formal statements used for the following results.
+- `[GoI, Lemma 2.6]`: Three corner counts (`goI_lemma_2_6_corner_count`).
 - **Theorem B1 (Theorem 5.1)**: Perturbed commuting 2D spin Hamiltonians
   (`theorem_B1_part_a`, `theorem_B1_part_b`, `theorem_B1`).
 - **Theorem B2 (Theorem 6.1)**: Perturbed 2D quadratic Majorana fermions
@@ -22,13 +24,13 @@ This file collects the exact formal statements corresponding to:
 - **Appendix C (Theorem C.1 and Lemmas C.2–C.5)**: Graded 2D reduction engine on `Cl⁺(Λ)`
   (`lemma_C_2_car_ce_and_lr`, `lemma_C_3_parity_even_net`, `lemma_C_4_graded_kraus`,
   `lemma_C_5_commuting_idempotents_gap`, `theorem_C1`).
-- **Nontriviality witness**: Concrete joint satisfiability of the hypotheses on a finite
-  2D open square (`witness_jointly_satisfiable`).
+- **Inhabited structures**: One contact and zero Hamiltonians on a 2×2 square
+  (`witness_jointly_satisfiable`).
 
-Every theorem comment names all hypotheses of its statement. All cited external or
-companion results appear as explicit typed hypotheses (`BravyiVyalyi2005Structure`,
-`AbdesselamRivasseau1995BKAR`, `GoISection3CutsAndPercolation`,
-`GoIProp317SpectralFlowBlocking`); no custom foundational postulates are declared.
+The external inputs are `BravyiVyalyi2005Structure` and `AbdesselamRivasseau1995BKAR`.
+Theorem C.1 is proved here, including the geometric partition and
+the physical realization of the retained outcomes. Theorem B2 uses
+the named BKAR input in Part (1) and applies Theorem C.1 in Part (2).
 -/
 
 @[expose] public section
@@ -160,7 +162,7 @@ For any finite lattice `Λ` with `k₀ ≥ 1` (`m₀ = 2 k₀` Majorana modes pe
 3. For any **time-independent** finite-range parity-even generator `K = ∑_{α} K_α ∈ Cl⁺(Λ)`
    with overlap bound `χ ≥ 0`, evolution time `u : ℝ`, parity-even seed `O ∈ Cl⁺(S₀)`, and
    exterior subset `Λ \ S` at interaction-graph distance `≥ l_S` from `S₀`, the evolved
-   operator `O(u) = e^{i u K} O e^{-i u K}` satisfies
+   operator `O(u) = e^{-i u K} O e^{i u K}` satisfies
    `opNorm (O(u) - carCondExp S (O(u))) ≤ 2 * opNorm O * exp (2 * e * χ * |u| - l_S)`. -/
 theorem lemma_C_2_car_ce_and_lr
     (Λ : Finset Site) (k₀ : ℕ) (_hk₀ : 1 ≤ k₀) :
@@ -195,9 +197,9 @@ theorem lemma_C_2_car_ce_and_lr
    fun _ _ _ _ _ _ _ K O hχ hOs hOe hOvl0 hOvl hDist =>
       lemma_C_2_part3_even_lr K O hχ hOs hOe hOvl0 hOvl hDist⟩
 
-/-- **Lemma C.3: Parity-Even Local Algebra Net.**
-For any finite lattice `Λ` and `k₀ ≥ 1`, the parity-even subalgebras `Cl⁺(S)` (`S ⊆ Λ`)
-equipped with `carCondExp` form a `CommutingLocalAlgebraNet Λ` on `FockBasis Λ k₀`. -/
+/-- **Local algebra input to Lemma C.3.**
+On the Fock space with `k₀ ≥ 1`, there is a commuting net containing
+the supported parity-even operators at every region. -/
 theorem lemma_C_3_parity_even_net
     (Λ : Finset Site) (k₀ : ℕ) (hk₀ : 1 ≤ k₀) :
     ∃ net : CommutingLocalAlgebraNet Λ,
@@ -284,42 +286,24 @@ theorem lemma_C_5_parent_path_gap
       (parentPathHam word Q s * parentPathHam word Q s) :=
   lemma_C_5_parent_path_gap_proof word Q hSmall hQ s hs0 hs1
 
-/-- **Theorem C.1: Graded 2D Reduction Engine, Two-Sided Loewner Case (a) (conditional assembly).**
-Given the parity-even QBP cut, thinning, percolation, and graded-Kraus stage
-(`GoISection3CutsAndPercolation`) and the Hastings--Wen spectral-flow 4-layer blocking stage
-for the exact physical target state `wordPostTarget` (`GoIProp317SpectralFlowBlocking`),
-for any fixed `k₀ ≥ 1` (`m₀ = 2 k₀` Majorana modes per site), `r : ℕ`, `β > 0`, `J ≥ 0`,
-and tile parameters `a > 0`, `c₀ > 0`, `0 ≤ q < 1/100`, there exist **uniform**
-polylogarithmic circuit constants `C_poly > 0` and `deg : ℕ` (independent of `L` and `ε`)
-such that for every 2D open square `openSquare L` (`0 < L`), every `0 < ε < 1/2`, and every
-finite-range parity-even Hamiltonian `sys : LocalEvenFermHam (openSquare L) k₀ r J` whose
-whole-term restriction `sys.HCore` satisfies `SatisfiesFermContactLoewner` (with
-`b = ⌈a log ℓ⌉`, `g = b/4`, `t_K ≤ 4⌊b/100⌋`, `δ = c₀ ℓ⁻³`) on every admissible
-side-anchored rectangle `openRect Lx Ly ⊆ openSquare L` and subset `D ⊆ openRect Lx Ly`
-containing its contacts, the Gibbs state `gibbsState β sys.H` is fermionically
-`(C_poly * (log(n/ε))^deg, ε)`-trivial. -/
-theorem theorem_C1
-    (hCuts : GoISection3CutsAndPercolation)
-    (hFlow : GoIProp317SpectralFlowBlocking)
-    (k₀ r : ℕ) (β J a c₀ q : ℝ)
-    (hk₀ : 1 ≤ k₀) (hβ : 0 < β) (hJ : 0 ≤ J)
-    (ha : 0 < a) (hc₀ : 0 < c₀) (hq0 : 0 ≤ q) (hq1 : q < (1 : ℝ) / 100) :
-    ∃ (C_poly : ℝ) (deg : ℕ), 0 < C_poly ∧
-      ∀ (L : ℕ) (ε : ℝ) (sys : LocalEvenFermHam (openSquare L) k₀ r J),
-        0 < L → 0 < ε → ε < (1 : ℝ) / 2 →
-        (let ℓ : ℝ := Real.log (100 * ((openSquare L).card : ℝ) / ε)
-         let b : ℕ := Nat.ceil (a * Real.log ℓ)
-         ∀ (Lx Ly : ℕ) (H_side : ℝ)
-           (C : SideAnchoredContacts Lx Ly (b / 4) H_side 1 2)
-           (D : Finset Site) (hTsub : openRect Lx Ly ⊆ openSquare L)
-           (hDsubT : D ⊆ openRect Lx Ly) (hKi : ∀ i : Fin C.p, C.K i ⊆ D),
-           C.t_K ≤ 4 * (b / 100) →
-           SatisfiesFermContactLoewner hKi q (c₀ * ℓ ^ (-3 : ℤ))
-             (gibbsUnnorm β (sys.HCore (Finset.Subset.trans hDsubT hTsub)))) →
-        IsFermThermallyTrivial (openSquare L) k₀
-          (C_poly * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg)
-          ε (gibbsState β sys.H) :=
-  theorem_C1_proof hCuts hFlow k₀ r β J a c₀ q hk₀ hβ hJ ha hc₀ hq0 hq1
+/-- **Theorem C.1, graded reduction for two-sided contact bounds.**
+The proof constructs the partition and prepares the retained resources.
+The separation parameter is sufficiently large and both errors sufficiently small,
+including zero bad weight. The tile power and range constants are uniform in the
+lattice and preparation error. `TileContactInput` tests the whole-term Hamiltonian
+on notched cores of translated rectangles. -/
+theorem theorem_C1 :
+    ∀ (k₀ r : ℕ) (β J : ℝ), 1 ≤ k₀ → 0 < β → 0 ≤ J →
+      ∃ a₀ cMax qMax : ℝ, 0 < a₀ ∧ 0 < cMax ∧ 0 < qMax ∧
+      ∀ a c₀ q : ℝ, a₀ ≤ a → 0 < c₀ → c₀ ≤ cMax → 0 ≤ q → q ≤ qMax →
+        ∃ (d : ℕ) (C_poly : ℝ) (deg : ℕ), 0 < d ∧ 0 < C_poly ∧
+          ∀ (L : ℕ) (ε : ℝ) (sys : LocalEvenFermHam (openSquare L) k₀ r J),
+            0 < L → 0 < ε → ε < 1 / 2 → TileContactInput sys β a c₀ q ε d →
+            IsFermThermallyTrivial (openSquare L) k₀
+              (C_poly * Real.log (((openSquare L).card : ℝ) / ε) ^ deg)
+              ε (gibbsState β sys.H) :=
+  theorem_C1_proof (large_of_horizontal (horizontal_of_thinning
+    (thinning_of_remaining (remaining_of_interior (interior_of_leaves (Staggered.leaves_of_allocation Staggered.Schedule.allocate))))))
 
 /-! ## Theorem B2 (Theorem 6.1): Perturbed 2D Quadratic Majorana Fermions -/
 
@@ -360,39 +344,37 @@ theorem theorem_B2_part_1
   theorem_B2_part_1_proof hBKAR k₀ r β J hk₀ hβ hJ
 
 /-- **Theorem B2 (Theorem 6.1), Part (2): All-Temperature 2D Fermionic Thermal Triviality.**
-Given `[AR95]` (`AbdesselamRivasseau1995BKAR`) and the graded reduction engine inputs
-(`GoISection3CutsAndPercolation`, `GoIProp317SpectralFlowBlocking`), for every `k₀ ≥ 1`,
+Given `[AR95]` (`AbdesselamRivasseau1995BKAR`), for every `k₀ ≥ 1`,
 `r : ℕ`, `β > 0`, `J ≥ 0`, there exist a threshold `lam₀ > 0` and **uniform** polylogarithmic
 circuit constants `C_poly > 0`, `deg : ℕ` (independent of `L` and `ε`) such that on any
-2D open square `openSquare L` (`0 < L`), for any `0 < ε < 1/2`, `0 ≤ lam ≤ lam₀`, and
+2D open square `openSquare L` (`0 < L`), for any `0 < ε < 1`, `0 ≤ lam ≤ lam₀`, and
 `sys : QuadraticMajoranaHam (openSquare L) k₀ r J lam`, the Gibbs state `gibbsState β sys.H`
 is fermionically `(C_poly * (log(n/ε))^deg, ε)`-trivial. -/
 theorem theorem_B2_part_2
     (hBKAR : AbdesselamRivasseau1995BKAR)
-    (hCuts : GoISection3CutsAndPercolation)
-    (hFlow : GoIProp317SpectralFlowBlocking)
     (k₀ r : ℕ) (β J : ℝ)
     (hk₀ : 1 ≤ k₀) (hβ : 0 < β) (hJ : 0 ≤ J) :
     ∃ (lam₀ C_poly : ℝ) (deg : ℕ), 0 < lam₀ ∧ 0 < C_poly ∧
       ∀ (L : ℕ) (lam ε : ℝ)
         (sys : QuadraticMajoranaHam (openSquare L) k₀ r J lam),
-        0 < L → 0 < ε → ε < (1 : ℝ) / 2 → lam ≤ lam₀ →
+        0 < L → 0 < ε → ε < 1 → lam ≤ lam₀ →
         IsFermThermallyTrivial (openSquare L) k₀
           (C_poly * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg)
           ε (gibbsState β sys.H) :=
-  theorem_B2_part_2_proof hBKAR (theorem_C1 hCuts hFlow) k₀ r β J hk₀ hβ hJ
+  theorem_B2_part_2_proof hBKAR theorem_C1 k₀ r β J hk₀ hβ hJ
 
 /-- **Theorem B2 (Theorem 6.1, combined).**
-Given `[AR95]`, `[NK26]`/`[GoI, Lemmas 3.2–3.8]`, and `[GoI, Proposition 3.17]`,
-both Parts (1) and (2) of Theorem B2 hold under all stated hypotheses. -/
+Given `[AR95]`, for fixed positive mode count and inverse temperature, finite
+range and nonnegative norm bound, one positive perturbation threshold works
+for both the separated contacts of Part (1) and the open squares of Part (2)
+at all accuracies `0 < ε < 1`. The contact prefactor and minimum gap may
+depend on geometry. The threshold, decay and range constants do not. -/
 theorem theorem_B2
     (hBKAR : AbdesselamRivasseau1995BKAR)
-    (hCuts : GoISection3CutsAndPercolation)
-    (hFlow : GoIProp317SpectralFlowBlocking)
     (k₀ r : ℕ) (β J : ℝ)
     (hk₀ : 1 ≤ k₀) (hβ : 0 < β) (hJ : 0 ≤ J) :
-    (∃ (lam₀ c : ℝ), 0 < lam₀ ∧ 0 < c ∧
-      ∀ (C_K C_asp : ℝ), 0 < C_K → 1 ≤ C_asp →
+    ∃ (lam₀ c C_poly : ℝ) (deg : ℕ), 0 < lam₀ ∧ 0 < c ∧ 0 < C_poly ∧
+      (∀ (C_K C_asp : ℝ), 0 < C_K → 1 ≤ C_asp →
         ∃ (C₀ : ℝ) (g₀ : ℕ), 0 < C₀ ∧
           ∀ (Lx Ly g : ℕ) (H_side lam : ℝ)
             (C : SideAnchoredContacts Lx Ly g H_side C_K C_asp)
@@ -410,22 +392,26 @@ theorem theorem_B2
               loewnerLe
                 (fermPartialTrace hKsubT (gibbsUnnorm β sys.H))
                 (((1 + C₀ * Real.exp (-c * (g : ℝ)) : ℝ) : ℂ) • prodFermContacts hKsub σ)) ∧
-    (∃ (lam₀ C_poly : ℝ) (deg : ℕ), 0 < lam₀ ∧ 0 < C_poly ∧
-      ∀ (L : ℕ) (lam ε : ℝ)
+      (∀ (L : ℕ) (lam ε : ℝ)
         (sys : QuadraticMajoranaHam (openSquare L) k₀ r J lam),
-        0 < L → 0 < ε → ε < (1 : ℝ) / 2 → lam ≤ lam₀ →
+        0 < L → 0 < ε → ε < 1 → lam ≤ lam₀ →
         IsFermThermallyTrivial (openSquare L) k₀
           (C_poly * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg)
-          ε (gibbsState β sys.H)) :=
-  ⟨theorem_B2_part_1 hBKAR k₀ r β J hk₀ hβ hJ,
-   theorem_B2_part_2 hBKAR hCuts hFlow k₀ r β J hk₀ hβ hJ⟩
+          ε (gibbsState β sys.H)) := by
+  obtain ⟨lam₁, c, hl₁, hc, hcontact⟩ := theorem_B2_part_1 hBKAR k₀ r β J hk₀ hβ hJ
+  obtain ⟨lam₂, C_poly, deg, hl₂, hp, hprep⟩ := theorem_B2_part_2 hBKAR k₀ r β J hk₀ hβ hJ
+  refine ⟨min lam₁ lam₂, c, C_poly, deg, lt_min hl₁ hl₂, hc, hp, ?_, ?_⟩
+  · intro C_K C_asp hK hasp
+    obtain ⟨C₀, g₀, hC₀, hfact⟩ := hcontact C_K C_asp hK hasp
+    exact ⟨C₀, g₀, hC₀, fun Lx Ly g H lam C sys hg hlam =>
+      hfact Lx Ly g H lam C sys hg (le_trans hlam (min_le_left _ _))⟩
+  · exact fun L lam ε sys hL he he' hlam =>
+      hprep L lam ε sys hL he he' (le_trans hlam (min_le_right _ _))
 
-/-! ## Concrete Nontriviality Witness (Zero-Sorry Check of All Definitions) -/
+/-! ## Inhabited model and contact structures -/
 
-/-- **Concrete nontriviality witness**: on the 2×2 open square `openSquare 2` with
-`d = 2`, `k₀ = 1`, `R = 1`, `r = 1`, `β = 1`, `J = 1`, `lam = 0`, all concrete model
-structures (`SideAnchoredContacts`, `CommutingPerturbedSpinHam`, `QuadraticMajoranaHam`,
-and `LocalEvenFermHam`) are simultaneously inhabited with valid parameters. -/
+/-- A single site contact with `g = 1` and zero Hamiltonian terms on `openSquare 2`
+inhabit the four structures below. This example makes no claim about the threshold `g₀`. -/
 theorem witness_jointly_satisfiable :
     Nonempty (SideAnchoredContacts 2 2 1 2 1 1) ∧
     Nonempty (CommutingPerturbedSpinHam (openSquare 2) 2 1 1 0) ∧

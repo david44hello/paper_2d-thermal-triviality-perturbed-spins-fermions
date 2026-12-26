@@ -18,20 +18,11 @@ import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
-# Section 6.4 (Part 3): Proof of Lemmas 6.4 and 6.5 (`lemma_6_4_and_6_5_polymer_bkar_proof`)
+# Section 6.4, spanning trees and Hermiticity
 
-Constructs the restricted partition operator `Z lam U` and single-tree polymer activity
-`Kact lam P` on `B2Label T K k₀ = T ⊕ MajoranaIdx K k₀`, and proves all 13 properties
-required by `lemma_6_4_and_6_5_polymer_bkar`:
-1. Boundary values `Z 0 U = 1`, `Z lam ∅ = 1`, and continuity on `[0, lam₀]`.
-2. Hermiticity `(Z lam U).IsHermitian` (Lemma 6.4) via time reversal `s ↦ -s` and `InsRec.rev`.
-3. Parity-evenness, mode-locality (`IsFermSupportedOn`), commutation outside `U`, and real
-   scalar reduction when `U` has no `K`-modes.
-4. Exact BKAR single-tree/rest recursion `hZ_rec` (`(6.4)`) and disjoint commutation `hK_comm`.
-5. Insertion-level spanning-tree activity bound `(6.5)` (`hK_bound`) and majorant bound `≤ 1/2`
-   (`hK_majorant`) via `iterEdgeDeriv_pfaffianSingle_eq`, `lemma_6_2_gaussian_stinespring_dilation`,
-   `single_insertion_exp_decay`, `card_labeled_trees_le`, and `pow_div_factorial_le_exp`.
-6. Exact full-volume identification at `lam = lam_max`, `U = univ`.
+The estimates control the activity at each insertion order. Reversing
+the insertion records yields the adjoint identity used to establish
+Hermiticity. The final summation and recursion are in separate files.
 -/
 
 @[expose] public section
@@ -396,7 +387,7 @@ lemma b2TreeIntegrand_integrableOn
   · unfold b2TreeIntegrand; dsimp only [g, recs', G, q, eComp, L_tag, treePfaff]
     rw [timeSortPerm_eq_of_strictAnti hs.2]
 
-/-! ### 3. Spanning-Tree Activity Bound `(6.5)` (`b2KactTerm_spanning_tree_bound`) -/
+/-! ### 3. Spanning-tree estimates for the activity at each insertion order -/
 
 /-- Sublist monotonicity of the unordered-edge norm sum on `List (Fin q × κ)`. -/
 private lemma norm_edge_sum_eraseIdx_le {q : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
@@ -1412,7 +1403,7 @@ lemma leaf_to_root_tree_sum {α : Type*} [Fintype α]
     | succ k' =>
       -- `Fintype.card V = k' + 2 ≥ 2`: `𝒯` has at least two leaves, so there exists a leaf `ℓ ≠ r₀`!
       have h2le : 2 ≤ Fintype.card V := by omega
-      -- Find a leaf `ℓ ≠ r₀` (vertex at maximum distance from `r₀`, or via `SimpleGraph.IsTree.exists_vert_degree_one`)!
+      -- A vertex farthest from the root is a leaf distinct from the root.
       have hex_leaf : ∃ ℓ : V, ℓ ≠ r₀ ∧ 𝒯.degree ℓ = 1 := by
         -- Pick `ℓ` maximizing `𝒯.dist r₀ ℓ`! Since `card V ≥ 2`, `max dist ≥ 1`, so `ℓ ≠ r₀` and `ℓ` has degree 1!
         haveI : Nonempty V := Fintype.card_pos_iff.mp (by omega)
@@ -1664,7 +1655,7 @@ lemma leaf_to_root_tree_sum {α : Type*} [Fintype α]
             have : k' + 1 - 1 = k' := by omega
             rw [this, pow_succ']; ring
 
-/-! ### 4. Complete Spanning-Tree Bound `(6.5)` and Majorant Bound (`≤ 1/2`) -/
+/-! ### 4. Complete Spanning-Tree Bound and Majorant Bound (`≤ 1/2`) -/
 
 /-- `opNorm` of any `majoranaMonomial J` is `≤ 1` (since it is unitary). -/
 lemma opNorm_majoranaMonomial_le_one {Λ : Finset Site} {k₀ : ℕ} (J : Finset (MajoranaIdx Λ k₀)) :
@@ -2454,7 +2445,7 @@ lemma b2ZTerm_norm_bound
         simpa only [MeasureTheory.setIntegral_const, smul_eq_mul, hcube_vol] using hmono
     _ = (β * (T.card : ℝ) * C₀' * lam_max) ^ m := by rw [← mul_pow]; congr 1; ring
 
-/-- **Lemma 6.4 (Hermiticity)**: `(b2ZTerm sys B C U m).IsHermitian` for every `U` and `m`. -/
+/-- **Lemma 6.5 (Hermiticity)**: `(b2ZTerm sys B C U m).IsHermitian` for every `U` and `m`. -/
 lemma b2ZTerm_hermitian
     {T K : Finset Site} {k₀ r : ℕ} {β J_ham lam : ℝ}
     (sys : QuadraticMajoranaHam T k₀ r J_ham lam)
@@ -2553,7 +2544,7 @@ lemma b2ZTerm_hermitian
       have hreal : star (interSign (fun j => recs (σ j))) = interSign (fun j => recs (σ j)) := by
         unfold interSign; simp
       rw [hreal, ← interSign_rev (fun j => recs (σ j))]
-    -- 2) `star (pfaffianList C L) = pfaffianList C L.reverse`, and `L.reverse = flatMap auxModes_rev`!
+    -- Reversing the list also reverses each record of auxiliary modes.
     have haux_rev :
         (((List.finRange m).flatMap fun j => (recs (σ j)).2.auxModes).map fun a => (Pi.single a (1 : ℂ) : MajoranaIdx T k₀ → ℂ)).reverse =
         ((List.finRange m).flatMap fun j => (revRecs recs (σ j.rev)).2.auxModes).map fun a => Pi.single a (1 : ℂ) := by

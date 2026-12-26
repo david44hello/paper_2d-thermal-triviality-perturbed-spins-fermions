@@ -20,7 +20,7 @@ attribute [local instance] Classical.propDecidable
 namespace PerturbedThermalTriviality
 
 set_option maxHeartbeats 1600000 in
-/-- **Exact BKAR Single-Tree / Rest-of-Forest Recursion** `(6.4)` at order `m`:
+/-- **Exact BKAR Single-Tree / Rest-of-Forest Recursion** at order `m`:
 `b2ZTerm U m = b2ZTerm (U.erase w) m + ∑_{P ⊆ U, w ∈ P} ∑_{k = 0}^m b2KactTerm P k * b2ZTerm (U \ P) (m - k)`. -/
 theorem b2ZTerm_bkar_recursion
     (hBKAR : AbdesselamRivasseau1995BKAR)

@@ -13,7 +13,7 @@ Hastings proved that every two-dimensional finite-range commuting quantum spin H
 
 ## Lean 4 Formalization
 
-A partial Lean 4 formalization of version 2 of this paper is in [`lean/`](lean/). See [`lean/README.md`](lean/README.md) for the exact scope, checked theorems, and assumed interfaces.
+Lean 4 source: https://github.com/david44hello/paper_2d-thermal-triviality-perturbed-spins-fermions/tree/main/lean (three statements compared with `lake comparator` and checked by `nanoda 0.4.32`). The formalization covers the main theorems of version 2. Both conclusions of Theorem B1 use the finite-dimensional algebra decomposition of Bravyi and Vyalyi. Both parts of Theorem B2 use the forest formula and positivity result of Abdesselam and Rivasseau. These cited results are passed as theorem parameters. Their proofs remain outside Lean. Theorem C.1 proves the reduction under its stated contact test, which the proof of B2 supplies. The formal spin model uses a common site dimension. For varying dimensions, one can tensor each site with an auxiliary space to reach a common multiple, extend each interaction by the identity and trace out those spaces at the end. This last reduction is outside Lean. See the [checked statements and limits](lean/README.md) and [reading guide](lean/WHAT_TO_READ.md).
 
 ## License
 
@@ -25,9 +25,10 @@ A partial Lean 4 formalization of version 2 of this paper is in [`lean/`](lean/)
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
+- **`v2.02`** — [`timestamps/v2.02/TIMESTAMP_PROOF.md`](timestamps/v2.02/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2.02/SHA256SUMS.txt`](timestamps/v2.02/SHA256SUMS.txt) (163 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 13:59:58 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 14:00 UTC`)
 - **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | RFC 3161 (DigiCert): `2026-12-20 03:16:00 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980871** (`2026-12-20 03:25:21 UTC`)
 
-The tag-time `SHA256SUMS` manifest certified by each proof is preserved verbatim at its release tag.
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
 *Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
 <!-- TIMESTAMP_PROOFS_END -->

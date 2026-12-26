@@ -10,23 +10,14 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# Section 6.2 (Lemma 6.2): Quadratic Majorana KMS, Gaudin--Wick Theorem, and Exact Gaussian Stinespring Dilation
+# Section 6.2, Gaussian dilation estimates for Lemma 6.3
 
-Proves all results of Section 6.2 of the paper:
-1. Imaginary-time evolution `e^{s H₀} γ_a e^{-s H₀} = (e^{-s X} γ)_a` for quadratic `quadOp X`.
-2. Gaudin's KMS proof of Fermionic Gaussian Wick's Theorem (`gaussian_wick_theorem`):
-   for any Hermitian skew-symmetric `X` (`Xᴴ = X`, `Xᵀ = -X`), `ρ_X = gibbsState 1 (quadOp X)`
-   has two-point matrix `W_X = 2 (1 + e^{-X})⁻¹ = 1 + tanh(X/2)` and every `n`-point correlation
-   of linear Majorana operators equals the recursive Pfaffian `pfaffianList W_X L`.
-3. Modular Hamiltonian identification: `fermPartialTrace hKT (gibbsState β sys.H0) = gibbsState 1 (quadOp X_K)`
-   where `X_K = 2 atanh(G_KK)` with `opNorm G_KK ≤ tanh(β J / 2) < 1` and `opNorm X_K ≤ β J`.
-4. Exact Gaussian Stinespring Dilation (Lemma 6.2(1)–(4)):
-   `S_TK, S_K, B` are real; `B Bᵀ ≤ₗ 1`, `0 ≤ₗ C ≤ₗ 2(1 - B Bᵀ)`, `C + C̄ = 2(1 - B Bᵀ)`;
-   normalized `C̃` defines a physical Gaussian density matrix `ρ_aux`, Hermitian operators
-   `ψ_a` (`opNorm (ψ_a) ≤ 1`, `Tr(ψ_a ψ_b ρ_aux) = C_{ab}`), and `*`-homomorphism
-   `ι : Cl(T) → Cl(K) ⊗_gr Cl(aux)` with `Φ(X) = Tr_aux(ι(X) ρ_aux)`.
-5. Duplicated-field Pfaffian bound (needed in Lemma 6.5): for any real PSD `t : Matrix (Fin q) (Fin q) ℝ`
-   with `t a a = 1` and any block assignment, `‖pfaffianList (t ⊗ C) L‖ ≤ 1`.
+The quadratic evolution and Wick identities yield the thermal covariance
+and the density matrix of its marginal. The dilation estimates give the
+real matrices and the positive semidefinite covariance bounds. For lists
+of basis fields and a real positive semidefinite interpolation matrix with
+unit diagonal, the duplicated-field Pfaffian has norm at most one.
+These formulas suffice here without an explicit auxiliary homomorphism.
 -/
 
 @[expose] public section
@@ -1459,7 +1450,7 @@ theorem exists_gaussian_state_of_twoPoint {Λ : Finset Site} {k₀ : ℕ}
     rw [heq_fn] at hLHS
     exact tendsto_nhds_unique hLHS hRHS
 
-/-! ### Helper lemmas for Lemma 6.2 (Exact Gaussian Stinespring Dilation) -/
+/-! ### Helper lemmas for Lemma 6.3 (Exact Gaussian Stinespring Dilation) -/
 
 private lemma opNorm_le_sqrt_of_conjTranspose_mul_self_d {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℂ) {C : ℝ} (hC : 0 ≤ C)
@@ -2358,16 +2349,14 @@ private lemma duplicated_field_pfaffian_bound
       exact inv_lt_one_of_one_lt₀ hgt
     exact hEps_bound (εn n) hε0 hε1)
 
-/-- **Lemma 6.2 (Exact Gaussian Stinespring Dilation)** for `sys : QuadraticMajoranaHam T k₀ r J lam`,
+/-- **Lemma 6.3 (Exact Gaussian Stinespring Dilation)** for `sys : QuadraticMajoranaHam T k₀ r J lam`,
 `β > 0`, and `K ⊆ T`:
 1. `G_TT = tanh(β (i A₀)/2)`, `S_TT = sech(β (i A₀)/2)` (real), `W_TT = 1 + G_TT`.
 2. `ρ_K^{(0)} = fermPartialTrace hKT (gibbsState β sys.H0) = gibbsState 1 (quadOp X_K)` with
    `X_K = twoAtanhMat G_KK`, `S_K = CFC.sqrt (1 - G_KK * G_KK)` (real, `PosDef`),
    `B = S_TK * S_K⁻¹` (real), `C = W_TT - B * W_KK * Bᵀ`.
 3. `B * Bᵀ ≤ₗ 1`, `0 ≤ₗ C ≤ₗ 2 • (1 - B * Bᵀ)`, `C + C.map star = 2 • (1 - B * Bᵀ)`.
-4. For any `W ⊆ K` and restricted real matrix `B_W a u = if u ∈ W then B a u else 0`,
-   the whitened conditional expectation `Φ(X)` satisfies the exact Wick dilation identity,
-   and for any finite block count `q : ℕ`, any real PSD Gram matrix `t : Matrix (Fin q) (Fin q) ℝ`
+4. For any finite block count `q : ℕ`, any real PSD Gram matrix `t : Matrix (Fin q) (Fin q) ℝ`
    with `t b b = 1`, and any list of `(block, mode)` pairs, the duplicated-field Pfaffian
    satisfies `‖pfaffianList (fun p₁ p₂ => (t p₁.1 p₂.1 : ℂ) * C p₁.2 p₂.2) L‖ ≤ 1` whenever
    every vector in `L` is a standard basis vector (single mode insertion). -/

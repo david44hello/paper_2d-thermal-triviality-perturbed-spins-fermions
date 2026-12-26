@@ -22,9 +22,8 @@ Imports the whitening (`G₀.PosDef`) and parity-even purification helpers from
    resource projectors `Q`, proves invertibility of `parentPathSim`, parity-evenness,
    positive semidefiniteness, and uniform spectral gap `ℋ(s)² ≥ ℋ(s)/2`
    (`lemma_C_5_parent_path_gap_proof`).
-3. Theorem C.1 (conditional assembly): combines `GoISection3CutsAndPercolation`,
-   `GoIProp317SpectralFlowBlocking`, Lemma C.3, and Lemma C.5(1) applied to the actual
-   resource projectors `wordResourceProj` (`theorem_C1_proof`).
+3. Closure of thermal triviality under finite convex mixtures. The final assembly
+   in `C3_Reduction` uses this with the prepared retained words.
 -/
 
 @[expose] public section
@@ -1761,64 +1760,5 @@ lemma isFermThermallyTrivial_convex_mix
           add_le_add (le_refl _) (Finset.sum_le_sum fun α _ =>
             mul_le_mul_of_nonneg_left (herr' α) (hw0 α))
       _ = ε₁ + ε₂ := by rw [← Finset.sum_mul, hw1, one_mul]
-
-/-- **Theorem C.1 (Graded 2D Reduction Engine, Two-Sided Loewner Case (a))**. -/
-theorem theorem_C1_proof
-    (hCuts : GoISection3CutsAndPercolation)
-    (hFlow : GoIProp317SpectralFlowBlocking)
-    (k₀ r : ℕ) (β J a c₀ q : ℝ)
-    (hk₀ : 1 ≤ k₀) (hβ : 0 < β) (hJ : 0 ≤ J)
-    (ha : 0 < a) (hc₀ : 0 < c₀) (hq0 : 0 ≤ q) (hq1 : q < (1 : ℝ) / 100) :
-    ∃ (C_poly : ℝ) (deg : ℕ), 0 < C_poly ∧
-      ∀ (L : ℕ) (ε : ℝ) (sys : LocalEvenFermHam (openSquare L) k₀ r J),
-        0 < L → 0 < ε → ε < (1 : ℝ) / 2 →
-        (let ℓ : ℝ := Real.log (100 * ((openSquare L).card : ℝ) / ε)
-         let b : ℕ := Nat.ceil (a * Real.log ℓ)
-         ∀ (Lx Ly : ℕ) (H_side : ℝ)
-           (C : SideAnchoredContacts Lx Ly (b / 4) H_side 1 2)
-           (D : Finset Site) (hTsub : openRect Lx Ly ⊆ openSquare L)
-           (hDsubT : D ⊆ openRect Lx Ly) (hKi : ∀ i : Fin C.p, C.K i ⊆ D),
-           C.t_K ≤ 4 * (b / 100) →
-           SatisfiesFermContactLoewner hKi q (c₀ * ℓ ^ (-3 : ℤ))
-             (gibbsUnnorm β (sys.HCore (Finset.Subset.trans hDsubT hTsub)))) →
-        IsFermThermallyTrivial (openSquare L) k₀
-          (C_poly * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg)
-          ε (gibbsState β sys.H) := by
-  obtain ⟨C_diam, deg_diam, hCdiam, hcuts_all⟩ :=
-    hCuts k₀ r β J hk₀ hβ hJ a c₀ q ha hc₀ hq0 hq1
-  obtain ⟨C_poly, deg, hCpoly, hflow_all⟩ :=
-    hFlow k₀ C_diam deg_diam hk₀ hCdiam
-  refine ⟨C_poly, deg, hCpoly, ?_⟩
-  intro L ε sys hL hε0 hε1 hLoewner
-  obtain ⟨net, hnet_basis, hnet_alg⟩ := lemma_C_3_parity_even_net_proof (openSquare L) k₀ hk₀
-  obtain ⟨m, wProb, anc, words, postLayers, hw0, hw1, hsmall, hdiam, hpost, htrpos, herr⟩ :=
-    hcuts_all L ε sys net hL hε0 hε1 hnet_basis hnet_alg hLoewner
-  have htriv_each : ∀ α : Fin m,
-      IsFermThermallyTrivial (openSquare L) k₀
-        (C_poly * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg)
-        (ε / 2) (wordPostTarget (words α) (postLayers α)) := by
-    intro α
-    have hQ : ∀ i : Fin (words α).numResources,
-        IsParityEven (wordResourceProj (words α) i) ∧
-        IsFermSupportedOn ((words α).resRegion i) (wordResourceProj (words α) i) ∧
-        (wordResourceProj (words α) i).IsHermitian ∧
-        wordResourceProj (words α) i * wordResourceProj (words α) i =
-          wordResourceProj (words α) i := by
-      intro i
-      refine ⟨isParityEven_sub isParityEven_one ((words α).hResEven i),
-        Submodule.sub_mem _ (isFermSupportedOn_one _) ((words α).hResSupp i), ?_, ?_⟩
-      · simp only [wordResourceProj, Matrix.IsHermitian, Matrix.conjTranspose_sub,
-          Matrix.conjTranspose_one, ((words α).hResHerm i).eq]
-      · simp only [wordResourceProj, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul,
-          Matrix.mul_one, (words α).hResIdem i]
-        abel
-    have hgap := fun s hs0 hs1 =>
-      lemma_C_5_parent_path_gap_proof (words α) (wordResourceProj (words α))
-        (hsmall α) hQ s hs0 hs1
-    exact hflow_all L (anc α) ε (words α) (postLayers α) hL hε0 hε1 (hsmall α) (hdiam α) (hpost α)
-      (htrpos α) (fun s hs0 hs1 => (hgap s hs0 hs1).1)
-      (fun s hs0 hs1 => ⟨(hgap s hs0 hs1).2.1, (hgap s hs0 hs1).2.2.1, (hgap s hs0 hs1).2.2.2⟩)
-  have hmix := isFermThermallyTrivial_convex_mix hw0 hw1 herr htriv_each
-  rwa [add_halves] at hmix
 
 end PerturbedThermalTriviality

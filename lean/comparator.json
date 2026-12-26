@@ -4,7 +4,8 @@
   "definition_names": [],
   "theorem_names": [
     "PerturbedThermalTriviality.theorem_B1",
-    "PerturbedThermalTriviality.theorem_B2_part_1"
+    "PerturbedThermalTriviality.theorem_B2",
+    "PerturbedThermalTriviality.theorem_C1"
   ],
   "permitted_axioms": [
     "propext",

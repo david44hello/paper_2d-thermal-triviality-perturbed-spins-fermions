@@ -15,21 +15,20 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Section 6.5 (Theorem B2 / Theorem 6.1): Perturbed 2D Quadratic Majorana Fermions
+# Section 6.6 (Theorem B2 / Theorem 6.1): Perturbed 2D Quadratic Majorana Fermions
 
-Proves both parts of Theorem B2 (Theorem 6.1):
+Proves the first part of Theorem B2 and the padding step used by its second part.
 1. `theorem_B2_part_1_proof`: Two-sided Loewner contact factorization
    `(1 - C₀ e^{-c g}) ∏_i σ_i ≤ₗ ρ_K ≤ₗ (1 + C₀ e^{-c g}) ∏_i σ_i`
    with strictly positive parity-even contact factors `σ_i > 0` on `C.K i`, by combining:
-   - Lemma 6.3 (`lemma_6_3_spin_lift_loewner`),
-   - Lemmas 6.4–6.5 (`lemma_6_4_and_6_5_polymer_bkar`),
-   - Proposition 6.6 (`prop_6_6_peeling_engine`, `prop_6_6_part2_hadamard_half_conj`,
+   - Lemma 6.4 (`lemma_6_3_spin_lift_loewner`),
+   - Lemmas 6.5–6.6 (`lemma_6_4_and_6_5_polymer_bkar`),
+   - Proposition 6.7 (`prop_6_6_peeling_engine`, `prop_6_6_part2_hadamard_half_conj`,
      `prop_6_6_part4_peeling_similarity`), and
    - `[GoI, Lemma 2.6]` (`goI_lemma_2_6_corner_count_proof`).
-2. `theorem_B2_part_2_proof`: All-temperature 2D fermionic `(C_poly (log(n/ε))^deg, ε)`-thermal
-   triviality by casting `QuadraticMajoranaHam` as a `LocalEvenFermHam` of range `2 r`,
-   identifying notched core restrictions with zero-padded `QuadraticMajoranaHam`s, and feeding
-   Part (1) into Theorem C.1.
+2. `quadHam_core_contacts` removes isolated sites from the translated contact estimate
+   and produces the one-term positive decomposition with zero bad weight. The assembly
+   with Theorem C.1 is in `B2_Thermal`.
 -/
 
 @[expose] public section
@@ -1775,14 +1774,14 @@ theorem theorem_B2_part_1_proof
           mul_le_mul (le_max_right 1 B_big) hexp (le_of_lt (Real.exp_pos _))
             (le_trans zero_le_one (le_max_left 1 B_big))
       _ = 1 := mul_inv_cancel₀ (ne_of_gt (lt_of_lt_of_le zero_lt_one (le_max_left 1 B_big)))
-  -- Extract Lemma 6.3 data
+  -- Extract Lemma 6.4 data
   obtain ⟨hρK₀_pd, hρK₀_even, hρi_props, hρprod_pd, hρprod_even, c_L, Y_mat, hc_L_pos, hL_eq, hY_l1⟩ :=
     h63' Lx Ly g H_side lam C sys hg₁
   let ρ₀_full : ClOp T k₀ := gibbsState β sys.H0
   let ρK₀ : ClOp K k₀ := fermPartialTrace hKsubT ρ₀_full
   let ρ_i : (i : Fin C.p) → ClOp (C.K i) k₀ := fun i => fermPartialTrace (C.hSub i) ρ₀_full
   let ρ_prod : ClOp K k₀ := prodFermContacts hKsub ρ_i
-  -- Extract Lemmas 6.4-6.5 data and run Proposition 6.6 peeling engine
+  -- Extract Lemmas 6.5–6.6 data and run Proposition 6.7 peeling engine
   obtain ⟨Z, Kact, hZ0, hZ_empty, hZ_cont, hZ_herm, hZ_even, hZ_supp, hZ_comm_mode,
       hZ_scalar, hZ_rec, hK_comm, hK_bound, hK_majorant, hFull_id⟩ :=
     h64 T K hKsubT lam sys hlam
@@ -3126,7 +3125,7 @@ private lemma isParityEven_majorana_mul {Λ : Finset Site} {k₀ : ℕ}
 /-- Cast a `QuadraticMajoranaHam` on `Λ` with `lam ≤ lam₀` as a `LocalEvenFermHam` of range `2 * r`
 and uniform strength `J_eff = (2 k₀² J + lam₀) (2 r + 1)²`, with identical total Hamiltonian
 and exact whole-term core restrictions. -/
-private noncomputable def quadHam_to_localEvenFermHam
+noncomputable def quadHam_to_localEvenFermHam
     {Λ : Finset Site} {k₀ r : ℕ} {J lam lam₀ : ℝ}
     (sys : QuadraticMajoranaHam Λ k₀ r J lam) (hlam : lam ≤ lam₀) :
     LocalEvenFermHam Λ k₀ (2 * r)
@@ -3534,7 +3533,7 @@ private noncomputable def quadHam_to_localEvenFermHam
           _ = lam₀ * ((2 * r + 1 : ℕ) : ℝ) ^ 2 := by push_cast; ring
       linarith }
 
-private lemma quadHam_to_localEvenFermHam_H_eq
+lemma quadHam_to_localEvenFermHam_H_eq
     {Λ : Finset Site} {k₀ r : ℕ} {J lam lam₀ : ℝ}
     (sys : QuadraticMajoranaHam Λ k₀ r J lam) (hlam : lam ≤ lam₀) :
     (quadHam_to_localEvenFermHam sys hlam).H = sys.H := by
@@ -3593,7 +3592,7 @@ private lemma embedFerm_restrictFermOp_mid {Λ T D : Finset Site} {k₀ : ℕ}
   rwa [restrictFermOp_embedFerm] at h2
 
 /-- Zero-padded `QuadraticMajoranaHam` on `T ⊆ Λ` matching `HCore D` (`D ⊆ T ⊆ Λ`). -/
-private noncomputable def quadHam_core_pad
+noncomputable def quadHam_core_pad
     {Λ T D : Finset Site} {k₀ r : ℕ} {J lam : ℝ}
     (sys : QuadraticMajoranaHam Λ k₀ r J lam)
     (hDT : D ⊆ T) (hTΛ : T ⊆ Λ) :
@@ -3804,126 +3803,26 @@ private lemma quadHam_core_pad_H_eq
         exact hxnot (Finset.mem_image.mpr ⟨⟨x.1, hDT hxD⟩, Finset.mem_univ _, Subtype.ext rfl⟩)
       simp only [hnotB, ↓reduceIte]
 
-/-- **Theorem B2 (Theorem 6.1), Part (2): All-Temperature 2D Fermionic Thermal Triviality.**
-Takes `hC1` (the exact statement of `theorem_C1 hCuts hFlow`) as an explicit parameter so
-`B2_Main.lean` compiles independently of `C_GradedEngine.lean`. -/
-theorem theorem_B2_part_2_proof
-    (hBKAR : AbdesselamRivasseau1995BKAR)
-    (hC1 : ∀ (k₀ r : ℕ) (β J a c₀ q : ℝ),
-      1 ≤ k₀ → 0 < β → 0 ≤ J → 0 < a → 0 < c₀ → 0 ≤ q → q < (1 : ℝ) / 100 →
-      ∃ (C_poly : ℝ) (deg : ℕ), 0 < C_poly ∧
-        ∀ (L : ℕ) (ε : ℝ) (sys : LocalEvenFermHam (openSquare L) k₀ r J),
-          0 < L → 0 < ε → ε < (1 : ℝ) / 2 →
-          (let ℓ : ℝ := Real.log (100 * ((openSquare L).card : ℝ) / ε)
-           let b : ℕ := Nat.ceil (a * Real.log ℓ)
-           ∀ (Lx Ly : ℕ) (H_side : ℝ)
-             (C : SideAnchoredContacts Lx Ly (b / 4) H_side 1 2)
-             (D : Finset Site) (hTsub : openRect Lx Ly ⊆ openSquare L)
-             (hDsubT : D ⊆ openRect Lx Ly) (hKi : ∀ i : Fin C.p, C.K i ⊆ D),
-             C.t_K ≤ 4 * (b / 100) →
-             SatisfiesFermContactLoewner hKi q (c₀ * ℓ ^ (-3 : ℤ))
-               (gibbsUnnorm β (sys.HCore (Finset.Subset.trans hDsubT hTsub)))) →
-          IsFermThermallyTrivial (openSquare L) k₀
-            (C_poly * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg)
-            ε (gibbsState β sys.H))
-    (k₀ r : ℕ) (β J : ℝ)
-    (hk₀ : 1 ≤ k₀) (hβ : 0 < β) (hJ : 0 ≤ J) :
-    ∃ (lam₀ C_poly : ℝ) (deg : ℕ), 0 < lam₀ ∧ 0 < C_poly ∧
-      ∀ (L : ℕ) (lam ε : ℝ)
-        (sys : QuadraticMajoranaHam (openSquare L) k₀ r J lam),
-        0 < L → 0 < ε → ε < (1 : ℝ) / 2 → lam ≤ lam₀ →
-        IsFermThermallyTrivial (openSquare L) k₀
-          (C_poly * (Real.log (((openSquare L).card : ℝ) / ε)) ^ deg)
-          ε (gibbsState β sys.H) := by
-  obtain ⟨lam₀, c, hlam₀, hc, hB2_1⟩ := theorem_B2_part_1_proof hBKAR k₀ r β J hk₀ hβ hJ
-  obtain ⟨C₀, g₀, hC₀, hPart1⟩ := hB2_1 1 2 zero_lt_one (by norm_num)
-  let J_eff : ℝ := (2 * (k₀ : ℝ) ^ 2 * J + lam₀) * ((2 * r + 1 : ℕ) : ℝ) ^ 2
-  have hJ_eff : 0 ≤ J_eff := by positivity
-  let a : ℝ := max (4 * ((g₀ : ℝ) + 2)) ((4 / c) * (3 + c + max 0 (Real.log C₀)))
-  have ha : 0 < a := lt_of_lt_of_le (by positivity) (le_max_left _ _)
-  obtain ⟨C_poly, deg, hC_poly, hTriv⟩ :=
-    hC1 k₀ (2 * r) β J_eff a 1 0 hk₀ hβ hJ_eff ha zero_lt_one le_rfl (by norm_num)
-  refine ⟨lam₀, C_poly, deg, hlam₀, hC_poly, ?_⟩
-  intro L lam ε sys hL hε0 hε1 hlam
+/-- Trace out the isolated padding. Rescaling one contact cancels the
+dimension of the spectators. Positivity of the product follows from
+the upper inequality and positivity of the marginal. -/
+theorem quadHam_core_contacts
+    {Λ T D : Finset Site} {k₀ r p : ℕ} {J lam lam₀ β δ η : ℝ}
+    (sys : QuadraticMajoranaHam Λ k₀ r J lam) (hlam : lam ≤ lam₀)
+    (hDsubT : D ⊆ T) (hTsub : T ⊆ Λ) {Ki : Fin p → Finset Site}
+    (hKi : ∀ i, Ki i ⊆ D) (hp : 1 ≤ p) (hη : 0 ≤ η) (herr : η ≤ δ)
+    (hpad : let K := Finset.univ.biUnion Ki
+      have hIK : ∀ i, Ki i ⊆ K := fun i _ hx =>
+        Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, hx⟩
+      have hKT : K ⊆ T := (Finset.biUnion_subset.mpr fun i _ => hKi i).trans hDsubT
+      let M := fermPartialTrace hKT (gibbsUnnorm β (quadHam_core_pad sys hDsubT hTsub).H)
+      ∃ σ : (i : Fin p) → ClOp (Ki i) k₀,
+        (∀ i, (σ i).PosDef ∧ IsParityEven (σ i)) ∧
+        loewnerLe (((1 - η : ℝ) : ℂ) • prodFermContacts hIK σ) M ∧
+        loewnerLe M (((1 + η : ℝ) : ℂ) • prodFermContacts hIK σ)) :
+    SatisfiesFermContactLoewner hKi 0 δ
+      (gibbsUnnorm β ((quadHam_to_localEvenFermHam sys hlam).HCore (hDsubT.trans hTsub))) := by
   let sys_loc := quadHam_to_localEvenFermHam sys hlam
-  have hH_eq : sys_loc.H = sys.H := quadHam_to_localEvenFermHam_H_eq sys hlam
-  rw [← hH_eq]
-  apply hTriv L ε sys_loc hL hε0 hε1
-  dsimp only
-  intro Lx Ly H_side C D hTsub hDsubT hKi _htK
-  let ℓ : ℝ := Real.log (100 * ((openSquare L).card : ℝ) / ε)
-  let b : ℕ := Nat.ceil (a * Real.log ℓ)
-  let g : ℕ := b / 4
-  -- Always 1 < Real.log ℓ (since 100 * L^2 / ε > 200 > exp(exp(1)))
-  have hcard_ge1 : (1 : ℝ) ≤ ((openSquare L).card : ℝ) := by
-    have h1 : 1 ≤ (openSquare L).card := by
-      have hIcc : (Finset.Icc (1 : ℤ) (L : ℤ)).card = L := by rw [Int.card_Icc]; omega
-      simp only [openSquare, openRect, Finset.card_product, hIcc]
-      nlinarith
-    exact_mod_cast h1
-  have h200 : (200 : ℝ) < 100 * ((openSquare L).card : ℝ) / ε := by
-    rw [lt_div_iff₀ hε0]
-    nlinarith
-  have hℓ_gt_e : Real.exp 1 < ℓ := by
-    have he3 : Real.exp 1 < 3 := by linarith [Real.exp_one_lt_d9]
-    have hexp_e : Real.exp (Real.exp 1) < 200 := by
-      have h1 : Real.exp (Real.exp 1) < Real.exp 3 := Real.exp_lt_exp.mpr he3
-      have h2 : Real.exp 3 = (Real.exp 1) ^ 3 := by
-        rw [← Real.exp_natCast_mul]; norm_num
-      have h3 : (Real.exp 1) ^ 3 < (3 : ℝ) ^ 3 :=
-        pow_lt_pow_left₀ he3 (le_of_lt (Real.exp_pos 1)) (by decide)
-      linarith [show (3 : ℝ) ^ 3 = 27 by norm_num]
-    have hlt := lt_trans hexp_e h200
-    have hlog := Real.log_lt_log (Real.exp_pos _) hlt
-    rwa [Real.log_exp] at hlog
-  have hlogℓ_gt1 : 1 < Real.log ℓ := by
-    have h := Real.log_lt_log (Real.exp_pos 1) hℓ_gt_e
-    rwa [Real.log_exp] at h
-  have hℓ_pos : 0 < ℓ := lt_trans (Real.exp_pos 1) hℓ_gt_e
-  -- Verify g ≥ g₀
-  have hg_ge : g₀ ≤ g := by
-    have ha1 : 4 * ((g₀ : ℝ) + 2) ≤ a := le_max_left _ _
-    have hab : 4 * ((g₀ : ℝ) + 2) ≤ (b : ℝ) :=
-      le_trans (by nlinarith) (Nat.le_ceil _)
-    have hb_nat : 4 * g₀ + 8 ≤ b := by
-      have : ((4 * g₀ + 8 : ℕ) : ℝ) ≤ (b : ℝ) := by push_cast; linarith
-      exact_mod_cast this
-    omega
-  -- Verify C₀ * exp(-c * g) ≤ 1 * ℓ ^ (-3 : ℤ)
-  have herr_le : C₀ * Real.exp (-c * (g : ℝ)) ≤ 1 * ℓ ^ (-3 : ℤ) := by
-    have hg_real : (a / 4) * Real.log ℓ - 1 ≤ (g : ℝ) := by
-      have hdiv : b ≤ 4 * g + 3 := by omega
-      have hdiv_r : (b : ℝ) ≤ 4 * (g : ℝ) + 3 := by exact_mod_cast hdiv
-      have hb_ge : a * Real.log ℓ ≤ (b : ℝ) := Nat.le_ceil _
-      linarith
-    have ha2 : (4 / c) * (3 + c + max 0 (Real.log C₀)) ≤ a := le_max_right _ _
-    have hca : 3 + c + max 0 (Real.log C₀) ≤ c * a / 4 := by
-      have h1 := mul_le_mul_of_nonneg_left ha2 (le_of_lt hc)
-      have h2 : c * ((4 / c) * (3 + c + max 0 (Real.log C₀))) = 4 * (3 + c + max 0 (Real.log C₀)) := by
-        field_simp [ne_of_gt hc]
-      linarith
-    have hcg : 3 * Real.log ℓ + Real.log C₀ ≤ c * (g : ℝ) := by
-      have h1 : (c * a / 4) * Real.log ℓ - c ≤ c * (g : ℝ) := by
-        have := mul_le_mul_of_nonneg_left hg_real (le_of_lt hc)
-        linarith
-      have h2 : (3 + c + max 0 (Real.log C₀)) * Real.log ℓ ≤ (c * a / 4) * Real.log ℓ :=
-        mul_le_mul_of_nonneg_right hca (by linarith)
-      have h3 : 0 ≤ c + max 0 (Real.log C₀) := by
-        have := le_max_left (0 : ℝ) (Real.log C₀); linarith
-      have h4 : (c + max 0 (Real.log C₀)) * 1 ≤ (c + max 0 (Real.log C₀)) * Real.log ℓ :=
-        mul_le_mul_of_nonneg_left (le_of_lt hlogℓ_gt1) h3
-      have h5 : Real.log C₀ ≤ max 0 (Real.log C₀) := le_max_right _ _
-      linarith
-    have hexp_le : Real.exp (Real.log C₀ - c * (g : ℝ)) ≤ Real.exp (-3 * Real.log ℓ) :=
-      Real.exp_le_exp.mpr (by linarith)
-    have hlhs : Real.exp (Real.log C₀ - c * (g : ℝ)) = C₀ * Real.exp (-c * (g : ℝ)) := by
-      rw [sub_eq_add_neg, Real.exp_add, Real.exp_log hC₀, neg_mul]
-    have hrhs : Real.exp (-3 * Real.log ℓ) = 1 * ℓ ^ (-3 : ℤ) := by
-      rw [one_mul, show (-3 : ℤ) = -((3 : ℕ) : ℤ) from rfl, zpow_neg, zpow_natCast,
-        show -3 * Real.log ℓ = -((3 : ℕ) * Real.log ℓ) from by push_cast; ring,
-        Real.exp_neg, Real.exp_natCast_mul, Real.exp_log hℓ_pos]
-    rwa [hlhs, hrhs] at hexp_le
-  -- Apply Part (1) to the zero-padded QuadraticMajoranaHam on openRect Lx Ly
   let sys_pad := quadHam_core_pad sys hDsubT hTsub
   have hPad_H : sys_pad.H = embedFerm hDsubT (sys_loc.HCore (hDsubT.trans hTsub)) :=
     quadHam_core_pad_H_eq sys hlam hDsubT hTsub
@@ -3931,72 +3830,29 @@ theorem theorem_B2_part_2_proof
       embedFerm hDsubT (gibbsUnnorm β (sys_loc.HCore (hDsubT.trans hTsub))) := by
     unfold gibbsUnnorm
     rw [hPad_H, ← embedFerm_smul_b2m, embedFerm_matExp_b2m]
-  obtain ⟨σ_pad, hσ_pad, hlo_pad, hhi_pad⟩ := hPart1 Lx Ly g H_side lam C sys_pad hg_ge hlam
-  -- Relate fermPartialTrace on T to fermPartialTrace on D via scalar 2^{k₀ |T \ D|}
-  let K : Finset Site := C.union
-  have hKsub : ∀ i : Fin C.p, C.K i ⊆ K := fun i _ hx =>
+  obtain ⟨σ_pad, hσ_pad, hlo_pad, hhi_pad⟩ := hpad
+  let K := Finset.univ.biUnion Ki
+  have hKsub : ∀ i, Ki i ⊆ K := fun i _ hx =>
     Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, hx⟩
   have hKsubD : K ⊆ D := Finset.biUnion_subset.mpr fun i _ => hKi i
-  have hKsubT : K ⊆ openRect Lx Ly := hKsubD.trans hDsubT
+  have hKsubT : K ⊆ T := hKsubD.trans hDsubT
   have hTr_rel : fermPartialTrace hKsubT (gibbsUnnorm β sys_pad.H) =
-      ((2 : ℂ) ^ (k₀ * (openRect Lx Ly \ D).card)) •
+      ((2 : ℂ) ^ (k₀ * (T \ D).card)) •
         fermPartialTrace hKsubD (gibbsUnnorm β (sys_loc.HCore (hDsubT.trans hTsub))) := by
     rw [hPad_gibbs]
     exact fermPartialTrace_embedFerm hKsubD hDsubT _
   -- Rescale σ_pad on contact 0 by 2^{-k₀ |T \ D|}
-  let i₀ : Fin C.p := ⟨0, C.hp_pos⟩
-  let s_inv : ℝ := ((2 : ℝ) ^ (k₀ * (openRect Lx Ly \ D).card))⁻¹
+  let i₀ : Fin p := ⟨0, hp⟩
+  let s_inv : ℝ := ((2 : ℝ) ^ (k₀ * (T \ D).card))⁻¹
   have hs_inv_pos : 0 < s_inv := inv_pos.mpr (pow_pos (by norm_num) _)
-  let σ : (i : Fin C.p) → ClOp (C.K i) k₀ := fun i =>
+  let σ : (i : Fin p) → ClOp (Ki i) k₀ := fun i =>
     if i = i₀ then (s_inv : ℂ) • σ_pad i else σ_pad i
-  have hσ_props : ∀ i : Fin C.p, (σ i).PosDef ∧ IsParityEven (σ i) := by
+  have hσ_props : ∀ i : Fin p, (σ i).PosDef ∧ IsParityEven (σ i) := by
     intro i; simp only [σ]; split_ifs
     · exact ⟨posDef_smul_pos (hσ_pad i).1 hs_inv_pos, isParityEven_smul_b2 _ (hσ_pad i).2⟩
     · exact hσ_pad i
   have hProd_scale : prodFermContacts hKsub σ = (s_inv : ℂ) • prodFermContacts hKsub σ_pad :=
     prodFermContacts_smul_at hKsub σ_pad i₀ (s_inv : ℂ)
-  have hProd_psd : (prodFermContacts hKsub σ).PosSemidef := by
-    have hK_disj : ∀ i j : Fin C.p, i ≠ j → Disjoint (C.K i) (C.K j) := by
-      intro i j hij
-      rw [Finset.disjoint_left]
-      intro x hxi hxj
-      have hsep := C.hSep i j hij x hxi x hxj
-      have h0 : l1Dist x x = 0 := by simp [l1Dist]
-      have := C.hg; omega
-    have hfold_pd : ∀ (L : List (Fin C.p)), L.Nodup →
-        (L.foldr (fun i acc => embedFerm (hKsub i) (σ i) * acc) 1).PosDef := by
-      intro L hnd
-      induction L with
-      | nil => exact Matrix.PosDef.one
-      | cons i t ih =>
-        rcases List.nodup_cons.mp hnd with ⟨hit, hndt⟩
-        simp only [List.foldr_cons]
-        have hcomm : embedFerm (hKsub i) (σ i) * t.foldr (fun j acc => embedFerm (hKsub j) (σ j) * acc) 1 =
-            t.foldr (fun j acc => embedFerm (hKsub j) (σ j) * acc) 1 * embedFerm (hKsub i) (σ i) := by
-          clear ih hndt hnd
-          induction t with
-          | nil => simp
-          | cons j s ihs =>
-            have hij : i ≠ j := fun h => hit (h ▸ List.mem_cons_self)
-            have his : i ∉ s := fun h => hit (List.mem_cons_of_mem j h)
-            have hc := lemma_C_2_part1_disjoint_even_comm (C.K i) (C.K j)
-              (embedFerm (hKsub i) (σ i)) (embedFerm (hKsub j) (σ j)) (hK_disj i j hij)
-              (embedFerm_isFermSupportedOn_b2m (hKsub i) (σ i))
-              (embedFerm_isParityEven_b2m (hKsub i) (hσ_props i).2)
-              (embedFerm_isFermSupportedOn_b2m (hKsub j) (σ j))
-              (embedFerm_isParityEven_b2m (hKsub j) (hσ_props j).2)
-            simp only [List.foldr_cons]
-            calc embedFerm (hKsub i) (σ i) * (embedFerm (hKsub j) (σ j) * s.foldr (fun k acc => embedFerm (hKsub k) (σ k) * acc) 1)
-                = (embedFerm (hKsub i) (σ i) * embedFerm (hKsub j) (σ j)) * s.foldr (fun k acc => embedFerm (hKsub k) (σ k) * acc) 1 := by
-                  simp only [Matrix.mul_assoc]
-              _ = embedFerm (hKsub j) (σ j) * (embedFerm (hKsub i) (σ i) * s.foldr (fun k acc => embedFerm (hKsub k) (σ k) * acc) 1) := by
-                  rw [hc]; simp only [Matrix.mul_assoc]
-              _ = embedFerm (hKsub j) (σ j) * (s.foldr (fun k acc => embedFerm (hKsub k) (σ k) * acc) 1 * embedFerm (hKsub i) (σ i)) := by
-                  rw [ihs his]
-              _ = (embedFerm (hKsub j) (σ j) * s.foldr (fun k acc => embedFerm (hKsub k) (σ k) * acc) 1) * embedFerm (hKsub i) (σ i) := by
-                  simp only [Matrix.mul_assoc]
-        exact posDef_mul_of_comm (embedFerm_posDef (hKsub i) (hσ_props i).1) (ih hndt) hcomm
-    exact (hfold_pd (List.finRange C.p) (List.nodup_finRange C.p)).posSemidef
   have hW_herm : (sys_loc.HCore (hDsubT.trans hTsub)).IsHermitian := by
     unfold LocalEvenFermHam.HCore
     change (∑ X ∈ D.powerset, restrictFermOp (hDsubT.trans hTsub) (sys_loc.h X))ᴴ = _
@@ -4009,57 +3865,38 @@ theorem theorem_B2_part_2_proof
     exact restrictFermOp_isParityEven _ (sys_loc.h_even X)
   have hGibbs_pd : (gibbsUnnorm β (sys_loc.HCore (hDsubT.trans hTsub))).PosDef :=
     gibbsUnnorm_posDef_of_herm hW_herm β
-  have hGibbs_even : IsParityEven (gibbsUnnorm β (sys_loc.HCore (hDsubT.trans hTsub))) := by
-    have hP2 : parityOp (Λ := D) (k₀ := k₀) * parityOp = 1 := parityOp_sq_b2
-    have hP_unit : IsUnit (parityOp (Λ := D) (k₀ := k₀)) := by
-      rw [Matrix.isUnit_iff_isUnit_det]
-      exact isUnit_iff_ne_zero.mpr (left_ne_zero_of_mul_eq_one (by rw [← Matrix.det_mul, hP2, Matrix.det_one]))
-    have hP_inv : (parityOp (Λ := D) (k₀ := k₀))⁻¹ = parityOp := by
-      have hu := (Matrix.isUnit_iff_isUnit_det _).mp hP_unit
-      calc (parityOp (Λ := D) (k₀ := k₀))⁻¹
-          = parityOp⁻¹ * (parityOp * parityOp) := by rw [hP2, Matrix.mul_one]
-        _ = (parityOp⁻¹ * parityOp) * parityOp := by simp only [Matrix.mul_assoc]
-        _ = parityOp := by rw [Matrix.nonsing_inv_mul _ hu, Matrix.one_mul]
-    have hneg_even : IsParityEven ((-β : ℂ) • sys_loc.HCore (hDsubT.trans hTsub)) :=
-      isParityEven_smul_b2 _ hW_even
-    have hconj : parityOp * ((-β : ℂ) • sys_loc.HCore (hDsubT.trans hTsub)) * parityOp⁻¹ =
-        (-β : ℂ) • sys_loc.HCore (hDsubT.trans hTsub) := by
-      rw [hP_inv, hneg_even, Matrix.mul_assoc, hP2, Matrix.mul_one]
-    unfold gibbsUnnorm matExp IsParityEven
-    have heq : parityOp * NormedSpace.exp ((-β : ℂ) • sys_loc.HCore (hDsubT.trans hTsub)) * parityOp⁻¹ =
-        NormedSpace.exp ((-β : ℂ) • sys_loc.HCore (hDsubT.trans hTsub)) := by
-      rw [← Matrix.exp_conj _ _ hP_unit, hconj]
-    rw [hP_inv] at heq
-    calc parityOp * NormedSpace.exp ((-β : ℂ) • sys_loc.HCore (hDsubT.trans hTsub))
-        = (parityOp * NormedSpace.exp ((-β : ℂ) • sys_loc.HCore (hDsubT.trans hTsub)) * parityOp) * parityOp := by
-          rw [Matrix.mul_assoc, hP2, Matrix.mul_one]
-      _ = NormedSpace.exp ((-β : ℂ) • sys_loc.HCore (hDsubT.trans hTsub)) * parityOp := by rw [heq]
+  have hGibbs_even : IsParityEven (gibbsUnnorm β (sys_loc.HCore (hDsubT.trans hTsub))) :=
+    Commute.exp_right (isParityEven_smul_b2 (-β : ℂ) hW_even)
+  have hcancel : (s_inv : ℂ) * (2 : ℂ) ^ (k₀ * (T \ D).card) = 1 := by
+    simp only [s_inv, Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_ofNat]
+    exact inv_mul_cancel₀ (pow_ne_zero _ (by norm_num))
+  have hlo := loewnerLe_smul_nonneg hlo_pad hs_inv_pos.le
+  have hhi := loewnerLe_smul_nonneg hhi_pad hs_inv_pos.le
+  rw [hTr_rel, smul_comm (s_inv : ℂ) ((1 - η : ℝ) : ℂ),
+    ← hProd_scale, smul_smul, hcancel, one_smul] at hlo
+  rw [hTr_rel, smul_comm (s_inv : ℂ) ((1 + η : ℝ) : ℂ),
+    ← hProd_scale, smul_smul, hcancel, one_smul] at hhi
+  have hProd_psd : (prodFermContacts hKsub σ).PosSemidef := by
+    have hpos : 0 < 1 + η := by positivity
+    have hm := (fermPartialTrace_posSemidef_and_even hKsubD _).1 hGibbs_pd.posSemidef
+    have hscaled : (((1 + η : ℝ) : ℂ) • prodFermContacts hKsub σ).PosSemidef := by
+      simpa using Matrix.PosSemidef.add hhi hm
+    have hm' := hscaled.smul (Complex.nonneg_iff.mpr
+      ⟨inv_nonneg.mpr hpos.le, rfl⟩ : (0 : ℂ) ≤ (((1 + η)⁻¹ : ℝ) : ℂ))
+    rwa [smul_smul, Complex.ofReal_inv, inv_mul_cancel₀ (Complex.ofReal_ne_zero.mpr hpos.ne'),
+      one_smul] at hm'
   -- Assemble SatisfiesFermContactLoewner with m = 1, good = Finset.univ
   refine ⟨1, fun _ => gibbsUnnorm β (sys_loc.HCore (hDsubT.trans hTsub)), Finset.univ,
-    fun _ => ⟨hGibbs_pd.posSemidef, hGibbs_even⟩, by simp, ?_, ?_⟩
+    fun _ => ⟨hGibbs_pd.posSemidef, hGibbs_even⟩, by simp [sys_loc], ?_, ?_⟩
   · -- Bad part is empty sum = 0 ≤ₗ 0
     simp only [Finset.compl_univ, Finset.sum_empty, Complex.ofReal_zero, zero_smul]
-    have h0 : ∀ h : Finset.univ.biUnion C.K ⊆ D, fermPartialTrace h (0 : ClOp D k₀) = 0 :=
+    have h0 : ∀ h : Finset.univ.biUnion Ki ⊆ D, fermPartialTrace h (0 : ClOp D k₀) = 0 :=
       fun _ => by simp [fermPartialTrace]
     rw [h0]
     exact loewnerLe_refl 0
   · intro _ _
     refine ⟨σ, hσ_props, ?_, ?_⟩
-    · have hlo1 := loewnerLe_smul_nonneg hlo_pad (le_of_lt hs_inv_pos)
-      have hcancel : (s_inv : ℂ) * (2 : ℂ) ^ (k₀ * (openRect Lx Ly \ D).card) = 1 := by
-        have hne : (2 : ℂ) ^ (k₀ * (openRect Lx Ly \ D).card) ≠ 0 := pow_ne_zero _ (by norm_num)
-        simp only [s_inv, Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_ofNat]
-        exact inv_mul_cancel₀ hne
-      rw [hTr_rel, smul_comm (s_inv : ℂ) ((1 - C₀ * Real.exp (-c * (g : ℝ)) : ℝ) : ℂ),
-        ← hProd_scale, smul_smul, hcancel, one_smul] at hlo1
-      exact loewnerLe_trans (loewnerLe_smul_self_mono hProd_psd (by linarith)) hlo1
-    · have hhi1 := loewnerLe_smul_nonneg hhi_pad (le_of_lt hs_inv_pos)
-      have hcancel : (s_inv : ℂ) * (2 : ℂ) ^ (k₀ * (openRect Lx Ly \ D).card) = 1 := by
-        have hne : (2 : ℂ) ^ (k₀ * (openRect Lx Ly \ D).card) ≠ 0 := pow_ne_zero _ (by norm_num)
-        simp only [s_inv, Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_ofNat]
-        exact inv_mul_cancel₀ hne
-      rw [hTr_rel, smul_comm (s_inv : ℂ) ((1 + C₀ * Real.exp (-c * (g : ℝ)) : ℝ) : ℂ),
-        ← hProd_scale, smul_smul, hcancel, one_smul] at hhi1
-      exact loewnerLe_trans hhi1 (loewnerLe_smul_self_mono hProd_psd (by linarith))
+    · exact loewnerLe_trans (loewnerLe_smul_self_mono hProd_psd (sub_le_sub_left herr 1)) hlo
+    · exact loewnerLe_trans hhi (loewnerLe_smul_self_mono hProd_psd (by linarith))
 
 end PerturbedThermalTriviality
