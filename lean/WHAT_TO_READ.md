@@ -109,7 +109,7 @@ The compared subset submitted for `lake comparator` is:
 
 ## 3. Named Typed Hypotheses and Scope Notes
 
-The following two published results appear as theorem parameters.
+The following two theorem parameters supply the cited results.
 
 1. **`BravyiVyalyi2005Structure`** enters both parts of Theorem B1. [Bravyi and Vyalyi, Fact 2 in the proof of Lemma 8](https://arxiv.org/pdf/quant-ph/0308021#page=18) gives the finite-dimensional block decomposition. The central projections force any commuting matrix to preserve the blocks. Commutation with the matrix units on the first factor then gives identity on that factor and an arbitrary matrix on the second. Lean assumes these two block forms together.
 2. **`AbdesselamRivasseau1995BKAR`** enters Part (1) of Theorem B2 and hence Part (2). [Abdesselam and Rivasseau, Theorem III.1](https://arxiv.org/pdf/hep-th/9409094#page=13) gives the Taylor forest formula. Restrict the smooth matrix-valued function to symmetric arrays with diagonal one. One edge derivative varies both symmetric entries, and extra integration coordinates have unit volume. [Theorem IV.5](https://arxiv.org/pdf/hep-th/9409094#page=19) applied to one forest and the all-ones matrix gives positive semidefiniteness. Both facts are part of the hypothesis.
